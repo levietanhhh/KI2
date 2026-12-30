@@ -211,13 +211,15 @@
             </table>
           </div>
         `;
-      case "diagram":
+      case "diagram": {
+        const svg = window.StudyDiagrams && window.StudyDiagrams.render(b.title);
         return `
           <div class="block-diagram">
             ${b.title ? `<div class="block-diagram-title">${MD.escapeHtml(b.title)}</div>` : ""}
-            <pre>${MD.escapeHtml(b.content || "")}</pre>
+            ${svg ? `<div class="block-diagram-svg">${svg}</div>` : `<pre>${MD.escapeHtml(b.content || "")}</pre>`}
           </div>
         `;
+      }
       case "callout": {
         const v = b.variant || "note";
         const iconMap = { exam: "★ ", warning: "⚠ ", tip: "💡 ", note: "ℹ " };
