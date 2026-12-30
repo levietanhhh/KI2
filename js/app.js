@@ -467,10 +467,6 @@
             <p class="subject-subtitle">${MD.escapeHtml(subject.instructor || "")}</p>
           </div>
           <div class="subject-actions no-print">
-            <button class="btn btn-sm" id="openFilesDrawerBtn">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              Tài liệu gốc (${(subject.sourceFiles || []).length})
-            </button>
             ${(() => {
               const pdf = getSubjectPdf(subject.id);
               return pdf
@@ -509,7 +505,6 @@
       e.preventDefault();
       navigate({ page: "home" });
     });
-    mainEl.querySelector("#openFilesDrawerBtn")?.addEventListener("click", () => openFilesDrawer(subject));
     mainEl.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         navigate({ page: "subject", subjectId: subject.id, tab: btn.getAttribute("data-tab") });
@@ -927,54 +922,8 @@
     });
   }
 
-  /* ---------- Source Files Drawer ---------- */
-  function openFilesDrawer(subject) {
-    const drawer = document.getElementById("filesDrawer");
-    const backdrop = document.getElementById("backdrop");
-    const remote = isRemoteHosted();
-    document.getElementById("filesDrawerTitle").textContent = `Tài liệu gốc · ${subject.shortName}`;
-    document.getElementById("filesDrawerSub").textContent = remote
-      ? "Bản web trực tuyến — slide PDF gốc (~225 MB) lưu ở máy cục bộ"
-      : `Thư mục: ${subject.folderPath}`;
-    const body = document.getElementById("filesDrawerBody");
-    const pdf = getSubjectPdf(subject.id);
-    const bookCard = pdf
-      ? `
-      <a class="file-row" href="${pdf.href}" download="${pdf.file}" target="_blank" rel="noopener" style="border-color:var(--accent);background:var(--accent-soft);margin-bottom:10px;">
-        <span class="file-ext" style="background:var(--accent);color:#fff;">PDF</span>
-        <span style="flex:1;"><strong>Sách PDF LaTeX · ${window.StudyMD.escapeHtml(subject.name)}</strong><br/><span style="font-size:0.78rem;color:var(--text-muted);">Tải trọn bộ lý thuyết, bài tập, cheat sheet & đề thi riêng môn này</span></span>
-        <span style="color:var(--accent);">↓</span>
-      </a>
-    `
-      : "";
-    const notice = remote
-      ? `<div class="block-callout callout-note" style="margin:0 0 10px;">Slide bài giảng gốc (~225 MB) không đẩy lên GitHub/Vercel để giữ web tải nhanh. Mở <code>study-web/index.html</code> offline trên máy để nhấn mở trực tiếp từng tệp PDF bên dưới.</div>`
-      : "";
-    const rows = (subject.sourceFiles || [])
-      .map((f) =>
-        remote
-          ? `<div class="file-row" style="cursor:default;opacity:0.86;">
-              <span class="file-ext">${window.StudyMD.escapeHtml(f.type || "file")}</span>
-              <span style="flex:1;">${window.StudyMD.escapeHtml(f.label)}</span>
-              <span style="font-size:0.75rem;color:var(--text-subtle);">Local</span>
-            </div>`
-          : `<a class="file-row" href="${encodeURI(f.path)}" target="_blank" rel="noopener">
-              <span class="file-ext">${window.StudyMD.escapeHtml(f.type || "file")}</span>
-              <span style="flex:1;">${window.StudyMD.escapeHtml(f.label)}</span>
-              <span style="color:var(--text-subtle);">↗</span>
-            </a>`
-      )
-      .join("");
-    body.innerHTML = bookCard + notice + rows;
-    drawer.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-    backdrop.classList.add("show");
-  }
-
   function closeMobilePanels() {
     document.getElementById("sidebar")?.classList.remove("open");
-    document.getElementById("filesDrawer")?.classList.remove("open");
-    document.getElementById("filesDrawer")?.setAttribute("aria-hidden", "true");
     document.getElementById("backdrop")?.classList.remove("show");
   }
 
@@ -1046,7 +995,6 @@
       document.getElementById("backdrop")?.classList.add("show");
     });
     document.getElementById("closeSidebarBtn")?.addEventListener("click", closeMobilePanels);
-    document.getElementById("closeFilesDrawerBtn")?.addEventListener("click", closeMobilePanels);
     document.getElementById("backdrop")?.addEventListener("click", closeMobilePanels);
 
     document.getElementById("brandHomeLink")?.addEventListener("click", (e) => {
