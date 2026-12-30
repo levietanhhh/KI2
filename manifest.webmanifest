@@ -1,0 +1,23 @@
+{
+  "name": "KÌ 2 · Study Hub — PTIT CNTT1",
+  "short_name": "K2 Study Hub",
+  "description": "Cẩm nang học tập 6 môn học kỳ 2 PTIT CNTT1 (offline-ready với KaTeX và Phòng Lab tính toán).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
