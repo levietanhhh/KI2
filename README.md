@@ -21,9 +21,14 @@ Trang web ôn tập **offline-first** (không cần build tool, chạy trực ti
 - **Tìm kiếm toàn cục `Ctrl+K`** không dấu tiếng Việt, đánh dấu đã học / Bookmark / Ghi chú cá nhân lưu trên `localStorage` (có xuất/nhập JSON), chế độ Sáng/Tối & In PDF.
 - **Offline KaTeX v0.16.11** tích hợp sẵn trong `vendor/katex/`.
 
-## Sách PDF LaTeX trọn bộ 6 môn (419 trang)
-- Bản PDF đọc / in đóng cuốn: [`assets/CamNang_HocKy2_PTIT.pdf`](assets/CamNang_HocKy2_PTIT.pdf) (2,52 MiB)
-- Mã nguồn XeLaTeX gốc: [`book/CamNang_HocKy2_PTIT.tex`](book/CamNang_HocKy2_PTIT.tex) (biên dịch bằng `tectonic`)
+## Sách PDF LaTeX riêng từng môn (6 cuốn)
+Mỗi môn đều có bản sách PDF LaTeX độc lập (kèm mã nguồn `.tex` trong `book/`) và nút tải riêng ngay trên từng thẻ môn ở trang chủ, thanh tiêu đề môn học, tab Cheat Sheet và ngăn Tài liệu gốc:
+- Hệ Khuyến Nghị: [`assets/CamNang_HeKhuyenNghi.pdf`](assets/CamNang_HeKhuyenNghi.pdf) · [`book/CamNang_HeKhuyenNghi.tex`](book/CamNang_HeKhuyenNghi.tex)
+- Khai phá dữ liệu lớn (MMDS): [`assets/CamNang_KhaiPhaDuLieuLon.pdf`](assets/CamNang_KhaiPhaDuLieuLon.pdf) · [`book/CamNang_KhaiPhaDuLieuLon.tex`](book/CamNang_KhaiPhaDuLieuLon.tex)
+- Xử lý ngôn ngữ tự nhiên (NLP): [`assets/CamNang_NLP.pdf`](assets/CamNang_NLP.pdf) · [`book/CamNang_NLP.tex`](book/CamNang_NLP.tex)
+- Phân tích dữ liệu chuỗi thời gian: [`assets/CamNang_ChuoiThoiGian.pdf`](assets/CamNang_ChuoiThoiGian.pdf) · [`book/CamNang_ChuoiThoiGian.tex`](book/CamNang_ChuoiThoiGian.tex)
+- Truy xuất thông tin (`INT14158`): [`assets/CamNang_TruyXuatThongTin.pdf`](assets/CamNang_TruyXuatThongTin.pdf) · [`book/CamNang_TruyXuatThongTin.tex`](book/CamNang_TruyXuatThongTin.tex)
+- Nhập môn học sâu (Deep Learning): [`assets/CamNang_HocSau.pdf`](assets/CamNang_HocSau.pdf) · [`book/CamNang_HocSau.tex`](book/CamNang_HocSau.tex)
 
 ## Chạy cục bộ & Triển khai Vercel
 - **Offline trên máy:** mở trực tiếp `index.html` bằng trình duyệt bất kỳ (có thể mở thêm từng slide PDF gốc khi đặt cùng thư mục với các thư mục môn học).

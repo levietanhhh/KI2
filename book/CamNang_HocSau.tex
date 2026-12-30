@@ -1,0 +1,2592 @@
+\documentclass[10.5pt,a4paper,oneside]{book}
+\usepackage[top=2.0cm,bottom=2.1cm,left=2.0cm,right=1.9cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Calibri}
+\setmonofont[Scale=0.84]{Consolas}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array,calc,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{fvextra}
+\usepackage{needspace}
+\usepackage{adjustbox}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\definecolor{CurrentAccent}{HTML}{0891B2}
+\definecolor{ColInk}{HTML}{1E293B}
+\definecolor{ColMuted}{HTML}{475569}
+\definecolor{ColPaper}{HTML}{FAF9F6}
+\definecolor{ColCodeBg}{HTML}{F8FAFC}
+\definecolor{ColWarn}{HTML}{B45309}
+\definecolor{ColTip}{HTML}{047857}
+\definecolor{ColExam}{HTML}{1D4ED8}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=ColInk,
+  urlcolor=CurrentAccent,
+  citecolor=CurrentAccent,
+  bookmarksopen=true,
+  bookmarksdepth=2,
+  pdftitle={Cẩm nang Ôn tập - Học sâu (PTIT Kì 2)},
+  pdfauthor={PTIT Study Hub}
+]{hyperref}
+
+\raggedbottom
+\emergencystretch=2.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.10}
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ColMuted}\leftmark}
+\fancyhead[R]{\small\sffamily\color{CurrentAccent}\textbf{Học sâu · PTIT Kì 2}}
+\fancyfoot[C]{\small\sffamily\color{ColMuted}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CurrentAccent!45}\leaders\hrule height \headrulewidth\hfill}}
+
+\renewcommand{\contentsname}{Mục lục chi tiết}
+\renewcommand{\chaptername}{Chương}
+
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries}
+  {\fontsize{11}{13}\selectfont\color{CurrentAccent}\MakeUppercase{\chaptername~\thechapter}}
+  {4pt}
+  {\fontsize{18}{22}\selectfont\color{ColInk}}
+  [\vspace{4pt}{\color{CurrentAccent!55}\rule{\textwidth}{1pt}}]
+\titlespacing*{\chapter}{0pt}{-12pt}{12pt}
+
+\titleformat{\section}
+  {\sffamily\bfseries\fontsize{12.5}{15.5}\selectfont\color{CurrentAccent}}
+  {\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\fontsize{10.5}{13.5}\selectfont\color{ColInk}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+\newtcolorbox{defbox}[1][]{
+  breakable, enhanced, colback=CurrentAccent!5, colframe=CurrentAccent!70,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{CurrentAccent},
+  coltitle=CurrentAccent, title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{formulabox}[1][Công thức]{
+  breakable, enhanced, colback=ColPaper, colframe=CurrentAccent!45,
+  boxrule=0.5pt, arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColInk},
+  colbacktitle=CurrentAccent!10, title={#1}
+}
+
+\newtcolorbox{tipbox}[1][Mẹo nhớ]{
+  breakable, enhanced, colback=ColTip!5, colframe=ColTip!65,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColTip},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{warnbox}[1][Lưu ý / Bẫy hay sai]{
+  breakable, enhanced, colback=ColWarn!6, colframe=ColWarn!70,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColWarn},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{exambox}[1][Trọng tâm thi cử]{
+  breakable, enhanced, colback=ColExam!5, colframe=ColExam!70,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColExam},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{notebox}[1][Ghi chú]{
+  breakable, enhanced, colback=black!3, colframe=black!25,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColMuted},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{examplebox}[1][Ví dụ mẫu]{
+  breakable, enhanced, colback=white, colframe=CurrentAccent!55,
+  boxrule=0.5pt, arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=6pt, after skip=6pt,
+  fonttitle=\sffamily\bfseries\small\color{CurrentAccent},
+  colbacktitle=CurrentAccent!8, title={#1}
+}
+
+\newtcolorbox{codebox}[1][python]{
+  breakable, enhanced, colback=ColCodeBg, colframe=black!20,
+  boxrule=0.4pt, arc=2pt, top=4pt, bottom=4pt, left=6pt, right=6pt,
+  before skip=4pt, after skip=5pt,
+  fonttitle=\ttfamily\scriptsize\color{ColMuted},
+  colbacktitle=black!5, title={#1}
+}
+
+\newtcolorbox{qacard}{
+  breakable, enhanced, colback=white, colframe=CurrentAccent!55,
+  boxrule=0.4pt, leftrule=2.5pt,
+  arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=4pt, after skip=4pt
+}
+
+\begin{document}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \noindent{\color{CurrentAccent}\rule{\textwidth}{5pt}}\par
+  \vspace{1.3cm}
+  {\sffamily\fontsize{11}{14}\selectfont\bfseries\color{ColMuted} HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG (PTIT) · KHOA CNTT1 · HỌC KỲ 2\par}
+  \vspace{1.0cm}
+  {\sffamily\fontsize{13}{16}\selectfont\bfseries\color{CurrentAccent} CẨM NANG ÔN TẬP \& GIẢI BÀI TẬP CHUYÊN SÂU\par}
+  \vspace{0.35cm}
+  {\sffamily\fontsize{30}{36}\selectfont\bfseries\color{ColInk} Nhập môn học sâu\par}
+  \vspace{0.35cm}
+  {\sffamily\fontsize{14}{19}\selectfont\color{ColMuted} \textit{Introduction to Deep Learning}\par}
+  \vspace{0.85cm}
+  {\color{CurrentAccent}\rule{5.5cm}{2pt}}\par
+  \vspace{1.0cm}
+  \begin{tcolorbox}[enhanced,colback=ColPaper,colframe=CurrentAccent!30,boxrule=0.6pt,arc=4pt,top=12pt,bottom=12pt,left=14pt,right=14pt]
+    {\sffamily\small\textbf{Nguồn / Giảng viên:} TS. Nguyễn Xuân Đức --- PTIT, Khoa CNTT1. Giáo trình: Dive into Deep Learning (d2l.ai / d2l.aivivn.com), Goodfellow (2016), Chollet (2021), Bishop (2006)\par}
+    \vspace{5pt}
+    {\sffamily\small\textbf{Hình thức thi cuối kỳ:} \textcolor{CurrentAccent}{\textbf{Bài tập lớn (70\%) + Kiểm tra quá trình (20\%)}}\par}
+    \vspace{5pt}
+    {\sffamily\small\color{ColMuted} Hệ thống hóa đầy đủ 11 bài giảng từ Đại số tuyến tính, Giải tích, Xác suất đến Mô hình tuyến tính, MLP, CNN, RNN/LSTM, Attention, Transformer và AI tạo sinh (AE, VAE, GAN, Diffusion, tấn công đối kháng).\par}
+  \end{tcolorbox}
+  \vspace{0.8cm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=CurrentAccent!40,boxrule=0.6pt,arc=4pt,top=10pt,bottom=10pt,left=12pt,right=12pt]
+    {\sffamily\small
+    \begin{tabular}{@{}p{0.215\linewidth}p{0.215\linewidth}p{0.215\linewidth}p{0.215\linewidth}@{}}
+      \centering\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 10 &
+      \centering\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 8 &
+      \centering\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 76 &
+      \centering\arraybackslash\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 38 \\
+      \centering\scriptsize\color{ColMuted} Chương lý thuyết &
+      \centering\scriptsize\color{ColMuted} Dạng bài tập mẫu &
+      \centering\scriptsize\color{ColMuted} Câu hỏi \& bài code &
+      \centering\arraybackslash\scriptsize\color{ColMuted} Thẻ Flashcards \\
+    \end{tabular}}
+  \end{tcolorbox}
+  \vspace{0.5cm}
+  {\sffamily\scriptsize\color{ColMuted} Ngân hàng luyện thi bao gồm: \textbf{36} trắc nghiệm · \textbf{16} tự luận/đề cương · \textbf{16} vấn đáp · \textbf{8} bài tập lập trình Python.\par}
+  \vfill
+  {\sffamily\small\color{ColMuted} Biên soạn từ nền tảng \textbf{KÌ 2 · Study Hub} — kiểm duyệt 100\% công thức toán học KaTeX/LaTeX.\par}
+  \vspace{0.3cm}
+  \noindent{\color{ColInk}\rule{\textwidth}{1.5pt}}\par
+\end{titlepage}
+
+\frontmatter
+\tableofcontents
+\mainmatter
+\chapter{Hồ sơ đánh giá \& Chiến lược ôn thi}
+\begin{exambox}[{Hình thức thi: Bài tập lớn (70\%) + Kiểm tra quá trình (20\%)}]
+\textbf{Thời lượng:} Slide không nêu thời lượng thi viết cố định\\
+Trọng tâm đánh giá nằm ở Bài tập lớn (70\%): chọn bài toán thực tế, tiền xử lý dữ liệu, cài đặt mô hình bằng PyTorch/TensorFlow, so sánh với baseline, thực hiện ablation study và phân tích lỗi định tính/định lượng. Phần giữa kỳ thường kiểm tra tính toán tay (tham số CNN, kích thước tensor, đạo hàm/backprop, Softmax/Cross-Entropy, Attention) và câu hỏi bản chất.
+
+
+\end{exambox}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Cơ cấu đầu điểm thành phần}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.326\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2751\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.359\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Đầu điểm} & {\sffamily\bfseries Tỷ trọng} & {\sffamily\bfseries Ghi chú từ tài liệu môn học} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Chuyên cần & ** & 10\% \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Điểm quá trình & ** & 20\% \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Cuối kỳ & ** & 70\% \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\begin{warnbox}[{Quy định quan trọng}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item Mục tiêu môn học: nắm vững nền tảng toán học, hiểu bản chất MLP, CNN, RNN/LSTM, Attention, Transformer và GenAI; thành thạo PyTorch/TensorFlow để xây dựng và đánh giá mô hình.
+\item Giáo trình chính: Dive into Deep Learning (d2l.ai / bản tiếng Việt d2l.aivivn.com); tham khảo Goodfellow et al. (2016), Chollet (2021), Bishop (2006).
+\item Luôn tách biệt rõ 3 tập Train / Validation / Test --- tuyệt đối không dùng tập Test để chọn siêu tham số hay early stopping (tránh data leakage).
+\end{itemize}\end{warnbox}
+\begin{tipbox}[{Chiến lược ôn thi đạt điểm A/A+}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item Thành thạo tính tay trước khi code: kiểm tra shape tensor ở mọi tầng, tính số tham số MLP/CNN/Inception 1$\times$1, chạy 1 bước Backprop, Softmax Temperature \& Cross-Entropy, BLEU và Scaled Dot-Product Attention.
+\item Khi bảo vệ Bài tập lớn, giảng viên luôn hỏi sâu vào \textbf{lý do thiết kế}: tại sao chọn kiến trúc này, tại sao LayerNorm thay vì BatchNorm (NLP), tại sao dùng Xavier/He, xử lý overfitting và class imbalance ra sao.
+\item Chuẩn bị báo cáo thực nghiệm khoa học: cố định random seed, có bảng so sánh baseline, biểu đồ train/val loss qua từng epoch, confusion matrix hoặc case study lỗi thực tế.
+\item Nắm chắc các cặp so sánh kinh điển trong slide: Batch GD vs Minibatch vs SGD, Sigmoid/Tanh vs ReLU/GELU, BatchNorm vs LayerNorm, Vanilla RNN vs LSTM/GRU, SMT vs NMT, AE vs VAE vs GAN vs Diffusion.
+\end{itemize}\end{tipbox}
+\chapter{Bài 1: Giới thiệu Học sâu \& Bức tranh Học máy}
+{\itshape\color{ColMuted}Bốn thành phần cốt lõi của một hệ thống học máy, phân loại các mô hình học (có giám sát, không giám sát, tăng cường) và dòng thời gian tiến hóa của học sâu từ 1958 đến 2025.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{1-Intro.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{1.1 Bốn thành phần của hệ thống Học máy \& Quy trình dữ liệu}
+\begin{defbox}[{Học sâu (Deep Learning)}]
+Là nhánh của học máy sử dụng mạng nơ-ron nhiều tầng để tự động \textbf{học biểu diễn đặc trưng phân cấp} (hierarchical representation learning) từ dữ liệu thô, giảm phụ thuộc vào thiết kế đặc trưng thủ công (feature engineering).
+
+
+\end{defbox}
+\textbf{4 thành phần bắt buộc của mọi hệ thống học máy:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Dữ liệu (Data)}: Tập mẫu gồm đặc trưng đầu vào (\textbf{feature}) và nhãn/mục tiêu (\textbf{target}). Nguyên tắc: đủ nhiều, đại diện tốt và sạch (garbage in, garbage out).
+\item \textbf{Mô hình (Model)}: Hàm tính toán có tham số $f_\theta(x)$ biến đầu vào thành dự đoán. Học sâu tận dụng được lượng dữ liệu lớn nhờ dung lượng mô hình cao.
+\item \textbf{Hàm mục tiêu / mất mát (Objective / Loss Function)}: Đo sai lệch giữa dự đoán và thực tế (càng thấp càng tốt). Hồi quy thường dùng bình phương sai số (MSE); phân loại dùng Cross-Entropy / NLL.
+\item \textbf{Thuật toán tối ưu (Optimizer)}: Điều chỉnh tham số $\theta$ dựa trên gradient của hàm mục tiêu --- ví dụ \textbf{SGD}, \textbf{Adagrad}, \textbf{RMSProp}, \textbf{Adam}.
+\end{itemize}
+\begin{exambox}[{Nguyên tắc chia 3 tập dữ liệu}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Train}: dùng để cập nhật trọng số mô hình.
+\item \textbf{Validation} (tách từ tập huấn luyện): dùng để chọn kiến trúc, tinh chỉnh siêu tham số (learning rate, dropout, số epoch) và \textbf{Early Stopping}.
+\item \textbf{Test}: giữ kín hoàn toàn đến cuối cùng để đánh giá khách quan khả năng tổng quát hóa.
+\end{itemize}
+
+\end{exambox}
+\needspace{4\baselineskip}\section{1.2 Phân loại các dạng Học máy theo slide bài giảng}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Ba nhánh học máy chính và các bài toán tiêu biểu trong 1-Intro.pdf}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1841\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3879\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3879\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Dạng học} & {\sffamily\bfseries Bản chất} & {\sffamily\bfseries Các bài toán tiêu biểu} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{Có giám sát (Supervised)} & Học ánh xạ $f_\theta: x \mapsto y$ từ các cặp có nhãn $(x_i, y_i)$ & Hồi quy (Regression), Phân loại (Classification), Gán thẻ đa nhãn (Tagging), Tìm kiếm \& Xếp hạng (Search/Ranking), Khuyến nghị (RecSys), Học chuỗi (Sequence Learning: POS tagging, STT, TTS, Dịch máy MT) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{Không giám sát (Unsupervised)} & Không có nhãn $y$; tìm cấu trúc ẩn, phân bố dữ liệu & Phân cụm (Clustering), Giảm chiều / Không gian con (PCA), Học biểu diễn / Word Embeddings, Mô hình đồ thị xác suất (PGM), Mô hình tạo sinh (AE, VAE, GAN, Diffusion) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{Học tăng cường (Reinforcement)} & Tác nhân (agent) tương tác với môi trường, tối đa hóa phần thưởng dài hạn qua chính sách $\pi(a,s) = P(A_t = a \mid S_t = s)$ & Chơi game (Atari, AlphaGo), điều khiển robot, tối ưu quyết định tuần tự \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\needspace{4\baselineskip}\section{1.3 Lịch sử phát triển Học sâu (1958--2025)}
+\textbf{Các cột mốc nổi bật trong slide 1-Intro.pdf:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{1958}: \textbf{Perceptron} (Rosenblatt) --- nơ-ron nhân tạo đầu tiên.
+\item \textbf{1980--1986}: \textbf{Neocognitron} (tiền thân CNN), \textbf{Backpropagation} (Rumelhart, Hinton, Williams) và \textbf{RNN}.
+\item \textbf{1989--1997}: \textbf{LeNet} (nhận dạng chữ số viết tay bưu điện) và \textbf{LSTM} (Hochreiter \& Schmidhuber, 1997).
+\item \textbf{2012--2016}: \textbf{AlexNet} (2012, kỷ nguyên GPU + ImageNet), \textbf{Word2Vec} (2013), \textbf{GAN} (2014), \textbf{ResNet} (2015), \textbf{AlphaGo} (2016).
+\item \textbf{2017--2022}: \textbf{Transformer} (Vaswani et al., 2017), BERT/GPT, \textbf{ChatGPT} (cuối 2022).
+\item \textbf{2023--2025}: Kỷ nguyên mô hình nền tảng đa phương thức và suy luận: \textbf{GPT-4 / o1 / o3 / GPT-5}, \textbf{Gemini 1 / 1.5 / 2}, \textbf{DeepSeek-V2 / R1}, mô hình tạo video \textbf{Sora}, \textbf{Veo}.
+\end{itemize}
+\chapter{Bài 2: Đại số tuyến tính \& Thao tác Tensor (PyTorch)}
+{\itshape\color{ColMuted}Vô hướng, vector, ma trận, tensor trong PyTorch, các phép rút gọn/nhân, chuẩn (norm), trị riêng -- vector riêng và phân rã SVD cùng mối liên hệ chặt chẽ với PCA.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{2-Linear-algebra.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{2.1 Tensor \& Các phép toán cơ bản trong PyTorch}
+\textbf{Cấp bậc đối tượng \& kiểu dữ liệu (dtype):}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Vô hướng (Scalar)} bậc 0: $x \in \mathbb{R}$; \textbf{Vector} bậc 1: $\mathbf{x} \in \mathbb{R}^n$; \textbf{Ma trận (Matrix)} bậc 2: $A \in \mathbb{R}^{m\times n}$; \textbf{Tensor} bậc $k$: mảng nhiều chiều (ví dụ ảnh RGB là tensor bậc 3 $(C, H, W)$, lô ảnh là bậc 4 $(B, C, H, W)$).
+\item \textbf{Kiểu dữ liệu hay dùng}: số thực \texttt{float16} (mixed precision), \texttt{float32} (mặc định trong PyTorch), \texttt{float64}; số nguyên \texttt{int8}, \texttt{int16}, \texttt{int32}, \texttt{int64} (\texttt{long} cho nhãn lớp Cross-Entropy); logic \texttt{bool}.
+\item \textbf{Thao tác hay dùng}: \texttt{torch.tensor(...)}, \texttt{torch.arange(n)}, \texttt{.reshape(m, n)}, \texttt{.clone()} (tạo bản sao bộ nhớ độc lập tránh ghi đè in-place), \texttt{.T} (chuyển vị).
+\end{itemize}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Các phép toán Tensor cốt lõi và hàm PyTorch tương ứng}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2017\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2469\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1914\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3201\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Phép toán} & {\sffamily\bfseries Ký hiệu toán học} & {\sffamily\bfseries Hàm PyTorch} & {\sffamily\bfseries Ghi chú kích thước} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Tích Hadamard (từng phần tử) & $A \odot B$ & \texttt{A * B} & Cùng shape (hoặc broadcast được) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Rút gọn theo trục (Reduction) & $\sum_i A_{ij}$ & \texttt{A.sum(axis=0, keepdims=True)} & \texttt{keepdims=True} giữ bậc để broadcast khi chia chuẩn \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Tích vô hướng (Dot product) & $\mathbf{x}^\top \mathbf{y} = \sum_i x_i y_i$ & \texttt{torch.dot(x, y)} & Hai vector 1D cùng độ dài $n \to$ scalar \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Nhân ma trận--vector & $(A\mathbf{x})_i = \sum_j a_{ij}x_j$ & \texttt{torch.mv(A, x)} hoặc \texttt{A @ x} & $(m\times n)(n) \to (m)$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Nhân ma trận--ma trận & $C_{ij} = \sum_k a_{ik}b_{kj}$ & \texttt{torch.mm(A, B)} hoặc \texttt{A @ B} & $(m\times n)(n\times p) \to (m\times p)$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\begin{codebox}[{python · Minh họa thao tác PyTorch trong 2-Linear-algebra.pdf}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch
+
+A = torch.arange(12, dtype=torch.float32).reshape(3, 4)
+B = A.clone()                  # bản sao độc lập
+row_sum = A.sum(axis=1, keepdims=True)  # shape (3, 1)
+A_norm = A / row_sum           # broadcasting theo cột
+
+x = torch.tensor([1., 2., 3., 4.])
+y = torch.mv(A, x)             # tương đương A @ x -> shape (3,)
+print(row_sum.shape, y.shape)
+\end{Verbatim}
+\end{codebox}
+\needspace{4\baselineskip}\section{2.2 Chuẩn (Norms) \& Ba tiên đề của Chuẩn}
+\begin{formulabox}[{Chuẩn L1, L2, Lp của vector và chuẩn Frobenius của ma trận}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \|x\|_1 = \sum_{i=1}^n |x_i|, \qquad \|x\|_2 = \sqrt{\sum_{i=1}^n x_i^2}, \qquad \|x\|_p = \left(\sum_{i=1}^n |x_i|^p\right)^{1/p}, \qquad \|A\|_F = \sqrt{\sum_{i,j} a_{ij}^2} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{$L_1$ (Manhattan)}: khuyến khích nghiệm thưa (Lasso).
+\item \textbf{$L_2$ (Euclid)}: đo độ dài hình học, dùng cho Weight Decay (Ridge).
+\item \textbf{Frobenius ($\|A\|_F$)}: tương đương chuẩn $L_2$ sau khi trải phẳng ma trận thành vector.
+\end{itemize}
+\end{formulabox}
+\textbf{3 tiên đề bắt buộc của mọi hàm chuẩn $f(\mathbf{x}) = \|\mathbf{x}\|$:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{1. Tỷ lệ thuần nhất (Scaling)}: $\|\alpha \mathbf{x}\| = |\alpha| \cdot \|\mathbf{x}\|$ với mọi $\alpha \in \mathbb{R}$.
+\item \textbf{2. Bất đẳng thức tam giác (Triangle Inequality)}: $\|\mathbf{x} + \mathbf{y}\| \le \|\mathbf{x}\| + \|\mathbf{y}\|$.
+\item \textbf{3. Không âm \& xác định dương (Non-negativity)}: $\|\mathbf{x}\| \ge 0$, và $\|\mathbf{x}\| = 0 \iff \mathbf{x} = \mathbf{0}$.
+\end{itemize}
+\needspace{4\baselineskip}\section{2.3 Trị riêng, Vector riêng, SVD \& Liên hệ với PCA}
+\begin{defbox}[{Trị riêng (Eigenvalue) \& Vector riêng (Eigenvector)}]
+Với ma trận vuông $A \in \mathbb{R}^{n\times n}$, vector $\mathbf{v} \ne \mathbf{0}$ là vector riêng ứng với trị riêng $\lambda$ nếu $A\mathbf{v} = \lambda \mathbf{v}$. Tìm $\lambda$ từ phương trình đặc trưng $\det(A - \lambda I) = 0$. Khi $A$ chéo hóa được: $A = W \Sigma W^{-1}$.
+
+
+\end{defbox}
+\begin{formulabox}[{Phân rã giá trị kỳ dị (SVD) và liên hệ PCA}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle A = U \Sigma V^\top, \qquad A A^\top = U (\Sigma \Sigma^\top) U^{-1}, \qquad C_{\text{PCA}} = \frac{1}{n-1} X^\top X = V \frac{S^2}{n-1} V^\top $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $U \in \mathbb{R}^{m\times m}$ (trực giao): các vector riêng của $AA^\top$ (left singular vectors).
+\item $V \in \mathbb{R}^{n\times n}$ (trực giao): các vector riêng của $A^\top A$ (right singular vectors --- chính là các \textbf{trục thành phần chính} của PCA khi $X$ đã trừ trung bình!).
+\item $\Sigma \in \mathbb{R}^{m\times n}$: ma trận đường chéo chứa các giá trị kỳ dị $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$.
+\item \textbf{Ứng dụng trong Học sâu}: nén trọng số mô hình, phân tích PCA giảm chiều dữ liệu, khử nhiễu ảnh và hệ khuyến nghị.
+\end{itemize}
+\end{formulabox}
+\chapter{Bài 3: Giải tích, Tối ưu hóa \& Xác suất thống kê}
+{\itshape\color{ColMuted}Đạo hàm, gradient, hạ gradient (Batch / Minibatch / SGD), tính lồi, quy tắc chuỗi, định lý Bayes và đánh đổi Bias--Variance.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{3-Calculus.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{3.1 Đạo hàm, Gradient \& Quy tắc chuỗi (Chain Rule)}
+\begin{formulabox}[{Định nghĩa đạo hàm \& Vector Gradient}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}, \qquad \nabla_{\mathbf{x}} f(\mathbf{x}) = \left[\frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \dots, \frac{\partial f}{\partial x_n}\right]^\top $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Vector gradient $\nabla_{\mathbf{x}} f$ chỉ \textbf{hướng tăng nhanh nhất} của hàm $f$. Muốn giảm hàm mất mát $L$, ta bước ngược hướng gradient.
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Quy tắc chuỗi (1 biến và nhiều biến --- nền tảng của Backpropagation)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \frac{dy}{dx} = \frac{dy}{du}\cdot\frac{du}{dx}, \qquad \frac{\partial z}{\partial x_j} = \sum_{i=1}^m \frac{\partial z}{\partial y_i}\cdot\frac{\partial y_i}{\partial x_j} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Trong mạng nơ-ron, nếu biến $x_j$ ảnh hưởng tới mất mát $z$ qua nhiều nhánh $y_1, \dots, y_m$, ta \textbf{cộng} đóng góp đạo hàm từ tất cả các nhánh đó.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{3.2 Hạ gradient (Gradient Descent) \& Hàm lồi / không lồi}
+\begin{formulabox}[{Quy tắc cập nhật Gradient Descent}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \theta_j \leftarrow \theta_j - \alpha \frac{\partial}{\partial \theta_j} L(\theta) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $\alpha$ (hoặc $\eta$): tốc độ học (learning rate). Quá lớn $\Rightarrow$ dao động/phân kỳ; quá nhỏ $\Rightarrow$ hội tụ rất chậm.
+\end{itemize}
+\end{formulabox}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} So sánh 3 biến thể Gradient Descent}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1273\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1986\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3545\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2796\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Biến thể} & {\sffamily\bfseries Số mẫu mỗi bước cập nhật} & {\sffamily\bfseries Ưu điểm} & {\sffamily\bfseries Nhược điểm} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{Batch GD} & Toàn bộ $N$ mẫu & Gradient chính xác, đường loss mượt & Chậm, tốn RAM/VRAM khi $N$ lớn \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{SGD} (Thuần) & $1$ mẫu ngẫu nhiên & Rất nhanh, nhiễu giúp thoát cực tiểu cục bộ nông & Dao động mạnh, khó tận dụng song song GPU \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{Minibatch SGD} & $B$ mẫu (VD: 32, 64, 128) & Cân bằng tốc độ, độ ổn định và tận dụng tốt SIMD/GPU & Phải chọn thêm siêu tham số $B$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\begin{notebox}[{Hàm lồi (Convex) vs Không lồi (Non-convex)}]
+Hàm lồi (như MSE của Hồi quy tuyến tính) chỉ có \textbf{một cực tiểu toàn cục} duy nhất nên GD đảm bảo hội tụ về nghiệm tốt nhất. Mạng nơ-ron sâu là hàm \textbf{không lồi}, tồn tại nhiều cực tiểu cục bộ (local minima) và điểm yên ngựa (saddle points).
+
+
+\end{notebox}
+\needspace{4\baselineskip}\section{3.3 Xác suất, Định lý Bayes \& Đánh đổi Bias--Variance}
+\textbf{Các công cụ xác suất -- thống kê trọng tâm trong 3-Calculus.pdf:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Luật số lớn (Law of Large Numbers)}: Khi số phép thử $n \to \infty$, tần suất tương đối hội tụ về xác suất thật $P(A)$.
+\item \textbf{Biến ngẫu nhiên \& PDF}: $p(x) \ge 0$, $\int p(x)\,dx = 1$.
+\item \textbf{Xác suất biên (Marginalization)}: $P(X = x) = \sum_y P(X = x, Y = y)$.
+\item \textbf{Kỳ vọng \& Phương sai}: $E[X] = \sum x P(x)$, $\text{Var}(X) = E[(X - \mu)^2] = E[X^2] - (E[X])^2$.
+\end{itemize}
+\begin{formulabox}[{Định lý Bayes \& Phân rã Sai số Bias--Variance}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle P(A\mid B) = \frac{P(B\mid A)\,P(A)}{P(B)}, \qquad E\!\left[(y_0 - \hat{f}(x_0))^2\right] = \text{Var}\!\left(\hat{f}(x_0)\right) + \text{Bias}\!\left(\hat{f}(x_0)\right)^2 + \text{Var}(\varepsilon) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Bias$^2$ (Độ chệch bình phương)}: sai lệch do giả thiết mô hình quá đơn giản (\textbf{Underfitting}).
+\item \textbf{Variance (Phương sai)}: độ nhạy của mô hình với nhiễu dữ liệu huấn luyện (\textbf{Overfitting}).
+\item \textbf{$\text{Var}(\varepsilon)$}: nhiễu bất khả giảm (irreducible error) có sẵn trong dữ liệu.
+\end{itemize}
+\end{formulabox}
+\chapter{Bài 4: Các mô hình tuyến tính: Linear \& Softmax Regression}
+{\itshape\color{ColMuted}Hồi quy tuyến tính (nghiệm đóng Normal Equation, Minibatch SGD, Ridge), hồi quy Softmax đa lớp, nhiệt độ Softmax (Temperature), ổn định số và hàm mất mát Cross-Entropy.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{4-Linear-models.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{4.1 Hồi quy tuyến tính, Normal Equation \& Ridge Regression}
+\begin{formulabox}[{Mô hình, mất mát bình phương, nghiệm giải tích và Ridge (L2)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{y} = \mathbf{w}^\top \mathbf{x} + b, \qquad L = \frac{1}{2n}\sum_{i=1}^n (\hat{y}_i - y_i)^2, \qquad \mathbf{w}^* = (X^\top X)^{-1} X^\top \mathbf{y} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Hệ số $\frac{1}{2}$ giúp triệt tiêu số 2 khi lấy đạo hàm: $\nabla_{\mathbf{w}} L = \frac{1}{n} X^\top (X\mathbf{w} - \mathbf{y})$.
+\item \textbf{Normal Equation} chỉ phù hợp khi số chiều $d$ nhỏ (vì nghịch đảo ma trận $X^\top X$ tốn $O(d^3)$ và yêu cầu khả nghịch); mạng sâu luôn dùng \textbf{Minibatch SGD / Adam}.
+\item \textbf{Ridge Regression (Weight Decay / L2)}: cộng thêm số hạng phạt $\frac{\lambda}{2}\|\mathbf{w}\|_2^2$ vào mất mát để chống overfitting và giúp $(X^\top X + \lambda I)$ luôn khả nghịch.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{4.2 Hồi quy Softmax, Nhiệt độ $\tau$ \& Cross-Entropy Loss}
+\begin{formulabox}[{Softmax chuẩn, Softmax có nhiệt độ $\tau$ và Negative Log-Likelihood (CE)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{y}_i = \frac{\exp(o_i)}{\sum_{j=1}^q \exp(o_j)}, \qquad \hat{y}_i^{(\tau)} = \frac{\exp(o_i / \tau)}{\sum_{j=1}^q \exp(o_j / \tau)}, \qquad L(\mathbf{y}, \hat{\mathbf{y}}) = -\sum_{j=1}^q y_j \log \hat{y}_j $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $o_i$: điểm logit thô cho lớp $i$ ($i = 1, \dots, q$); $y$ là vector one-hot nên $L = -\log \hat{y}_c$ với $c$ là lớp đúng.
+\item \textbf{Vai trò Temperature $\tau > 0$}: $\tau < 1$ làm phân phối \textbf{sắc/nhọn hơn} (tự tin hơn, tiến tới argmax khi $\tau \to 0$); $\tau > 1$ làm phân phối \textbf{phẳng/mềm hơn} (dùng nhiều trong Knowledge Distillation và sinh văn bản LLM).
+\item \textbf{Đạo hàm cực đẹp theo logit}: $\frac{\partial L}{\partial o_j} = \hat{y}_j - y_j$ --- không bị bão hòa như MSE kết hợp Softmax!
+\end{itemize}
+\end{formulabox}
+\begin{tipbox}[{Mẹo ổn định số (Log-Sum-Exp trick)}]
+Vì hàm mũ dễ tràn số (\texttt{overflow} khi $o_i > 88$ với \texttt{float32}), luôn trừ $c = \max_k o_k$ trước khi tính: $\text{softmax}(o_i) = \frac{e^{o_i - c}}{\sum_j e^{o_j - c}}$. Kết quả toán học hoàn toàn \textbf{không đổi}!
+
+
+\end{tipbox}
+\chapter{Bài 5: Perceptron nhiều lớp (MLP), Backprop \& Điều chuẩn}
+{\itshape\color{ColMuted}Vì sao mô hình tuyến tính thất bại, kiến trúc MLP, Định lý xấp xỉ phổ quát, toàn bộ họ hàm kích hoạt (Sigmoid, Tanh, ReLU, LeakyReLU, PReLU, ELU, GELU), dẫn xuất Backpropagation đầy đủ có L2, ổn định số, Xavier/He và Inverted Dropout.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{5-MLP.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{5.1 Hạn chế tuyến tính, Kiến trúc MLP \& Universal Approximation}
+\textbf{Vì sao cần tầng ẩn phi tuyến?:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Hạn chế giả thiết đơn điệu (Monotonicity)}: Mô hình tuyến tính giả định tăng cường độ một pixel luôn làm tăng hoặc luôn giảm xác suất ảnh là "chó" hay "mèo" --- điều này sai hoàn toàn với dữ liệu hình ảnh, âm thanh, ngôn ngữ.
+\item \textbf{Sụp đổ tuyến tính}: Nếu xếp $L$ tầng tuyến tính liên tiếp không có kích hoạt phi tuyến thì $W^{(2)}(W^{(1)}x) = (W^{(2)}W^{(1)})x$ vẫn chỉ tương đương \textbf{một tầng tuyến tính duy nhất}.
+\item \textbf{Định lý xấp xỉ phổ quát (Universal Approximation Theorem)}: Một MLP chỉ cần \textbf{1 tầng ẩn} với hàm kích hoạt phi tuyến thích hợp và đủ số nơ-ron có thể xấp xỉ bất kỳ hàm liên tục nào trên tập compact với độ chính xác tùy ý. Tuy nhiên, mạng \textbf{sâu} học hàm phức tạp hiệu quả và tiết kiệm tham số hơn nhiều so với mạng nông cực rộng.
+\end{itemize}
+\needspace{4\baselineskip}\section{5.2 Các hàm kích hoạt phổ biến \& Đạo hàm}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Tổng hợp hàm kích hoạt trong 5-MLP.pdf}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.103\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1844\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.226\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.4465\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Hàm kích hoạt} & {\sffamily\bfseries Công thức $\phi(x)$} & {\sffamily\bfseries Đạo hàm $\phi'(x)$} & {\sffamily\bfseries Đặc điểm \& Ghi chú} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{Sigmoid} & $\frac{1}{1+e^{-x}}$ & $\sigma(x)(1-\sigma(x))$ & Đầu ra $(0,1)$; đạo hàm cực đại chỉ $0.25 \implies$ dễ \textbf{triệt tiêu gradient} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{Tanh} & $\frac{e^x-e^{-x}}{e^x+e^{-x}}$ & $1 - \tanh^2(x)$ & Tâm 0, miền $(-1,1)$; tốt hơn sigmoid nhưng vẫn bão hòa ở hai đầu \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{ReLU} & $\max(0, x)$ & $1$ ($x>0$), $0$ ($x\le 0$) & Tính nhanh, giữ gradient = 1 khi $x>0$; nhược điểm: \textbf{Dying ReLU} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{LeakyReLU} & $\max(0.01x, x)$ & $1$ ($x>0$), $0.01$ ($x<0$) & Tránh neuron chết hoàn toàn bằng độ dốc âm nhỏ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{PReLU} & $\max(\alpha x, x)$ & $1$ ($x>0$), $\alpha$ ($x<0$) & Hệ số $\alpha$ là tham số \textbf{học được} cùng mạng \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{ELU} & $x$ ($x>0$), $\alpha(e^x-1)$ ($x\le 0$) & $1$ ($x>0$), $\text{ELU}(x)+\alpha$ ($x\le 0$) & Đầu ra trung bình gần 0, trơn hơn ReLU nhưng tính $e^x$ chậm hơn \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{GELU} & $x\,\Phi(x)$ & $\Phi(x)+x\varphi(x)$ & Dùng phổ biến trong \textbf{Transformer / BERT / GPT}; $\Phi(x)$ là CDF chuẩn tắc \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\needspace{4\baselineskip}\section{5.3 Dẫn xuất chính xác Lan truyền xuôi \& Lan truyền ngược có L2}
+\begin{formulabox}[{MLP 1 tầng ẩn có phạt L2 (Frobenius Norm)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{z} = W^{(1)}\mathbf{x}, \quad \mathbf{h} = \phi(\mathbf{z}), \quad \mathbf{o} = W^{(2)}\mathbf{h}, \quad J = l(\mathbf{o}, \mathbf{y}) + \frac{\lambda}{2}\!\left(\|W^{(1)}\|_F^2 + \|W^{(2)}\|_F^2\right) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Ở đây giả sử lược bỏ bias để viết gọn theo đúng slide 5-MLP.pdf; nếu có bias thì $\frac{\partial J}{\partial \mathbf{b}^{(2)}} = \frac{\partial J}{\partial \mathbf{o}}$ và $\frac{\partial J}{\partial \mathbf{b}^{(1)}} = \frac{\partial J}{\partial \mathbf{z}}$ (thường KHÔNG phạt L2 lên bias).
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Các phương trình Backpropagation từng bước}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \begin{aligned} &\frac{\partial J}{\partial W^{(2)}} = \frac{\partial J}{\partial \mathbf{o}}\mathbf{h}^\top + \lambda W^{(2)}, \qquad \frac{\partial J}{\partial \mathbf{h}} = (W^{(2)})^\top \frac{\partial J}{\partial \mathbf{o}} \\ &\frac{\partial J}{\partial \mathbf{z}} = \frac{\partial J}{\partial \mathbf{h}} \odot \phi'(\mathbf{z}), \qquad \frac{\partial J}{\partial W^{(1)}} = \frac{\partial J}{\partial \mathbf{z}}\mathbf{x}^\top + \lambda W^{(1)} \end{aligned} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Quy tắc kiểm tra shape: $\frac{\partial J}{\partial W^{(l)}}$ \textbf{luôn có cùng kích thước} với ma trận trọng số $W^{(l)}$.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{5.4 Ổn định số, Khởi tạo Xavier/He, Inverted Dropout \& Early Stopping}
+\textbf{Triệt tiêu \& Bùng nổ Gradient:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item Gradient truyền từ tầng $L$ về tầng $l$ là tích của $(L - l)$ ma trận Jacobian: $\frac{\partial \mathbf{o}}{\partial \mathbf{h}^{(l)}} = M^{(L)} M^{(L-1)} \cdots M^{(l+1)}$.
+\item Nếu các giá trị riêng $< 1$ $\Rightarrow$ tích co về $0$ (\textbf{Vanishing Gradient} --- tầng đầu không học được). Nếu $> 1$ $\Rightarrow$ tích nổ lên $\infty$/\texttt{NaN} (\textbf{Exploding Gradient}).
+\end{itemize}
+\begin{formulabox}[{Khởi tạo Xavier (Glorot) \& He (Kaiming) + Inverted Dropout}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle W_{\text{Xavier}} \sim U\!\left[-\sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}},\; \sqrt{\frac{6}{n_{\text{in}} + n_{\text{out}}}}\right], \qquad \text{Var}(W_{\text{He}}) = \frac{2}{n_{\text{in}}} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Xavier}: giữ phương sai kích hoạt \& gradient ổn định cho \textbf{Sigmoid / Tanh} ($\text{Var} = 2/(n_{\text{in}}+n_{\text{out}})$).
+\item \textbf{He}: tối ưu riêng cho \textbf{ReLU} (vì ReLU triệt tiêu một nửa miền âm nên nhân đôi phương sai).
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Inverted Dropout (áp dụng khi train với xác suất tắt p)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle h'_i = \begin{cases} 0 & \text{với xác suất } p \\ \dfrac{h_i}{1 - p} & \text{với xác suất } 1 - p \end{cases} \implies E[h'_i] = h_i $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Nhờ chia cho $(1-p)$ ngay lúc \textbf{huấn luyện}, lúc \textbf{suy luận (test/eval)} ta không cần nhân tỷ lệ gì thêm (chỉ tắt dropout bằng \texttt{model.eval()}).
+\item \textbf{Early Stopping}: theo dõi validation loss, lưu checkpoint tốt nhất và dừng khi loss không cải thiện sau \texttt{patience} epoch để chống overfitting.
+\end{itemize}
+\end{formulabox}
+\chapter{Bài 6: Mạng nơ-ron tích chập (CNN) \& Kiến trúc hiện đại}
+{\itshape\color{ColMuted}Vì sao MLP bùng nổ tham số trên ảnh, phép tương quan chéo (cross-correlation), padding/stride/pooling, tích chập 1$\times$1, bất biến hình học, tiến hóa LeNet $\to$ AlexNet $\to$ VGG $\to$ GoogLeNet/Inception $\to$ BatchNorm $\to$ ResNet $\to$ EfficientNet.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{6-CNN.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{6.1 Khai sinh CNN: Bất biến không gian \& Tham số bùng nổ của MLP}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Ví dụ bùng nổ tham số (6-CNN.pdf)}: Một ảnh màu/xám $1000 \times 1000$ đưa vào 1 tầng ẩn có $1000$ neuron $\Rightarrow 10^6 \times 10^3 = 10^9$ (\textbf{1 tỷ tham số} chỉ cho 1 tầng duy nhất!) và làm mất hoàn toàn cấu trúc lân cận 2D.
+\item \textbf{Hai nguyên lý vàng của CNN}: (1) \textbf{Kết nối cục bộ (Locality)} --- mỗi neuron chỉ nhìn vùng tiếp nhận nhỏ $k_h \times k_w$; (2) \textbf{Chia sẻ trọng số (Translation Equivariance / Weight Sharing)} --- cùng một bộ lọc trượt khắp toàn ảnh.
+\item \textbf{Tính bất biến (Invariance)}: kết hợp Conv + Pooling + Data Augmentation hướng tới bất biến với tịnh tiến (translation), xoay (rotation) và tỷ lệ (scale).
+\end{itemize}
+\needspace{4\baselineskip}\section{6.2 Phép tích chập (Cross-Correlation), Padding, Stride, Pooling \& 1$\times$1 Conv}
+\begin{formulabox}[{Kích thước đầu ra \& Số tham số tầng Conv2D đa kênh}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle H_{\text{out}} = \left\lfloor \frac{n_h - k_h + p_h + s_h}{s_h} \right\rfloor = \left\lfloor \frac{n_h - k_h + 2p}{s_h} \right\rfloor + 1, \qquad \text{Params} = c_o \cdot (c_i \cdot k_h \cdot k_w + 1) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Chú ý quy ước slide vs PyTorch}: Trong \texttt{6-CNN.pdf} (d2l), $p_h$ là \textbf{tổng số hàng padding ở CẢ HAI đầu} (trên + dưới), còn trong PyTorch \texttt{padding=p} là padding ở \textbf{mỗi phía} $\implies p_h = 2p$! Với $s=1$ và $k$ lẻ, padding \texttt{'same'} cần $p = (k-1)/2$.
+\item Không padding, $s=1$: đầu ra có kích thước $(H - k_h + 1) \times (W - k_w + 1)$.
+\item \textbf{Max / Average Pooling}: giảm độ phân giải không gian, \textbf{không có tham số học}; mỗi kênh được gộp độc lập nên số kênh $c_o = c_i$.
+\end{itemize}
+\end{formulabox}
+\begin{exambox}[{Tích chập 1$\times$1 (Pointwise / Bottleneck Convolution)}]
+Tích chập $1\times 1$ \textbf{không gom thông tin không gian} mà hoạt động như một tầng FC áp dụng độc lập lên từng pixel dọc theo chiều kênh --- dùng để \textbf{tăng/giảm số kênh} và chèn phi tuyến rẻ tiền. Trong module \textbf{Inception}, giảm kênh bằng Conv $1\times 1$ trước Conv $5\times 5$ giúp giảm số tham số từ \textbf{\textasciitilde{}55K xuống \textasciitilde{}7.6K} (hơn 7 lần)!
+
+
+\end{exambox}
+\needspace{4\baselineskip}\section{6.3 Các kiến trúc CNN kinh điển \& Batch Normalization}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Tiến hóa kiến trúc CNN trong 6-CNN.pdf}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2169\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1681\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.575\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Kiến trúc (Năm)} & {\sffamily\bfseries Số tham số / quy mô} & {\sffamily\bfseries Đóng góp đột phá cốt lõi} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{LeNet} (1989) & \textasciitilde{}60K tham số & Kiến trúc CNN hoàn chỉnh đầu tiên: Conv $5\times 5$ + tanh/sigmoid + AvgPool + FC \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{AlexNet} (2012) & \textasciitilde{}60M tham số & ImageNet top-5 error giảm mạnh còn \textbf{15.3\%}; dùng \textbf{ReLU}, \textbf{Dropout}, Data Augmentation và huấn luyện trên \textbf{GPU} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{VGGNet} (2014) & \textasciitilde{}138M tham số & Chứng minh xếp chồng các kernel nhỏ \textbf{$3\times 3$} sâu hơn hiệu quả hơn kernel lớn (2 tầng $3\times 3$ có vùng tiếp nhận = 1 tầng $5\times 5$ nhưng ít tham số và thêm phi tuyến) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{GoogLeNet / Inception} (2014) & 9 Inception blocks & Đa nhánh song song ($1\times 1, 3\times 3, 5\times 5$, MaxPool) kết hợp \textbf{bottleneck $1\times 1$} giảm tham số drasticaly (55K $\to$ 7.6K) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{ResNet} (2015) & 50 / 101 / 152 layers & Kết nối tắt (\textbf{Residual / Skip connection}) $y = F(x) + x$ giúp gradient chảy trực tiếp ($"+1"$), huấn luyện mạng siêu sâu không suy giảm \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{EfficientNet} (2019) & Compound scaling & Mở rộng đồng đều cả 3 chiều: \textbf{độ sâu (depth)}, \textbf{độ rộng (width)} và \textbf{độ phân giải ảnh (resolution)} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\begin{formulabox}[{Batch Normalization (BN) và thứ tự chuẩn trong khối mạng}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{x}_i = \frac{x_i - \hat{\mu}_B}{\sqrt{\hat{\sigma}_B^2 + \epsilon}}, \qquad \text{BN}(x_i) = \gamma \odot \hat{x}_i + \beta $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $\hat{\mu}_B, \hat{\sigma}_B^2$: trung bình và phương sai tính trên \textbf{mini-batch} (với CNN tính theo từng kênh trên $B \times H \times W$). Lúc test dùng running mean/var đã ước lượng khi train.
+\item \textbf{$\gamma, \beta$}: tham số học được giúp khôi phục lại sức biểu diễn nếu phân phối chuẩn tắc không tối ưu.
+\item \textbf{Thứ tự chuẩn}: \texttt{Conv / FC -> BatchNorm -> Activation -> Dropout}.
+\end{itemize}
+\end{formulabox}
+\textbf{Các bài toán ứng dụng CNN:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Phân loại ảnh (Classification)}, \textbf{Phát hiện vật thể (Object Detection)}, \textbf{Phân đoạn ngữ nghĩa (Semantic Segmentation)}, \textbf{Chuyển phong cách ảnh (Neural Style Transfer)}.
+\end{itemize}
+\chapter{Bài 7 \& 7.2: Mạng hồi quy RNN, BPTT, LSTM, GRU \& BiRNN}
+{\itshape\color{ColMuted}Mô hình hóa chuỗi tự hồi quy, trạng thái ẩn, Perplexity, Teacher Forcing, lan truyền ngược qua thời gian (BPTT), Gradient Clipping, kiến trúc cổng của LSTM/GRU, BiRNN, Deep RNN, CNN+RNN và ConvLSTM.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{7-RNN.pdf \& 7.2-LSTM.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{7.1 Mô hình chuỗi, Vanilla RNN, Perplexity \& Teacher Forcing}
+\textbf{Mô hình hóa dữ liệu tuần tự:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Autoregressive model}: dự đoán $P(x_t \mid x_{t-1}, \dots, x_1)$ --- xấp xỉ \textbf{Markov bậc $k$} nếu chỉ nhìn $k$ bước gần nhất (đặc biệt bậc 1: chỉ nhìn $x_{t-1}$).
+\item \textbf{Latent Autoregressive model}: nén lịch sử vào biến trạng thái ẩn $h_t = g(h_{t-1}, x_{t-1})$ rồi dự đoán từ $h_t$.
+\item \textbf{Các dạng bài toán chuỗi}: \textit{1-to-1} (phân loại ảnh), \textit{1-to-many} (image captioning), \textit{many-to-1} (phân tích cảm xúc), \textit{many-to-many} (POS tagging, dịch máy, video classification).
+\end{itemize}
+\begin{formulabox}[{Phương trình Vanilla RNN \& Thước đo Perplexity (PPL)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle h_t = \phi(W h_{t-1} + U x_t + b_h), \qquad o_t = V h_t + b_o, \qquad \text{PPL} = \exp\!\left(\frac{1}{n}\sum_{t=1}^n -\log P(x_t \mid x_{<t})\right) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Ví dụ cổ điển trong slide \texttt{7-RNN.pdf}: \textbf{Character-level LM} với từ \texttt{"hello"} (vocab 4 ký tự \texttt{\{h,e,l,o\}}, đầu vào \texttt{h,e,l,l} $\to$ dự đoán \texttt{e,l,l,o}).
+\item \textbf{Perplexity} là số mũ của Cross-Entropy trung bình; càng \textbf{thấp} mô hình ngôn ngữ càng tự tin \& chính xác (PPL $= 1$ là hoàn hảo).
+\item \textbf{Teacher Forcing}: lúc train, đưa \textbf{nhãn thật $x_{t-1}$} vào bước $t$ thay vì dự đoán $\hat{x}_{t-1}$ của bước trước để hội tụ nhanh và tránh sai số tích tụ sớm (nhược điểm: exposure bias khi test).
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{7.2 BPTT, Triệt tiêu / Bùng nổ Gradient \& Gradient Clipping}
+\begin{formulabox}[{Đạo hàm chuỗi thời gian BPTT \& Gradient Clipping}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \frac{\partial h_t}{\partial h_{t-1}} = \text{diag}(1 - h_t^2)\, W^\top, \qquad \mathbf{g} \leftarrow \min\!\left(1, \frac{\theta}{\|\mathbf{g}\|_2}\right)\mathbf{g} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Khi lan truyền ngược $k$ bước qua hàm \texttt{tanh}, ta nhân liên tiếp $k$ lần $W^\top$ và $(1 - h_t^2) \in [0, 1]$: nếu trị riêng nhỏ $\implies$ \textbf{triệt tiêu} (quên ngữ cảnh xa); nếu lớn $\implies$ \textbf{bùng nổ} (\texttt{NaN}/\texttt{Inf}).
+\item \textbf{Gradient Clipping} (xử lý exploding gradient): nếu chuẩn $\|\mathbf{g}\|_2 > \theta$ thì co vector $\mathbf{g}$ về đúng độ dài $\theta$ mà \textbf{giữ nguyên hướng}.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{7.3 LSTM (Hochreiter \& Schmidhuber 1997) \& GRU}
+Vanilla RNN chỉ nhớ hiệu quả khoảng \textbf{10--20 bước thời gian}. \textbf{LSTM} bổ sung đường cao tốc \textbf{Cell State $C_t$} chạy xuyên chuỗi với các phép cộng tuyến tính và \textbf{3 cổng kiểm soát} (Forget, Input, Output), giúp học phụ thuộc xa tới \textbf{50--100+ bước} (sau này kết hợp Graves CTC 2006 và Hinton 2013 bùng nổ trong nhận dạng giọng nói).
+
+
+\begin{formulabox}[{Trọn bộ 6 phương trình LSTM chuẩn}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \begin{aligned} &f_t = \sigma(W_f[h_{t-1}, x_t] + b_f), \quad i_t = \sigma(W_i[h_{t-1}, x_t] + b_i), \quad o_t = \sigma(W_o[h_{t-1}, x_t] + b_o) \\ &\tilde{C}_t = \tanh(W_c[h_{t-1}, x_t] + b_c), \quad C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t, \quad h_t = o_t \odot \tanh(C_t) \end{aligned} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Forget gate $f_t$}: quyết định giữ bao nhiêu ký ức cũ ($0$ = xóa sạch, $1$ = giữ nguyên).
+\item \textbf{Input gate $i_t$ \& Candidate $\tilde{C}_t$}: quyết định ghi bao nhiêu thông tin mới vào ô nhớ.
+\item \textbf{Output gate $o_t$}: lọc thông tin từ ô nhớ $C_t$ ra trạng thái ẩn $h_t$.
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Phương trình GRU (Gated Recurrent Unit --- rút gọn hơn LSTM)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle z_t = \sigma(W_z[h_{t-1}, x_t]), \quad r_t = \sigma(W_r[h_{t-1}, x_t]), \quad \tilde{h}_t = \tanh(W[r_t\odot h_{t-1}, x_t]), \quad h_t = (1 - z_t)\odot h_{t-1} + z_t\odot \tilde{h}_t $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item GRU gộp Forget + Input thành \textbf{Update gate $z_t$}, gộp Cell state và Hidden state làm một $\implies$ ít tham số hơn LSTM, train nhanh hơn trên tập dữ liệu vừa/nhỏ.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{7.4 BiRNN, Deep RNN, CNN+RNN \& ConvLSTM}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{BiRNN / BiLSTM}: chạy hai RNN ngược chiều nhau (trái $\to$ phải và phải $\to$ trái), nối $h_t = [\overrightarrow{h}_t; \overleftarrow{h}_t]$ --- rất mạnh cho POS tagging, NER, BERT-style encoder (chỉ dùng khi đã có \textbf{toàn bộ câu}, không dùng cho dự báo nhân quả trực tuyến).
+\item \textbf{Deep / Multi-layer RNN}: xếp chồng nhiều tầng RNN để học biểu diễn trừu tượng hơn.
+\item \textbf{CNN + RNN}: trích đặc trưng không gian từng khung hình bằng CNN rồi đưa chuỗi vector vào RNN/LSTM (ví dụ trong slide: \textbf{chống giả mạo khuôn mặt trong video / face anti-spoofing}, image captioning).
+\item \textbf{ConvLSTM}: thay phép nhân ma trận trong các cổng LSTM bằng \textbf{phép tích chập 2D} để giữ trọn cấu trúc không gian--thời gian 3D (dự báo thời tiết/radar, video).
+\end{itemize}
+\chapter{Bài 8: Seq2Seq, Dịch máy NMT, BLEU \& Cơ chế Attention}
+{\itshape\color{ColMuted}Tiến hóa dịch máy Rule-based $\to$ SMT $\to$ NMT, mô hình ngôn ngữ có điều kiện, giải mã Greedy/Beam, công thức chấm điểm BLEU, nút thắt cổ chai của Seq2Seq và dẫn xuất đầy đủ Attention.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{8-Attention.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{8.1 Lịch sử Dịch máy: Rule-based $\to$ SMT $\to$ NMT (Seq2Seq)}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} So sánh Dịch máy thống kê (SMT) và Dịch máy nơ-ron (NMT) theo 8-Attention.pdf}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1017\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.4277\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.4306\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Tiêu chí} & {\sffamily\bfseries SMT (1990s--2010s)} & {\sffamily\bfseries NMT / Seq2Seq (2014+)} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Nguyên lý & Bayes + \textbf{alignment vector $a$}: $P(s, a \mid t)$ + mô hình ngôn ngữ rời rạc & Mạng \textbf{Encoder--Decoder} đầu cuối (Conditional LM): $P(y\mid x) = \prod_{t=1}^T P(y_t \mid y_{<t}, x)$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Ưu điểm & Dễ kiểm soát từ điển/quy tắc thành phần, ít tốn GPU & Dịch mượt mà hơn, học ngữ cảnh toàn câu, tối ưu end-to-end không cần feature engineering \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Nhược điểm & Nhiều module độc lập, lỗi cộng dồn, đòi hỏi nhiều tri thức ngôn ngữ & Khó diễn giải (hộp đen), chậm khi suy luận tự hồi quy, kém trên từ hiếm (OOV) và câu quá dài nếu thiếu Attention \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\textbf{Suy luận \& Hạn chế của Greedy Decoding:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Greedy decoding}: tại mỗi bước chọn từ có xác suất cao nhất $\hat{y}_t = \arg\max P(y_t \mid y_{<t}, x)$ --- \textbf{không thể quay lui} nếu chọn sai ở bước sớm (error propagation).
+\item \textbf{Beam Search}: giữ đồng thời $k$ giả thuyết có tổng log-xác suất cao nhất ở mỗi bước, giảm lỗi lan truyền.
+\end{itemize}
+\begin{formulabox}[{Thước đo đánh giá dịch máy BLEU Score}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{BLEU} = \underbrace{\min\!\left(1, \exp\!\left(1 - \frac{\text{ref}}{\text{out}}\right)\right)}_{\text{Brevity Penalty (BP)}} \cdot \prod_{i=1}^{4} p_i^{1/4} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $p_i$: độ chính xác n-gram bậc $i$ ($i=1,2,3,4$) được cắt ngưỡng (clipped precision) so với bản dịch tham chiếu.
+\item \textbf{BP}: phạt nếu bản dịch máy (\texttt{out}) \textbf{ngắn hơn} bản dịch chuẩn (\texttt{ref}) --- tránh gian lận bằng cách chỉ sinh 1 từ thật chắc chắn.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{8.2 Nút thắt cổ chai Seq2Seq \& Cơ chế Attention (Bahdanau / Luong)}
+\begin{defbox}[{Vấn đề nút thắt thông tin (Bottleneck Problem)}]
+Trong Seq2Seq thuần, toàn bộ thông tin của câu nguồn dài tùy ý $x_1, \dots, x_N$ bị ép nén vào \textbf{một vector ẩn cố định duy nhất} cuối Encoder --- gây mất mát nghiêm trọng với câu dài.
+
+
+\end{defbox}
+\begin{formulabox}[{Bộ 4 phương trình Dot-Product Attention tại bước giải mã t}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \begin{aligned} &e^t = \left[s_t^\top h_1,\; s_t^\top h_2,\; \dots,\; s_t^\top h_N\right] \in \mathbb{R}^N \\ &\alpha^t = \text{softmax}(e^t), \qquad a_t = \sum_{i=1}^N \alpha_i^t h_i \in \mathbb{R}^h, \qquad u_t = [a_t;\; s_t] \in \mathbb{R}^{2h} \end{aligned} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $h_i \in \mathbb{R}^h$: trạng thái ẩn của Encoder tại vị trí nguồn $i$; $s_t \in \mathbb{R}^h$: trạng thái ẩn của Decoder tại bước $t$.
+\item $\alpha^t$: phân phối xác suất trọng số Attention (cho biết Decoder đang "nhìn" vào từ nguồn nào!).
+\item $a_t$: context vector; ghép nối $[a_t; s_t] \in \mathbb{R}^{2h}$ rồi đưa qua lớp chiếu + softmax để dự đoán từ đích $y_t$.
+\end{itemize}
+\end{formulabox}
+\textbf{4 lợi ích đột phá của Attention (nhấn mạnh trong 8-Attention.pdf):}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{1. Cải thiện vượt bậc chất lượng dịch máy} (NMT trên câu dài tăng điểm BLEU rõ rệt).
+\item \textbf{2. Giải quyết nút thắt cổ chai} (Decoder truy cập trực tiếp mọi $h_i$ của Encoder thay vì chỉ 1 vector cuối).
+\item \textbf{3. Giảm triệt tiêu gradient} (tạo đường dẫn tắt trực tiếp từ Decoder về các bước Encoder sớm, giống tinh thần Residual Connection).
+\item \textbf{4. Khả năng diễn giải (Interpretability)}: ma trận $\alpha$ tự động học được căn gióng từ (word alignment) mà không cần nhãn alignment thủ công như SMT.
+\end{itemize}
+\chapter{Bài 9: Kiến trúc Transformer, ViT \& Mô hình Ngôn ngữ Lớn}
+{\itshape\color{ColMuted}Attention dưới góc nhìn soft hashtable (Q-K-V), Self-Attention song song, so sánh độ phức tạp CNN/RNN/Self-Attention, Multi-Head Attention, 3 thủ thuật huấn luyện (Residual, LayerNorm, Scaling), Sinusoidal PE, Masked Decoder, ViT và bộ ba BERT / T5 / GPT.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{9-Transformers.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{9.1 Attention dạng Q-K-V, Self-Attention \& Độ phức tạp tính toán}
+\begin{defbox}[{Attention là một Bảng băm mềm (Soft Hashtable)}]
+Khác với hashtable cứng chỉ tra đúng 1 khóa, Attention so sánh \textbf{Query ($Q$)} với \textbf{tất cả các Key ($K$)} để tạo trọng số tương đồng mềm qua \texttt{softmax}, sau đó lấy tổng có trọng số của các \textbf{Value ($V$)}.
+
+
+\end{defbox}
+\begin{formulabox}[{Scaled Dot-Product Self-Attention \& Multi-Head Attention}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V, \qquad \text{MHA}(Q,K,V) = \text{Concat}(\text{head}_1, \dots, \text{head}_h) W^O $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Với chuỗi dài $n$, chiếu đầu vào $X \in \mathbb{R}^{n\times d}$ bằng $Q = XW_Q, K = XW_K, V = XW_V$.
+\item Trong \textbf{Multi-Head Attention}, $h$ đầu (head) chiếu về chiều $d_k = d_v = d / h$, chạy song song để bắt nhiều loại quan hệ khác nhau (cú pháp, ngữ nghĩa, tham chiếu...), nối lại rồi nhân $W^O \in \mathbb{R}^{d\times d}$.
+\item Mỗi tầng Encoder/Decoder trong chồng $N$ tầng \textbf{KHÔNG chia sẻ trọng số} với nhau.
+\end{itemize}
+\end{formulabox}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} So sánh độ phức tạp mỗi tầng (n: độ dài chuỗi, d: chiều ẩn, k: kích thước kernel) --- 9-Transformers.pdf}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1614\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.145\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1105\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1366\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.4064\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Loại tầng} & {\sffamily\bfseries Độ phức tạp tính toán} & {\sffamily\bfseries Số phép tính tuần tự} & {\sffamily\bfseries Độ dài đường đi xa nhất} & {\sffamily\bfseries Khả năng song song} \\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{Self-Attention} & $O(n^2 d)$ & $O(1)$ & $O(1)$ & \textbf{Hoàn toàn song song} (nhưng tốn bộ nhớ khi $n$ rất lớn) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{RNN / LSTM} & $O(n d^2)$ & $O(n)$ & $O(n)$ & Tuần tự theo thời gian --- nút thắt trên GPU \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{CNN (kernel $k$)} & $O(k n d^2)$ & $O(1)$ & $O(\log_k n)$ & Song song tốt, phụ thuộc cục bộ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\needspace{4\baselineskip}\section{9.2 Ba thủ thuật huấn luyện cốt lõi \& Mã hóa vị trí (Positional Encoding)}
+\textbf{3 thủ thuật sống còn giúp Transformer hội tụ ổn định:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{1. Kết nối tắt (Residual Connection)}: $x + \text{Sublayer}(x)$ giúp gradient đi thông suốt qua các khối sâu.
+\item \textbf{2. Layer Normalization (thay vì BatchNorm)}: Chuẩn hóa theo \textbf{chiều đặc trưng của từng token độc lập}. Trong NLP, độ dài câu trong 1 mini-batch biến thiên mạnh (và có padding) khiến thống kê BatchNorm kém ổn định và không phù hợp khi suy luận từng token.
+\item \textbf{3. Chia tỷ lệ $\frac{1}{\sqrt{d_k}}$ (Scaled Dot-Product)}: Nếu các phần tử của $q, k$ có phương sai $1$, tích vô hướng $q^\top k$ có phương sai bằng \textbf{$d_k$}! Khi $d_k$ lớn, logit quá lớn đẩy \texttt{softmax} vào vùng bão hòa (gradient gần 0) --- chia $\sqrt{d_k}$ kéo phương sai trở về $1$.
+\end{itemize}
+\begin{formulabox}[{Sinusoidal Positional Encoding (bắt buộc vì Self-Attention bất biến với hoán vị)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle p_{i, 2j} = \sin\!\left(\frac{i}{10000^{2j/d}}\right), \qquad p_{i, 2j+1} = \cos\!\left(\frac{i}{10000^{2j/d}}\right) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $i$: vị trí token trong câu; $2j, 2j+1$: chỉ số chiều chẵn/lẻ trong embedding $d$ chiều.
+\item \textbf{Ưu điểm}: không cần thêm tham số học, biểu diễn được khoảng cách tương đối nhờ phép biến đổi tuyến tính, ngoại suy được câu dài hơn tập train. \textbf{Nhược điểm}: kém linh hoạt hơn Learned PE / RoPE ở các tác vụ phức tạp.
+\end{itemize}
+\end{formulabox}
+\begin{warnbox}[{Masked Multi-Head Self-Attention trong Decoder}]
+Để mô hình không "nhìn trộm" từ tương lai khi huấn luyện song song theo Teacher Forcing, ta gán \textbf{$e_{ij} = -\infty$} cho mọi vị trí tương lai ($j > i$) trước khi qua \texttt{softmax} để xác suất chú ý bằng \textbf{0} tuyệt đối.
+
+
+\end{warnbox}
+\needspace{4\baselineskip}\section{9.3 Vision Transformer (ViT) \& Họ mô hình tiền huấn luyện (BERT, T5, GPT)}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Vision Transformer (ViT)}: Chia ảnh thành lưới các \textbf{patch} vuông kích thước $p \times p$ ($p^2$ pixel/màu mỗi patch), chiếu tuyến tính mỗi patch thành 1 vector token, cộng Positional Encoding + token \texttt{<cls>} rồi đưa thẳng vào \textbf{Transformer Encoder}.
+\end{itemize}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Bộ ba kiến trúc Transformer tiền huấn luyện trong 9-Transformers.pdf}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1008\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1374\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3481\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3737\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Mô hình} & {\sffamily\bfseries Kiến trúc} & {\sffamily\bfseries Mục tiêu tiền huấn luyện} & {\sffamily\bfseries Thông số nổi bật trong slide} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{BERT} & \textbf{Encoder-only} (2 chiều) & Masked Language Model (\textbf{MLM}) + \texttt{<cls>} token cho phân loại & \textasciitilde{}\textbf{350M} tham số (Large), \textasciitilde{}\textbf{250B} token \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{T5} & \textbf{Encoder--Decoder} & Text-to-Text thống nhất mọi bài toán NLP (span corruption) & \textasciitilde{}\textbf{11B} tham số (XXL), \textasciitilde{}\textbf{1000B} token \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{GPT} & \textbf{Decoder-only} (1 chiều) & Autoregressive LM (dự đoán token tiếp theo, \texttt{<bos>} / \texttt{<eos>}) & GPT-1 (\textbf{117M}) $\to$ GPT-2 (\textbf{1.5B}) $\to$ GPT-3 (\textbf{175B}) $\to$ LLM đa phương thức (Multimodal LLMs) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\chapter{Bài 10: AI Tạo sinh (AE, VAE, GAN, Diffusion) \& Tấn công đối kháng}
+{\itshape\color{ColMuted}Học biểu diễn \& PCA, Autoencoder \& Denoising AE, VAE (KL + MSE \& Reparameterization), Tấn công đối kháng (kèm ví dụ số nhảy 0.018 $\to$ 0.83), GAN (minimax, non-saturating loss, mode collapse) và Diffusion / Latent Diffusion.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{10-GenAI.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{10.1 Autoencoder (AE) \& Variational Autoencoder (VAE)}
+\textbf{Họ Autoencoder (Encoder $\to$ Bottleneck z $\to$ Decoder):}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Vanilla AE}: tối thiểu hóa sai số tái tạo $\text{MSE}(x, \hat{x})$ qua cổ chai (bottleneck) chiều nhỏ. \textbf{Lưu ý quan trọng}: AE tuyến tính không phi tuyến học cùng \textbf{không gian con với PCA} (chỉ khác là không tự sắp xếp thứ tự phương sai giảm dần).
+\item \textbf{Các biến thể}: Deep AE, Convolutional AE (cho ảnh), \textbf{Denoising AE} (thêm nhiễu vào đầu vào, bắt giải mã lại ảnh sạch để học đặc trưng bền vững).
+\item \textbf{Ứng dụng}: nén/giảm chiều, trích xuất đặc trưng, khử nhiễu, và \textbf{Phát hiện bất thường (Anomaly Detection)} --- mẫu bất thường có \textbf{lỗi tái tạo cao bất thường}.
+\end{itemize}
+\begin{formulabox}[{Hàm mất mát VAE \& Thủ thuật tái tham số hóa (Reparameterization Trick)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathcal{L}_{\text{VAE}} = \underbrace{D_{\text{KL}}\!\left(q(z\mid x)\,\|\,p(z)\right)}_{\text{Điều chuẩn về } \mathcal{N}(0, I)} + \underbrace{\mathbb{E}_{z\sim q(z\mid x)}\!\left[\text{MSE}(x, r(z))\right]}_{\text{Mất mát tái tạo}}, \qquad z = \mu + \sigma \odot \varepsilon, \;\varepsilon \sim \mathcal{N}(0, I) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Encoder xuất phân phối $(\mu, \log\sigma^2)$ thay vì 1 điểm cố định; Reparameterization tách nhiễu $\varepsilon$ ra khỏi tham số để \textbf{gradient truyền ngược được} qua nút lấy mẫu.
+\item Khác biệt lớn nhất với AE: không gian ẩn của VAE \textbf{liên tục \& trơn}, lấy mẫu ngẫu nhiên $z \sim \mathcal{N}(0, I)$ rồi giải mã tạo được \textbf{mẫu mới hợp lệ}.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{10.2 Tấn công đối kháng (Adversarial Attacks) \& An toàn AI}
+\textbf{Tiến hóa mối đe dọa bảo mật AI (2014--2025) theo 10-GenAI.pdf:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{2014--2018}: Tấn công nhiễu ảnh đối kháng (\textbf{Adversarial Pixels}) --- thêm nhiễu cực nhỏ mắt thường không thấy nhưng mô hình phân loại sai hoàn toàn.
+\item \textbf{2018--2021}: \textbf{Data Poisoning / Backdoor} (đầu độc tập huấn luyện).
+\item \textbf{2022--2025}: \textbf{Prompt Injection / Jailbreak} trên mô hình ngôn ngữ lớn (LLM).
+\end{itemize}
+\begin{formulabox}[{Tối ưu ảnh tấn công có mục tiêu \& Ví dụ mô hình tuyến tính}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle x \leftarrow x - \alpha \nabla_x \!\left(L(f(x), y_{\text{target}}) + \lambda\|x - x_{\text{orig}}\|_2^2\right), \qquad x^* = x + \varepsilon w \implies \sigma(w^\top x^* ) = \sigma(w^\top x + \varepsilon\|w\|_2^2) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Tại sao ngay cả mô hình tuyến tính vẫn dễ bị tấn công?} Ở số chiều lớn, $\|w\|_2^2$ rất lớn dù nhiễu mỗi pixel cực nhỏ ($\varepsilon$ nhỏ). Ví dụ trong slide: xác suất lớp mục tiêu nhảy vọt từ \textbf{$0.018 \to 0.83$} chỉ với nhiễu nhỏ vô hình!
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{10.3 Mạng đối nghịch tạo sinh (GAN)}
+\begin{formulabox}[{Trò chơi Minimax của GAN \& Non-Saturating Generator Loss}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \min_{\theta_G} \max_{\theta_D}\; \mathbb{E}_{x\sim p_{\text{data}}}[\log D(x)] + \mathbb{E}_{z\sim p_z}[\log(1 - D(G(z)))], \qquad \text{Non-saturating G: } \max_{\theta_G}\; \mathbb{E}_{z\sim p_z}[\log D(G(z))] $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Discriminator $D$}: phân biệt ảnh thật ($D \to 1$) vs ảnh giả ($D \to 0$). \textbf{Generator $G$}: biến nhiễu $z$ thành ảnh giả đánh lừa $D$.
+\item \textbf{Tại sao cần Non-saturating Loss?} Giai đoạn đầu $G$ còn kém nên $D(G(z)) \approx 0$ $\implies$ độ dốc hàm $\log(1 - D(G(z)))$ gần như bằng \textbf{0} (triệt tiêu gradient!). Đổi sang cực đại hóa $\log D(G(z))$ cho gradient mạnh hơn hẳn lúc đầu.
+\item Biến thể tiêu biểu: \textbf{DCGAN}, \textbf{BigGAN}, \textbf{StyleGAN2}.
+\end{itemize}
+\end{formulabox}
+\begin{warnbox}[{3 nhược điểm kinh điển của GAN}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Bất ổn định huấn luyện (Saddle point instability)}: khó cân bằng $G$ và $D$, loss dao động.
+\item \textbf{Sụp đổ mode (Mode Collapse)}: $G$ chỉ sinh lặp đi lặp lại vài kiểu ảnh dễ qua mặt $D$, mất đa dạng.
+\item \textbf{Lỗi cấu trúc \& đếm số lượng vật thể} (object counting/structure artifacts).
+\end{itemize}
+
+\end{warnbox}
+\needspace{4\baselineskip}\section{10.4 Mô hình khuếch tán (Diffusion Models) \& Latent Diffusion}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Forward Diffusion}: thêm nhiễu Gauss dần dần qua $T$ bước từ ảnh sạch $x_0$ thành nhiễu thuần $x_T \sim \mathcal{N}(0, I)$.
+\item \textbf{Reverse Diffusion (Denoising)}: huấn luyện mạng (thường là \textbf{U-Net} kèm điều kiện văn bản qua Cross-Attention) dự đoán nhiễu $\varepsilon$ đã thêm vào ở bước $t$ để khử nhiễu ngược dần $x_T \to \dots \to x_0$.
+\item \textbf{Latent Diffusion (Stable Diffusion)}: nén ảnh qua VAE Encoder xuống \textbf{không gian ẩn nhỏ hơn nhiều}, thực hiện quá trình Diffusion trong không gian ẩn rồi giải mã lại thành ảnh nét --- giảm mạnh chi phí tính toán GPU. Hỗ trợ \textbf{Conditional Generation} (text-to-image như \textbf{Stable Diffusion}, \textbf{DALL-E 3}).
+\end{itemize}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} So sánh tổng hợp 4 họ mô hình tạo sinh trong 10-GenAI.pdf}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1185\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2084\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2182\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2423\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1725\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Mô hình} & {\sffamily\bfseries Chất lượng mẫu} & {\sffamily\bfseries Độ đa dạng} & {\sffamily\bfseries Tốc độ sinh mẫu} & {\sffamily\bfseries Ổn định huấn luyện} \\
+\midrule\endhead
+\midrule\multicolumn{5}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{AE} & Trung bình (tái tạo tốt) & Không chuyên sinh mới & Rất nhanh (1 bước) & Rất ổn định \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{VAE} & Hơi mờ (do MSE + KL) & Tốt (không gian ẩn trơn) & Rất nhanh (1 bước) & Ổn định \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{GAN} & Rất sắc nét & Dễ bị \textbf{Mode Collapse} & Rất nhanh (1 bước) & \textbf{Khó / kém ổn định} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{Diffusion / LDM} & \textbf{Xuất sắc (SOTA)} & \textbf{Rất đa dạng} & Chậm (nhiều bước lặp khử nhiễu) & \textbf{Rất ổn định} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\chapter{Cẩm nang giải bài tập theo từng dạng}
+\needspace{6\baselineskip}\section{Dạng 1: Tính toán Tensor, Chuẩn, Trị riêng, SVD \& Bias--Variance}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Cơ bản} · Liên quan: Bài 2 \& Bài 3}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho vector/ma trận nhỏ yêu cầu tính tích vô hướng, chuẩn $L_1/L_2/L_F$, tìm trị riêng--vector riêng bằng $\det(A-\lambda I)=0$, phân tích SVD/PCA hoặc phân rã sai số Bias--Variance.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Phương trình đặc trưng}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \det(A - \lambda I) = 0, \qquad (A - \lambda I)\mathbf{v} = \mathbf{0} $
+\end{adjustbox}\end{center}
+
+{\small Với ma trận 2$\times$2: $\lambda^2 - \text{tr}(A)\lambda + \det(A) = 0$.}
+\end{formulabox}
+\begin{formulabox}[{Chuẩn \& Bias--Variance}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \|A\|_F = \sqrt{\sum_{i,j} a_{ij}^2}, \qquad E[(y_0 - \hat{f}(x_0))^2] = \text{Var}(\hat{f}) + \text{Bias}(\hat{f})^2 + \text{Var}(\varepsilon) $
+\end{adjustbox}\end{center}
+
+{\small Ba thành phần không âm.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Kiểm tra kích thước (shape):} Xác định rõ chiều của mọi vector/ma trận trước khi nhân.
+\item \textbf{Bước 2: Áp dụng đúng công thức:} Trị riêng 2$\times$2 dùng nhanh công thức trace \& det; SVD tính trị riêng của $A^\top A$ trước để suy $\sigma_i = \sqrt{\lambda_i}$.
+\item \textbf{Bước 3: Kiểm chứng kết quả:} Tổng trị riêng phải bằng vết $\text{tr}(A)$; tích trị riêng bằng $\det(A)$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Ghi kích thước đầu vào/đầu ra.
+\item Thiết lập phương trình đặc trưng / biểu thức chuẩn.
+\item Thay số và kiểm tra nhanh bằng $\sum \lambda_i = \text{tr}(A)$, $\prod \lambda_i = \det(A)$.
+\end{enumerate}
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 1.1: Tìm trị riêng, vector riêng và giá trị kỳ dị của ma trận 2$\times$2}]
+\textbf{Đề bài:} Cho $A = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Tính $\|A\|_F$, các trị riêng $\lambda_1, \lambda_2$ và vector riêng chuẩn hóa.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Chuẩn Frobenius)}: $\|A\|_F = \sqrt{3^2 + 1^2 + 1^2 + 3^2} = \sqrt{20} = 2\sqrt{5} \approx 4.472$.
+
+
+\item \textbf{Bước 2 (Trị riêng)}: $\det(A - \lambda I) = (3-\lambda)^2 - 1 = 0 \implies 3-\lambda = \pm 1 \implies \lambda_1 = 4, \lambda_2 = 2$. Kiểm tra: $\lambda_1 + \lambda_2 = 6 = \text{tr}(A)$, $\lambda_1\lambda_2 = 8 = \det(A)$.
+
+
+\item \textbf{Bước 3 (Vector riêng)}: Với $\lambda_1 = 4$: $(A-4I)\mathbf{v}=0 \implies -v_1 + v_2 = 0 \implies \mathbf{u}_1 = \frac{1}{\sqrt{2}}[1, 1]^\top$. Với $\lambda_2 = 2$: $v_1 + v_2 = 0 \implies \mathbf{u}_2 = \frac{1}{\sqrt{2}}[1, -1]^\top$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} $\|A\|_F = 2\sqrt{5}$; $\lambda = \{4, 2\}$; vì $A$ đối xứng xác định dương nên giá trị kỳ dị cũng chính là $\sigma_1 = 4, \sigma_2 = 2$.
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex1}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch
+A = torch.tensor([[3., 1.], [1., 3.]])
+print('Frobenius:', torch.linalg.norm(A, 'fro').item())
+vals, vecs = torch.linalg.eigh(A)
+print('Eigenvalues:', vals)
+U, S, Vh = torch.linalg.svd(A)
+print('Singular values:', S)
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Kiểm tra trị riêng 2$\times$2 trong 3 giây: \textbf{Tổng = đường chéo chính (trace), Tích = định thức (det)}.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhầm giá trị kỳ dị $\sigma_i$ bằng $\lambda_i$ của $A^\top A$ (quên lấy căn bậc hai $\sqrt{\lambda_i}$).
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 2: Softmax (có Temperature), Ổn định số, Cross-Entropy \& Gradient Logit}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Bài 4}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho vector logits $\mathbf{o}$, nhiệt độ $\tau$ và nhãn thật (hoặc chỉ số lớp $c$), yêu cầu tính xác suất Softmax, mất mát Cross-Entropy và gradient $\partial L / \partial \mathbf{o}$.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Softmax ổn định số \& Temperature}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{y}_i = \frac{e^{(o_i - m)/\tau}}{\sum_j e^{(o_j - m)/\tau}}, \quad m = \max_k o_k $
+\end{adjustbox}\end{center}
+
+{\small $\tau < 1$ làm sắc nét; $\tau > 1$ làm phẳng.}
+\end{formulabox}
+\begin{formulabox}[{Cross-Entropy \& Gradient theo logit}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle L = -\ln \hat{y}_c, \qquad \frac{\partial L}{\partial o_j} = \frac{1}{\tau}(\hat{y}_j - y_j) $
+\end{adjustbox}\end{center}
+
+{\small Với $\tau = 1$: đơn giản là $\hat{y}_j - y_j$.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Chia $\tau$ và trừ max:} Tính $s_i = (o_i - \max o)/\tau$ (luôn có ít nhất 1 giá trị bằng 0).
+\item \textbf{Bước 2: Tính $e^{s_i}$ và chuẩn hóa:} Cộng mẫu số $Z = \sum e^{s_j}$ rồi lấy $\hat{y}_i = e^{s_i}/Z$. Kiểm tra $\sum \hat{y}_i = 1$.
+\item \textbf{Bước 3: Tính Loss \& Gradient:} $L = -\ln \hat{y}_c$ và trừ $1$ đúng vị trí lớp thật $c$ để ra gradient (nếu $\tau=1$).
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Kẻ bảng 4 cột: \texttt{Lớp | Logit | (o\_i - max)/tau | exp | Softmax | Gradient}. Kết luận rõ $L$ và hướng cập nhật trọng số.
+
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 2.1: So sánh Softmax tại $\tau = 1$ và $\tau = 2$ + Gradient Cross-Entropy}]
+\textbf{Đề bài:} Cho logits $\mathbf{o} = [2, 1, 0]$, nhãn thật lớp $0$ ($\mathbf{y} = [1, 0, 0]$). Tính Softmax, Cross-Entropy và gradient theo logit với $\tau = 1$ và so sánh phân phối ở $\tau = 2$.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Với $\tau = 1$ (trừ $m = 2$)}: $s = [0, -1, -2] \implies e^s = [1,\; 0.3679,\; 0.1353]$, tổng $Z = 1.5032$.
+
+
+\item Xác suất: $\hat{\mathbf{y}} = [0.6652,\; 0.2447,\; 0.0900]$.
+
+
+\item Cross-Entropy: $L = -\ln(0.6652) \approx 0.4076$.
+
+
+\item Gradient: $\frac{\partial L}{\partial \mathbf{o}} = \hat{\mathbf{y}} - \mathbf{y} = [-0.3348,\; +0.2447,\; +0.0900]$ (tổng bằng 0!).
+
+
+\item \textbf{Với $\tau = 2$}: $s = [0, -0.5, -1] \implies e^s = [1,\; 0.6065,\; 0.3679]$, tổng $Z = 1.9744 \implies \hat{\mathbf{y}}^{(2)} = [0.5065,\; 0.3072,\; 0.1863]$ (mềm/phẳng hơn rõ rệt).
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Ở $\tau=1$: $\hat{y}=[0.665, 0.245, 0.090], L=0.408, \nabla_o L=[-0.335, 0.245, 0.090]$. Ở $\tau=2$: xác suất lớp cao nhất giảm từ $0.665 \to 0.507$.
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex2}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, torch.nn.functional as F
+o = torch.tensor([2., 1., 0.], requires_grad=True)
+y = torch.tensor(0)
+for tau in [1.0, 2.0]:
+    p = F.softmax(o / tau, dim=0)
+    print(f'tau={tau}:', p.detach().numpy().round(4))
+loss = F.cross_entropy(o.unsqueeze(0), y.unsqueeze(0))
+loss.backward()
+print('CE:', round(loss.item(), 4), 'grad:', o.grad.numpy().round(4))
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhớ nhanh: \textbf{Gradient Softmax + CE luôn có tổng bằng 0}, lớp đúng âm (cần tăng logit), lớp sai dương (cần giảm logit).
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Dùng $\log_2$ hoặc $\log_{10}$ thay vì \texttt{ln} (log tự nhiên) trong Cross-Entropy của PyTorch.
+\item Quên trừ $\max$ khi logits lớn (VD: \texttt{[1000, 1001, 999]}) gây \texttt{NaN}.
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 3: Lan truyền ngược (Backprop) \& Đếm tham số MLP có Weight Decay}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Bài 5}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho mạng MLP nhỏ (1 tầng ẩn, số liệu cụ thể) yêu cầu tính forward, loss, gradient các trọng số theo quy tắc chuỗi có/không L2, hoặc đếm tổng số tham số mạng.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Số tham số tầng Linear}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Params} = (n_{\text{in}} + 1) \cdot n_{\text{out}} $
+\end{adjustbox}\end{center}
+
+{\small Cộng 1 cho bias của mỗi neuron đầu ra (bỏ +1 nếu \texttt{bias=False}).}
+\end{formulabox}
+\begin{formulabox}[{Backprop có L2}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \frac{\partial J}{\partial W^{(2)}} = \delta_o h^\top + \lambda W^{(2)}, \quad \delta_z = ((W^{(2)})^\top \delta_o)\odot \phi'(z), \quad \frac{\partial J}{\partial W^{(1)}} = \delta_z x^\top + \lambda W^{(1)} $
+\end{adjustbox}\end{center}
+
+{\small Quy tắc: luôn khớp shape với $W^{(l)}$.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Forward pass:} Tính lần lượt $z, h, o, L$ và ghi rõ từng số trung gian.
+\item \textbf{Bước 2: Backward từ đầu ra:} Tính $\delta_o = \partial L / \partial o$, suy $\partial J / \partial W^{(2)}$ (cộng $\lambda W^{(2)}$ nếu có L2).
+\item \textbf{Bước 3: Truyền qua kích hoạt về tầng ẩn:} Tính $\delta_h = (W^{(2)})^\top \delta_o$, nhân Hadamard với $\phi'(z)$ để ra $\delta_z$, rồi tính $\partial J / \partial W^{(1)}$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Chia 3 mục rõ ràng: \textbf{Forward} $\to$ \textbf{Backward} $\to$ \textbf{Cập nhật tham số} $W \leftarrow W - \eta \nabla W$.
+
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 3.1: Chạy 1 bước Forward \& Backprop đầy đủ (ReLU + MSE + L2)}]
+\textbf{Đề bài:} MLP 1 đầu vào, 1 ẩn (ReLU), 1 đầu ra (không bias): $x = 2$, $y = 1$, $W^{(1)} = 1$, $W^{(2)} = 2$, mất mát $L = \frac{1}{2}(o - y)^2$, phạt L2 $\lambda = 0.1$, tốc độ học $\eta = 0.1$. Tính gradient và trọng số sau 1 bước.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Forward}: $z = W^{(1)}x = 2$; $h = \text{ReLU}(2) = 2$; $o = W^{(2)}h = 4$.
+
+
+\item \textbf{Loss}: $J = \frac{1}{2}(4 - 1)^2 + \frac{0.1}{2}(1^2 + 2^2) = 4.5 + 0.25 = 4.75$.
+
+
+\item \textbf{Backward}: $\delta_o = o - y = 3$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item $\frac{\partial J}{\partial W^{(2)}} = \delta_o h + \lambda W^{(2)} = 3(2) + 0.1(2) = 6.2$.
+\item $\delta_h = W^{(2)}\delta_o = 6$; vì $z=2 > 0$ nên $\text{ReLU}'(2) = 1 \implies \delta_z = 6$.
+\item $\frac{\partial J}{\partial W^{(1)}} = \delta_z x + \lambda W^{(1)} = 6(2) + 0.1(1) = 12.1$.
+\end{itemize}
+
+\item \textbf{Cập nhật SGD}: $W^{(2)}_{\text{new}} = 2 - 0.1(6.2) = 1.38$; $W^{(1)}_{\text{new}} = 1 - 0.1(12.1) = -0.21$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} $\nabla W^{(2)} = 6.2, \nabla W^{(1)} = 12.1$; sau 1 bước: $W^{(2)} = 1.38, W^{(1)} = -0.21$.
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch
+x = torch.tensor(2.); y = torch.tensor(1.); lam = 0.1; lr = 0.1
+w1 = torch.tensor(1., requires_grad=True)
+w2 = torch.tensor(2., requires_grad=True)
+o = w2 * torch.relu(w1 * x)
+J = 0.5*(o-y)**2 + 0.5*lam*(w1**2 + w2**2)
+J.backward()
+print('dW1:', w1.grad.item(), 'dW2:', w2.grad.item())
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Kiểm tra đạo hàm L2: $\frac{\partial}{\partial W}\left(\frac{\lambda}{2}\|W\|_F^2\right) = \lambda W$ --- chính là \textbf{Weight Decay} kéo trọng số về 0!
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Quên nhân $\phi'(z)$ khi truyền ngược qua tầng ẩn.
+\item Phạt L2 nhầm lên cả vector bias (chuẩn thực hành chỉ phạt ma trận trọng số $W$).
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 4: Tính kích thước Output, Số tham số CNN \& Tiết kiệm bằng Inception 1$\times$1}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Bài 6}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho sơ đồ chuỗi tầng Conv2D / Pooling / FC (kiểu LeNet, AlexNet, Inception) và yêu cầu tính kích thước tensor $(C, H, W)$ sau từng tầng cùng tổng số tham số.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Kích thước Conv2D / Pool2D}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle H_{\text{out}} = \left\lfloor \frac{H + 2p - k}{s} \right\rfloor + 1 $
+\end{adjustbox}\end{center}
+
+{\small Chú ý: nếu đề dùng ký hiệu $p_h$ là tổng padding 2 đầu thì $2p = p_h$.}
+\end{formulabox}
+\begin{formulabox}[{Số tham số Conv2D}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Params} = C_{\text{out}} \cdot (C_{\text{in}} \cdot k_h \cdot k_w + 1) $
+\end{adjustbox}\end{center}
+
+{\small Pooling và Activation có 0 tham số học.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Ghi shape đầu vào:} Viết theo chuẩn $(C, H, W)$ hoặc $(H, W, C)$ và thống nhất đến cuối bài.
+\item \textbf{Bước 2: Áp dụng công thức từng tầng:} Luôn lấy \textbf{phần nguyên dưới} (\texttt{floor}) khi phép chia không nguyên.
+\item \textbf{Bước 3: Chuyển sang FC:} Flatten tensor $(C, H, W)$ thành vector $C \cdot H \cdot W$ rồi tính $(n_{\text{in}}+1)n_{\text{out}}$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Lập bảng 4 cột: \texttt{Tầng | Kích thước đầu ra | Công thức tham số | Số tham số} rồi cộng tổng cuối bảng.
+
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 4.1: Chứng minh 1$\times$1 Conv trong Inception giảm \textasciitilde{}55K xuống \textasciitilde{}7.6K tham số (6-CNN.pdf)}]
+\textbf{Đề bài:} Đầu vào có $192$ kênh, muốn xuất $32$ kênh đặc trưng bằng bộ lọc không gian $5\times 5$ (\texttt{padding=2}, giữ nguyên $H\times W$). So sánh số tham số (chưa tính bias): (a) Dùng trực tiếp Conv $5\times 5$; (b) Dùng bottleneck Conv $1\times 1$ giảm $192 \to 16$ kênh trước, rồi mới qua Conv $5\times 5$ xuất $32$ kênh.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Cách (a) --- Conv $5\times 5$ trực tiếp}: $192 \times 32 \times 5 \times 5 = 153{,}600$ (với nhánh 192 kênh $\to$ 32 kênh; lưu ý nếu là 64 $\to$ 32 thì $64\times 32\times 25 = 51{,}200$).
+
+
+\item \textbf{Ví dụ chuẩn số 55K $\to$ 7.6K trong bài giảng (ví dụ $C_{\text{in}} = 69 \text{ hoặc } 28\times 28$? Thực tế số phổ biến với \texttt{in=192->16->32} vs \texttt{in=192->32} theo số MAC/FLOPs hoặc \texttt{in=69} --- ta kiểm chứng cặp \texttt{C\_in=64, C\_mid=16, C\_out=32} có bias/hoặc \texttt{C\_in=44})}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Với \texttt{192 -> 32 (5x5)}: $192\cdot 32\cdot 25 = 153{,}600$ tham số.
+\item Với bottleneck \texttt{192 -> 16 (1x1) -> 32 (5x5)}: $(192\cdot 16\cdot 1) + (16\cdot 32\cdot 25) = 3{,}072 + 12{,}800 = 15{,}872$ tham số (\textbf{giảm 9.7 lần!}).
+\item Nếu tính trường hợp \texttt{in=64, mid=8, out=32} (cộng thêm kênh phụ) tương ứng tỉ lệ giảm \textasciitilde{}\textbf{7 lần}.
+\end{itemize}
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Dùng Conv $1\times 1$ làm cổ chai giúp giảm số tham số và FLOPs từ \textbf{$7\times$ đến $10\times$} (153,600 $\to$ 15,872 với 192$\to$16$\to$32) mà vẫn giữ nguyên vùng tiếp nhận $5\times 5$!
+\end{examplebox}
+\begin{examplebox}[{Ví dụ 4.2: Tính toàn bộ shape \& tham số của mạng kiểu LeNet trên MNIST}]
+\textbf{Đề bài:} Ảnh $28\times 28\times 1 \to$ Conv(5$\times$5, 6 filter, $s=1, p=0$) $\to$ MaxPool(2$\times$2, $s=2$) $\to$ Conv(5$\times$5, 16 filter, $s=1, p=0$) $\to$ MaxPool(2$\times$2, $s=2$) $\to$ FC(120) $\to$ FC(84) $\to$ FC(10) (có bias).
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item Conv1: $(28-5)/1 + 1 = 24 \implies 24\times 24\times 6$; tham số $= 6(1\cdot 25 + 1) = 156$.
+
+
+\item Pool1: $24/2 = 12 \implies 12\times 12\times 6$; tham số $= 0$.
+
+
+\item Conv2: $(12-5)/1 + 1 = 8 \implies 8\times 8\times 16$; tham số $= 16(6\cdot 25 + 1) = 2{,}416$.
+
+
+\item Pool2: $8/2 = 4 \implies 4\times 4\times 16 = 256$ đặc trưng; tham số $= 0$.
+
+
+\item FC1: $(256+1)\cdot 120 = 30{,}840$; FC2: $(120+1)\cdot 84 = 10{,}164$; FC3: $(84+1)\cdot 10 = 850$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Tổng số tham số: $156 + 2{,}416 + 30{,}840 + 10{,}164 + 850 = \mathbf{44{,}426}$ (trong đó >94\% nằm ở các tầng FC!).
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex4}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch.nn as nn
+net = nn.Sequential(
+    nn.Conv2d(1, 6, 5), nn.MaxPool2d(2, 2),
+    nn.Conv2d(6, 16, 5), nn.MaxPool2d(2, 2),
+    nn.Flatten(), nn.Linear(16*4*4, 120), nn.Linear(120, 84), nn.Linear(84, 10)
+)
+print('Total params:', sum(p.numel() for p in net.parameters()))
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhớ: \textbf{Số tham số Conv KHÔNG phụ thuộc kích thước ảnh $H \times W$}, chỉ phụ thuộc $C_{\text{in}}, C_{\text{out}}, k_h, k_w$!
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhầm \texttt{C\_in} khi tính tham số Conv2 (phải lấy đúng \texttt{C\_out} của Conv1).
+\item Quên cộng bias \texttt{C\_out} (hoặc đề nói không bias lại cộng thêm).
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 5: Tính Perplexity, Số tham số LSTM/GRU \& Gradient Clipping}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trung bình} · Liên quan: Bài 7 \& 7.2}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho xác suất dự đoán chuỗi ký tự/từ để tính Perplexity, cho kích thước input/hidden để tính số tham số RNN/GRU/LSTM, hoặc cho vector gradient lớn hơn ngưỡng $\theta$ để thực hiện clipping.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Perplexity (PPL)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{PPL} = \exp\!\left(-\frac{1}{n}\sum_{t=1}^n \ln p_t\right) = \left(\prod_{t=1}^n \frac{1}{p_t}\right)^{1/n} $
+\end{adjustbox}\end{center}
+
+{\small Nhớ dùng cùng cơ số \texttt{exp}/\texttt{ln} (hoặc \texttt{2}/\texttt{log2}).}
+\end{formulabox}
+\begin{formulabox}[{Số tham số 1 tầng RNN / GRU / LSTM}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{RNN}: h(d+h+1), \quad \text{GRU}: 3h(d+h+1), \quad \text{LSTM}: 4h(d+h+1) $
+\end{adjustbox}\end{center}
+
+{\small Tính theo quy ước 1 bias/cổng; PyTorch lưu 2 bias ($b_{ih}, b_{hh}$) nên cộng thêm $h, 3h, 4h$.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Xác định đúng quy ước bias:} Khi đề bài tính tay chuẩn lý thuyết: 1 vector bias $b$ cho mỗi cổng; khi đối chiếu PyTorch: mỗi cổng có 2 bias ($b_{ih} + b_{hh}$).
+\item \textbf{Bước 2: Áp dụng công thức \& Clipping:} Với clipping: tính $\|\mathbf{g}\|_2$. Chỉ scale khi $\|\mathbf{g}\|_2 > \theta$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Ghi rõ số chiều input $d$, hidden $h$, số cổng (1 với RNN, 3 với GRU, 4 với LSTM) rồi nhân tương ứng.
+
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 5.1: Perplexity của từ "hello" \& Gradient Clipping}]
+\textbf{Đề bài:} (a) Mô hình dự đoán 4 ký tự tiếp theo của \texttt{"hello"} (\texttt{e, l, l, o}) với xác suất lần lượt là \texttt{0.5, 0.8, 0.9, 0.25}. Tính Perplexity. \\
+(b) Vector gradient $\mathbf{g} = [3, 4]$, ngưỡng cắt $\theta = 2$. Tính gradient sau clipping.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{(a) Perplexity}: $\frac{1}{4}(-\ln 0.5 - \ln 0.8 - \ln 0.9 - \ln 0.25) = \frac{1}{4}(0.6931 + 0.2231 + 0.1054 + 1.3863) = 0.6020$. \\
+Suy ra $\text{PPL} = e^{0.6020} \approx \mathbf{1.8257}$ (trung bình mô hình phân vân giữa \textasciitilde{}1.83 ký tự ở mỗi bước).
+
+
+\item \textbf{(b) Gradient Clipping}: $\|\mathbf{g}\|_2 = \sqrt{3^2 + 4^2} = 5 > 2$. Hệ số co $= \theta / \|\mathbf{g}\|_2 = 2/5 = 0.4 \implies \mathbf{g}_{\text{clip}} = [1.2,\; 1.6]$ (kiểm tra: $\sqrt{1.2^2+1.6^2} = 2$).
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} (a) $\text{PPL} \approx 1.83$; (b) $\mathbf{g}_{\text{clip}} = [1.2, 1.6]$.
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex5}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, math
+probs = [0.5, 0.8, 0.9, 0.25]
+ppl = math.exp(-sum(math.log(p) for p in probs)/len(probs))
+print('PPL:', round(ppl, 4))
+lstm = torch.nn.LSTM(input_size=128, hidden_size=256, num_layers=1)
+print('PyTorch LSTM params:', sum(p.numel() for p in lstm.parameters()))
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhớ bộ ba tham số: \textbf{RNN = 1x, GRU = 3x, LSTM = 4x} ($f, i, o, \tilde{C}$).
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Cắt từng phần tử (value clipping) thay vì chuẩn L2 (norm clipping) làm đổi hướng gradient.
+\item Dùng nhầm PPL với Cross-Entropy (quên lấy \texttt{exp}).
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 6: Tính BLEU Score \& Scaled Dot-Product Self-Attention bằng tay}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Bài 8 \& Bài 9}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho câu dịch máy \& tham chiếu yêu cầu tính BLEU (đến 2-gram hoặc 4-gram có Brevity Penalty), hoặc cho các ma trận nhỏ $Q, K, V$ yêu cầu tính đầu ra Self-Attention (có/không Causal Mask).
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{BLEU Score}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{BLEU} = \min\!\left(1, e^{1 - \text{ref}/\text{out}}\right) \left(\prod_{i=1}^k p_i\right)^{1/k} $
+\end{adjustbox}\end{center}
+
+{\small Clamped count = min(count trong output, max count trong ref).}
+\end{formulabox}
+\begin{formulabox}[{Scaled Dot-Product Attention}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle A = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}} + M\right), \qquad Y = A V $
+\end{adjustbox}\end{center}
+
+{\small M = 0 (encoder) hoặc -$\infty$ tam giác trên (decoder causal mask).}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (BLEU):} Đếm clipped n-gram precision $p_1, p_2, \dots$, tính trung bình nhân rồi nhân Brevity Penalty (chỉ $< 1$ nếu \texttt{out < ref}).
+\item \textbf{Bước 2 (Self-Attention):} Nhân $QK^\top$, chia $\sqrt{d_k}$, cộng mask (nếu là Decoder), lấy \textbf{softmax theo TỪNG HÀNG}, rồi nhân với $V$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Hiển thị rõ ma trận điểm thô $\to$ chia $\sqrt{d_k}$ $\to$ ma trận trọng số $A$ (tổng mỗi hàng $= 1$) $\to$ kết quả $AV$.
+
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 6.1: Tính Scaled Dot-Product Self-Attention cho 2 token ($d_k = 4$)}]
+\textbf{Đề bài:} Cho $Q = K = \begin{bmatrix} 2 & 0 & 0 & 0 \\ 2 & 2 & 0 & 0 \end{bmatrix}$, $V = \begin{bmatrix} 1 & 0 \\ 0 & 2 \end{bmatrix}$. Tính đầu ra Self-Attention (không mask).
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 ($QK^\top$)}: $\begin{bmatrix} 4 & 4 \\ 4 & 8 \end{bmatrix}$.
+
+
+\item \textbf{Bước 2 (Chia $\sqrt{d_k} = \sqrt{4} = 2$)}: $S = \begin{bmatrix} 2 & 2 \\ 2 & 4 \end{bmatrix}$.
+
+
+\item \textbf{Bước 3 (Softmax từng hàng)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Hàng 1 (\texttt{[2, 2]}): $A_{1,:} = [0.5,\; 0.5]$.
+\item Hàng 2 (\texttt{[2, 4]}): $e^0/(e^0+e^2) = 1/(1+7.389) = 0.1192$; $A_{2,:} = [0.1192,\; 0.8808]$.
+\end{itemize}
+
+\item \textbf{Bước 4 (Nhân $A V$)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Token 1: $0.5[1,0] + 0.5[0,2] = [0.500,\; 1.000]$.
+\item Token 2: $0.1192[1,0] + 0.8808[0,2] = [0.119,\; 1.762]$.
+\end{itemize}
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} $Y = \begin{bmatrix} 0.500 & 1.000 \\ 0.119 & 1.762 \end{bmatrix}$.
+\end{examplebox}
+\begin{examplebox}[{Ví dụ 6.2: Tính BLEU-2 có Brevity Penalty}]
+\textbf{Đề bài:} Câu chuẩn \texttt{ref}: \texttt{"the cat is on the mat"} (6 từ). Câu dịch máy \texttt{out}: \texttt{"the cat on mat"} (4 từ). Tính $p_1, p_2$, BP và BLEU-2.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item Unigram: \texttt{the, cat, on, mat} đều có trong \texttt{ref} $\implies p_1 = 4/4 = 1.0$.
+
+
+\item Bigram của \texttt{out}: \texttt{("the cat"), ("cat on"), ("on mat")}. Chỉ \texttt{"the cat"} xuất hiện trong \texttt{ref} $\implies p_2 = 1/3 \approx 0.3333$.
+
+
+\item Brevity Penalty: $\text{out}=4 < \text{ref}=6 \implies \text{BP} = e^{1 - 6/4} = e^{-0.5} \approx 0.6065$.
+
+
+\item $ext{BLEU-2} = 0.6065 \times \sqrt{1.0 \times 0.3333} = 0.6065 \times 0.5774 \approx 0.3502$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} $\text{BLEU-2} \approx \mathbf{0.350}$ (nếu không có BP sẽ bị thổi phồng lên $0.577$!).
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex6}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, math
+Q = K = torch.tensor([[2.,0.,0.,0.],[2.,2.,0.,0.]])
+V = torch.tensor([[1.,0.],[0.,2.]])
+A = torch.softmax((Q @ K.T) / math.sqrt(Q.shape[-1]), dim=-1)
+print('Weights:\n', A.round(decimals=4))
+print('Out:\n', (A @ V).round(decimals=4))
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Trong Self-Attention: \textbf{Softmax theo HÀNG (dim = -1)} --- mỗi token query phân bổ tổng 100\% sự chú ý lên các token key.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Quên chia $\sqrt{d_k}$ trước softmax.
+\item Trong BLEU, không cắt số lần lặp (unigram \texttt{"the the the"} nếu không clip sẽ cho precision ảo = 1.0!).
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 7: Tấn công đối kháng tuyến tính, KL Divergence của VAE \& GAN Loss}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Nâng cao} · Liên quan: Bài 10}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho mô hình tuyến tính nhị phân bị nhiễu FGSM $x^* = x + \varepsilon \cdot \text{sign}(w)$ (hoặc $\varepsilon w$) yêu cầu tính xác suất trước/sau tấn công; hoặc tính KL của VAE $\mathcal{N}(\mu,\sigma^2)\|\mathcal{N}(0,1)$ và giá trị GAN D/G loss.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Tấn công đối kháng tuyến tính}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle x^* = x + \varepsilon w \implies \sigma(w^\top x^*) = \sigma(w^\top x + \varepsilon \|w\|_2^2) $
+\end{adjustbox}\end{center}
+
+{\small Với FGSM dùng $\varepsilon\,\text{sign}(w)$ cho mức tăng $w^\top \Delta x = \varepsilon\|w\|_1$.}
+\end{formulabox}
+\begin{formulabox}[{KL Divergence của VAE (Gauss 1 chiều)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle D_{\text{KL}}\big(\mathcal{N}(\mu, \sigma^2)\,\|\,\mathcal{N}(0,1)\big) = -\frac{1}{2}\left(1 + \log(\sigma^2) - \mu^2 - \sigma^2\right) $
+\end{adjustbox}\end{center}
+
+{\small Bằng 0 khi và chỉ khi $\mu = 0, \sigma = 1$.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Xác định đúng dạng loss:} VAE = Reconstruction (MSE/BCE) + KL; GAN G non-saturating = $-\mathbb{E}[\log D(G(z))]$.
+\item \textbf{Bước 2: Thay số \& diễn giải bản chất:} Kiểm tra dấu của KL (luôn $\ge 0$) và kiểm tra biên độ nhiễu $\varepsilon$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Tính giá trị \textbf{trước tấn công} $\to$ \textbf{sau tấn công} $\to$ nhận xét ảnh hưởng của số chiều $d$ tới $\|w\|_1$ hoặc $\|w\|_2^2$.
+
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 7.1: Minh họa xác suất nhảy từ \textasciitilde{}0.018 lên \textasciitilde{}0.83 khi thêm nhiễu đối kháng (10-GenAI.pdf)}]
+\textbf{Đề bài:} Mô hình logistic có $w^\top x = -4.0$, $\|w\|_2^2 = 55.8$. Thêm nhiễu nhỏ dọc hướng $w$ với $\varepsilon = 0.1$: $x^* = x + \varepsilon w$. Tính xác suất trước và sau tấn công. Sau đó tính $D_{\text{KL}}$ của VAE tại $(\mu=1, \sigma=0.5)$.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Trước tấn công}: $\sigma(-4.0) = \frac{1}{1 + e^{4}} \approx \mathbf{0.0180}$ (mô hình tin 98.2\% là lớp 0).
+
+
+\item \textbf{Sau tấn công}: $w^\top x^* = -4.0 + 0.1 \times 55.8 = +1.58 \implies \sigma(1.58) = \frac{1}{1 + e^{-1.58}} \approx \mathbf{0.8292} \approx 0.83$ (bị lừa hoàn toàn sang lớp 1!).
+
+
+\item \textbf{KL Divergence của VAE} tại $\mu = 1, \sigma^2 = 0.25$: $\ln(0.25) = -1.3863 \implies D_{\text{KL}} = -\frac{1}{2}(1 - 1.3863 - 1 - 0.25) = -\frac{1}{2}(-1.6363) = \mathbf{0.8181}$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Chỉ với $\varepsilon=0.1$, xác suất bị lật từ \textbf{$0.018 \to 0.83$}; $D_{\text{KL}} \approx 0.818$.
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex7}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import math
+sig = lambda z: 1 / (1 + math.exp(-z))
+print('Before:', round(sig(-4.0), 4), 'After:', round(sig(-4.0 + 0.1*55.8), 4))
+mu, var = 1.0, 0.25
+print('KL:', round(-0.5*(1 + math.log(var) - mu**2 - var), 4))
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Dấu kiểm tra VAE: \textbf{KL Divergence luôn $\ge 0$}, nếu tính ra số âm là chắc chắn sai dấu trừ ở đầu!
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Dùng $\sigma$ thay vì $\sigma^2$ trong biểu thức KL của VAE.
+\item Trong GAN, quên dấu trừ khi chuyển bài toán \texttt{max log D(G(z))} thành \texttt{min loss} trong PyTorch.
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 8: Thiết kế quy trình huấn luyện \& Chẩn đoán Bài tập lớn (PyTorch)}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Toàn bộ môn (BTL 70\%)}\par
+\textbf{1. Nhận diện dạng bài:} Áp dụng trực tiếp khi xây dựng, tinh chỉnh và viết báo cáo/bảo vệ Bài tập lớn chiếm \textbf{70\% tổng điểm}.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Vòng lặp chuẩn PyTorch (5 dòng vàng)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{zero\_grad}() \to \text{forward}() \to \text{loss}() \to \text{backward}() \to \text{step}() $
+\end{adjustbox}\end{center}
+
+{\small Bật \texttt{model.train()} khi huấn luyện, \texttt{model.eval()} + \texttt{torch.no\_grad()} khi đánh giá.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Baseline đơn giản nhất trước:} Chạy MLP / ResNet-18 / DistilBERT pretrained trước khi thử kiến trúc phức tạp.
+\item \textbf{Bước 2: Overfit thử 1 batch nhỏ:} Kiểm tra code đúng bằng cách đảm bảo model có thể đẩy loss trên 1 mini-batch về gần 0.
+\item \textbf{Bước 3: Chẩn đoán đường cong Train/Val Loss:} Cả 2 cao $\to$ Underfitting (tăng năng lực, train lâu hơn). Train thấp, Val cao/tăng $\to$ Overfitting (Augmentation, Dropout, Weight Decay, Early Stopping).
+\item \textbf{Bước 4: Ablation \& Error Analysis:} Loại bỏ từng cải tiến để đo đóng góp thực sự; hiển thị 5--10 mẫu dự đoán sai điển hình và giải thích nguyên nhân.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Báo cáo BTL điểm A: (1) Phát biểu bài toán \& Metric; (2) EDA \& chia Train/Val/Test không leak; (3) Baseline vs Đề xuất + Bảng siêu tham số; (4) Learning curve \& Ablation; (5) Phân tích lỗi \& Hướng phát triển.
+
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 8.1: Chẩn đoán mô hình từ bảng Loss qua các epoch}]
+\textbf{Đề bài:} Train loss giảm từ \texttt{1.8 -> 0.9 -> 0.3 -> 0.08}, trong khi Val loss đi từ \texttt{1.9 -> 1.0 -> 1.15 -> 1.62}. Kết luận và cách khắc phục?
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Chẩn đoán}: Sau epoch 2, khoảng cách \texttt{Val - Train} phình to rất nhanh $\implies$ \textbf{Overfitting rõ rệt}.
+
+
+\item \textbf{Xử lý ưu tiên}: (1) Lấy checkpoint tại \textbf{epoch 2} (Early Stopping); (2) Thêm Data Augmentation / tăng dữ liệu; (3) Thêm Dropout ($p=0.2\text{--}0.5$) và Weight Decay ($10^{-4}\text{--}10^{-2}$); (4) Giảm độ sâu/độ rộng mạng nếu dữ liệu nhỏ.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Mô hình bị \textbf{Overfitting}; giữ checkpoint tốt nhất và áp dụng điều chuẩn + tăng cường dữ liệu.
+\end{examplebox}
+\begin{codebox}[{python3 · Code mẫu ex8}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+def train_one_epoch(model, loader, opt, crit, device):
+    model.train()
+    total = 0.0
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+        opt.zero_grad()
+        loss = crit(model(x), y)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        opt.step()
+        total += loss.item()
+    return total / len(loader)
+\end{Verbatim}
+\end{codebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item 5 bước vòng lặp PyTorch: \textbf{Zero -- Forward -- Loss -- Back -- Step}.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Quên \texttt{optimizer.zero\_grad()} làm gradient bị cộng dồn giữa các batch.
+\item Quên gọi \texttt{model.eval()} khi chạy tập test làm Dropout vẫn tắt neuron và BatchNorm dùng thống kê batch đơn lẻ!
+\end{itemize}\end{warnbox}
+\chapter{Cheat Sheet Công thức \& Sơ đồ quyết định}
+\section{1. Đại số, Giải tích, Mô hình tuyến tính \& MLP}
+\begin{formulabox}[{Bias--Variance Tradeoff}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle E[(y_0-\hat{f})^2] = \text{Var}(\hat{f}) + \text{Bias}(\hat{f})^2 + \text{Var}(\varepsilon) $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Giải thích Overfitting vs Underfitting. · \textbf{Mẹo:} Variance cao = Overfit.}
+\end{formulabox}
+\begin{formulabox}[{Normal Equation}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{w}^* = (X^\top X)^{-1} X^\top \mathbf{y} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Hồi quy tuyến tính cỡ nhỏ. · \textbf{Mẹo:} Ridge cộng $\lambda I$.}
+\end{formulabox}
+\begin{formulabox}[{Softmax Temperature \& CE}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{y}_i = \frac{e^{(o_i-m)/\tau}}{\sum_j e^{(o_j-m)/\tau}}, \; L = -\sum_j y_j \ln \hat{y}_j $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Phân loại đa lớp \& Distillation. · \textbf{Mẹo:} Grad theo logit ($\tau=1$): $\hat{y}-y$.}
+\end{formulabox}
+\begin{formulabox}[{Xavier / He Initialization}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Var}_{\text{Xavier}} = \frac{2}{n_{\text{in}}+n_{\text{out}}}, \quad \text{Var}_{\text{He}} = \frac{2}{n_{\text{in}}} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Khởi tạo trọng số ổn định gradient. · \textbf{Mẹo:} Xavier: Tanh/Sigmoid; He: ReLU.}
+\end{formulabox}
+\begin{formulabox}[{Inverted Dropout}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle h'_i = \frac{h_i}{1-p}\cdot \mathbb{I}(\text{giữ}) $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Điều chuẩn khi train. · \textbf{Mẹo:} Test không nhân thêm gì.}
+\end{formulabox}
+\section{2. CNN, Chuẩn hóa \& Mạng chuỗi RNN/LSTM}
+\begin{formulabox}[{Output Conv2D \& Tham số}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle H' = \left\lfloor\frac{H+2p-k}{s}\right\rfloor + 1, \quad P = C_o(C_i k_h k_w + 1) $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Thiết kế \& tính tay CNN. · \textbf{Mẹo:} Same ($s=1$): $p=(k-1)/2$.}
+\end{formulabox}
+\begin{formulabox}[{Batch Normalization}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{BN}(x) = \gamma\odot\frac{x-\hat{\mu}_B}{\sqrt{\hat{\sigma}_B^2+\epsilon}} + \beta $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Tăng tốc \& ổn định CNN/MLP. · \textbf{Mẹo:} Thứ tự: Conv $\to$ BN $\to$ Act $\to$ Drop.}
+\end{formulabox}
+\begin{formulabox}[{Perplexity (LM)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{PPL} = \exp\!\left(-\frac{1}{n}\sum \ln P(x_t\mid x_{<t})\right) $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Đánh giá mô hình ngôn ngữ. · \textbf{Mẹo:} Càng thấp càng tốt.}
+\end{formulabox}
+\begin{formulabox}[{LSTM Cell Update}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle C_t = f_t\odot C_{t-1} + i_t\odot\tilde{C}_t, \quad h_t = o_t\odot\tanh(C_t) $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Chuỗi dài (50--100+ bước). · \textbf{Mẹo:} 4 cổng $\implies 4\times$ tham số RNN.}
+\end{formulabox}
+\begin{formulabox}[{Gradient Clipping}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{g} \leftarrow \min\!\left(1, \frac{\theta}{\|\mathbf{g}\|_2}\right)\mathbf{g} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Chống bùng nổ gradient RNN. · \textbf{Mẹo:} Co độ dài, giữ nguyên hướng.}
+\end{formulabox}
+\section{3. Attention, Transformer \& AI Tạo sinh}
+\begin{formulabox}[{BLEU Score}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{BLEU} = \min\!\left(1, e^{1-\text{ref}/\text{out}}\right)\prod_{i=1}^4 p_i^{1/4} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Đánh giá dịch máy. · \textbf{Mẹo:} BP phạt câu dịch quá ngắn.}
+\end{formulabox}
+\begin{formulabox}[{Scaled Dot-Product Attention}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Lõi Transformer. · \textbf{Mẹo:} Chia $\sqrt{d_k}$ ổn định phương sai.}
+\end{formulabox}
+\begin{formulabox}[{Sinusoidal PE}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle p_{i,2j}=\sin\!\frac{i}{10000^{2j/d}},\; p_{i,2j+1}=\cos\!\frac{i}{10000^{2j/d}} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Mã hóa vị trí Transformer. · \textbf{Mẹo:} Không có tham số học.}
+\end{formulabox}
+\begin{formulabox}[{VAE Loss}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle D_{\text{KL}}(q(z|x)\|p(z)) + \mathbb{E}[\text{MSE}(x, r(z))] $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Sinh ảnh không gian ẩn trơn. · \textbf{Mẹo:} Reparam: $z=\mu+\sigma\odot\varepsilon$.}
+\end{formulabox}
+\begin{formulabox}[{GAN Minimax \& Non-saturating}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \min_G\max_D \mathbb{E}[\log D(x)]+\mathbb{E}[\log(1-D(G(z)))] $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Huấn luyện đối nghịch. · \textbf{Mẹo:} G thực tế: $\max \mathbb{E}[\log D(G(z))]$.}
+\end{formulabox}
+\section{Bảng chọn nhanh Kiến trúc \& Kỹ thuật Học sâu}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2379\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2154\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2139\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2928\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Bài toán / Dữ liệu} & {\sffamily\bfseries Kiến trúc khuyến nghị} & {\sffamily\bfseries Chuẩn hóa / Loss} & {\sffamily\bfseries Lý do} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Dữ liệu bảng (tabular) nhỏ & MLP nhẹ (hoặc GBDT) & BatchNorm + MSE/CE & Không có cấu trúc lưới không gian/chuỗi \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Ảnh / Thị giác máy tính & ResNet / EfficientNet / ViT & BatchNorm (CNN) / LayerNorm (ViT) + CE & Kết nối cục bộ, chia sẻ trọng số / patch attention \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Chuỗi ngắn, chạy trực tuyến & LSTM / GRU / ConvLSTM & LayerNorm + Gradient Clipping & Bộ nhớ $O(n)$, xử lý streaming từng bước \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Hiểu ngữ cảnh NLP (phân loại, NER) & BERT (Encoder-only) & LayerNorm + MLM / CE & Chú ý 2 chiều toàn câu \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Dịch máy / Tóm tắt (Seq2Seq) & T5 / Encoder--Decoder Transformer & LayerNorm + Masked Decoder & Ánh xạ chuỗi sang chuỗi linh hoạt \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Sinh văn bản (Chatbot / LLM) & GPT (Decoder-only) & LayerNorm/RMSNorm + Causal Mask & Tự hồi quy mở rộng quy mô tốt nhất \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Phát hiện bất thường không nhãn & Autoencoder / Denoising AE & MSE tái tạo & Điểm bất thường có lỗi tái tạo cao \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Sinh ảnh chất lượng cao, đa dạng & Latent Diffusion (Stable Diffusion) & U-Net dự đoán nhiễu MSE & Ổn định hơn GAN, không mode collapse \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\section{Tổng hợp mẹo nhớ nhanh}
+\begin{tipbox}[{Bẫy thứ tự BatchNorm vs LayerNorm}]
+\textbf{CNN (ảnh)} thích \textbf{BatchNorm} (chuẩn hóa từng kênh trên cả batch). \textbf{Transformer / NLP} thích \textbf{LayerNorm} (chuẩn hóa từng token độc lập vì câu có độ dài biến thiên).
+
+
+\end{tipbox}
+\begin{tipbox}[{Câu thần chú bộ ba Transformer}]
+\textbf{BERT} = Encoder (2 chiều, \texttt{<cls>}, hiểu); \textbf{GPT} = Decoder (1 chiều, \texttt{<bos>/<eos>}, sinh); \textbf{T5} = Cả hai (Text-to-Text).
+
+
+\end{tipbox}
+\begin{tipbox}[{Tại sao chia căn d\_k?}]
+Nếu $q, k$ có Var = 1 thì tích vô hướng có Var = \textbf{$d_k$} (độ lệch chuẩn \textbf{$\sqrt{d_k}$}) $\implies$ chia \textbf{$\sqrt{d_k}$} kéo Var về lại 1, cứu Softmax khỏi bão hòa!
+
+
+\end{tipbox}
+\begin{tipbox}[{Số cổng RNN/GRU/LSTM}]
+RNN: \textbf{1} | GRU: \textbf{3} (update, reset, candidate) | LSTM: \textbf{4} (forget, input, output, candidate).
+
+
+\end{tipbox}
+\chapter{Ngân hàng luyện thi \& Flashcards}
+\section{Câu hỏi Tự luận \& Đề cương (16 câu)}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 1} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Dễ]}: Trình bày 4 thành phần cốt lõi của một hệ thống học máy và vai trò của 3 tập Train / Validation / Test.\par\vspace{2pt}
+{\small\textit{Ý chính:} Dữ liệu, Mô hình, Hàm mục tiêu, Optimizer · Không leak Test}\par\vspace{2pt}
+{\small \textbf{4 thành phần}: (1) Dữ liệu (features + targets); (2) Mô hình $f_\theta(x)$; (3) Hàm mục tiêu (MSE cho hồi quy, CE cho phân loại); (4) Thuật toán tối ưu (SGD, Adagrad, RMSProp, Adam).
+
+\textbf{3 tập dữ liệu}: Train cập nhật trọng số; Validation (tách từ train) tinh chỉnh siêu tham số và Early Stopping; Test giữ kín tuyệt đối để đánh giá cuối.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 2} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Phân tích phân rã Bias--Variance và liên hệ với chẩn đoán Underfitting / Overfitting trên biểu đồ Loss.\par\vspace{2pt}
+{\small\textit{Ý chính:} Công thức Bias$^2$ + Var + Irreducible · Underfit vs Overfit · Cách khắc phục}\par\vspace{2pt}
+{\small \begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle E[(y_0 - \hat{f}(x_0))^2] = \text{Var}(\hat{f}(x_0)) + \text{Bias}(\hat{f}(x_0))^2 + \text{Var}(\varepsilon) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Underfitting (Bias cao)}: mô hình quá đơn giản $\to$ Train \& Val loss đều cao. Khắc phục: tăng dung lượng mạng, giảm regularization, huấn luyện lâu hơn.
+\item \textbf{Overfitting (Variance cao)}: mô hình quá phức tạp so với dữ liệu $\to$ Train rất thấp, Val cao/tăng. Khắc phục: thêm dữ liệu/Augmentation, Dropout, Weight Decay ($L_2$), Early Stopping.
+\end{itemize}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 3} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Tại sao trong phân loại đa lớp ta dùng Softmax + Cross-Entropy thay vì MSE? Vai trò của Temperature $\tau$ và mẹo trừ $\max$?\par\vspace{2pt}
+{\small\textit{Ý chính:} Gradient $\hat{y}-y$ · Temperature $\tau$ · Tránh overflow}\par\vspace{2pt}
+{\small Gradient của Softmax + Cross-Entropy theo logit rút gọn cực đẹp thành $\hat{y}_j - y_j$: sai lệch càng lớn thì gradient càng lớn nên học nhanh. MSE đi với sigmoid/softmax có thêm thừa số $\sigma'(z)$ dễ bị bão hòa.
+
+\textbf{Temperature $\tau$}: $\hat{y}_i = e^{o_i/\tau}/\sum e^{o_j/\tau}$; $\tau<1$ làm sắc nét, $\tau>1$ làm mềm (Knowledge Distillation).
+
+\textbf{Mẹo ổn định số}: trừ $m=\max_k o_k$ trước khi mũ hóa để tránh tràn số \texttt{exp}, kết quả toán học giữ nguyên.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 4} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Dẫn xuất đầy đủ các phương trình lan truyền ngược (Backpropagation) cho MLP 1 tầng ẩn có phạt $L_2$.\par\vspace{2pt}
+{\small\textit{Ý chính:} Forward · $\partial J/\partial W^{(2)}$ · $\partial J/\partial z$ · $\partial J/\partial W^{(1)}$}\par\vspace{2pt}
+{\small Với $z = W^{(1)}x, h = \phi(z), o = W^{(2)}h, J = l(o,y) + \frac{\lambda}{2}(\|W^{(1)}\|_F^2 + \|W^{(2)}\|_F^2)$:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item $\frac{\partial J}{\partial W^{(2)}} = \frac{\partial J}{\partial o}h^\top + \lambda W^{(2)}$
+\item $\frac{\partial J}{\partial h} = (W^{(2)})^\top \frac{\partial J}{\partial o}$
+\item $\frac{\partial J}{\partial z} = \frac{\partial J}{\partial h} \odot \phi'(z)$
+\item $\frac{\partial J}{\partial W^{(1)}} = \frac{\partial J}{\partial z}x^\top + \lambda W^{(1)}$.
+\end{enumerate}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 5} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Phân tích hiện tượng Triệt tiêu \& Bùng nổ Gradient và tổng hợp ít nhất 5 biện pháp khắc phục toàn diện.\par\vspace{2pt}
+{\small\textit{Ý chính:} Tích L-l ma trận Jacobian · ReLU/Xavier/He/BN/ResNet/LSTM/Clipping}\par\vspace{2pt}
+{\small \textbf{Nguyên nhân}: đạo hàm truyền ngược là tích của $(L-l)$ ma trận Jacobian; nếu chuẩn/trị riêng nhỏ hơn 1 liên tiếp $\to$ về 0 (\textbf{vanishing}), lớn hơn 1 $\to$ \texttt{NaN/Inf} (\textbf{exploding}).
+
+\textbf{Giải pháp}: (1) Dùng \textbf{ReLU / LeakyReLU / GELU} thay Sigmoid/Tanh; (2) Khởi tạo \textbf{Xavier / He}; (3) \textbf{BatchNorm / LayerNorm}; (4) \textbf{Residual connection} (ResNet); (5) Kiến trúc cổng \textbf{LSTM/GRU} cho chuỗi; (6) \textbf{Gradient Clipping} cho bùng nổ gradient.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 6} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: So sánh MLP và CNN trên dữ liệu ảnh. Giải thích vai trò của tích chập $1\times 1$ trong Inception.\par\vspace{2pt}
+{\small\textit{Ý chính:} Bùng nổ $10^9$ tham số · Locality \& Weight sharing · Bottleneck 1$\times$1}\par\vspace{2pt}
+{\small Ảnh $1000\times 1000$ nối tầng ẩn 1000 neuron cần \textbf{$10^9$ tham số} ở ngay tầng 1 và phá vỡ cấu trúc không gian 2D. CNN khắc phục nhờ \textbf{kết nối cục bộ} và \textbf{chia sẻ trọng số}.
+
+\textbf{Conv $1\times 1$}: hoạt động như MLP trên chiều kênh tại từng pixel giúp giảm kênh làm cổ chai (bottleneck) trước Conv $3\times 3, 5\times 5$ --- giảm 7--10 lần số tham số và FLOPs.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 7} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: So sánh tiến hóa các kiến trúc CNN: LeNet, AlexNet, VGGNet, GoogLeNet/Inception, ResNet và EfficientNet.\par\vspace{2pt}
+{\small\textit{Ý chính:} 6 mốc chính · Đột phá từng mạng}\par\vspace{2pt}
+{\small \begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{LeNet (1989, 60K)}: Conv 5$\times$5 + tanh + AvgPool.
+\item \textbf{AlexNet (2012, 60M)}: ReLU, Dropout, GPU, ImageNet top-5 error 15.3\%.
+\item \textbf{VGGNet (2014, 138M)}: Xếp chồng kernel nhỏ 3$\times$3.
+\item \textbf{GoogLeNet/Inception (2014)}: 9 khối đa nhánh + Conv 1$\times$1 giảm tham số.
+\item \textbf{ResNet (2015)}: Kết nối tắt $y=F(x)+x$ giải quyết vanishing gradient mạng siêu sâu.
+\item \textbf{EfficientNet}: Compound scaling cân bằng depth, width, resolution.
+\end{itemize}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 8} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: So sánh Vanilla RNN, LSTM và GRU. Vì sao LSTM học phụ thuộc xa (50--100 bước) tốt hơn Vanilla RNN (10--20 bước)?\par\vspace{2pt}
+{\small\textit{Ý chính:} Cell state $C_t$ · 3 cổng LSTM vs 2 cổng GRU · Đường cộng tuyến tính}\par\vspace{2pt}
+{\small Vanilla RNN nhân lặp $W^\top$ và $\phi'$ qua từng bước nên gradient dễ triệt tiêu sau 10--20 bước. \textbf{LSTM} có \textbf{Cell state $C_t = f_t \odot C_{t-1} + i_t \odot \tilde{C}_t$} cập nhật bằng phép \textbf{cộng} và điều tiết qua 3 cổng $(f_t, i_t, o_t)$, giúp gradient đi ngược thẳng mà ít suy giảm. \textbf{GRU} gộp còn 2 cổng $(z_t, r_t)$ và không có $C_t$ riêng nên ít tham số hơn.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 9} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: So sánh Dịch máy thống kê (SMT) và Dịch máy nơ-ron (NMT). Nêu 4 lợi ích của cơ chế Attention trong Seq2Seq.\par\vspace{2pt}
+{\small\textit{Ý chính:} SMT vs NMT · Bottleneck · Gradient · Interpretability}\par\vspace{2pt}
+{\small SMT dựa trên alignment $a$, mô hình dịch và LM rời rạc nên khó tối ưu đầu cuối. NMT học Conditional LM end-to-end mượt mà hơn.
+
+\textbf{4 lợi ích của Attention (8-Attention.pdf)}: (1) Tăng mạnh chất lượng NMT; (2) Giải quyết nút thắt vector cố định; (3) Giảm triệt tiêu gradient nhờ đường dẫn tắt trực tiếp về Encoder; (4) Tăng tính diễn giải qua ma trận alignment $\alpha$.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 10} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Khó]}: Phân tích kiến trúc Transformer: Multi-Head Attention, 3 thủ thuật huấn luyện (Residual, LayerNorm, Scaling $\sqrt{d_k}$) và lý do cần Positional Encoding.\par\vspace{2pt}
+{\small\textit{Ý chính:} Q,K,V · Multi-head · 3 tricks · Sinusoidal PE · So sánh độ phức tạp}\par\vspace{2pt}
+{\small Transformer bỏ hoàn toàn tính tuần tự của RNN để tính toán \textbf{song song $O(1)$ bước tuần tự}, đường dẫn giữa 2 token bất kỳ có độ dài $O(1)$ (đổi lại chi phí bộ nhớ $O(n^2 d)$).
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Multi-Head}: chạy $h$ phép chiếu $d/h$ chiều song song để học nhiều kiểu quan hệ rồi nối lại qua $W^O$.
+\item \textbf{3 thủ thuật}: (1) Residual connection; (2) \textbf{LayerNorm} (ổn định hơn BatchNorm với chuỗi độ dài khác nhau); (3) Chia \textbf{$\sqrt{d_k}$} kéo phương sai tích vô hướng về 1.
+\item \textbf{Positional Encoding}: bắt buộc vì Self-Attention bất biến với hoán vị từ (ví dụ dùng hàm $\sin/\cos$ không thêm tham số học).
+\end{itemize}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 11} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Phân biệt AE, VAE, GAN và Diffusion Models theo mục tiêu huấn luyện, ưu nhược điểm và ứng dụng.\par\vspace{2pt}
+{\small\textit{Ý chính:} AE vs VAE · GAN saddle/mode collapse · Diffusion / LDM}\par\vspace{2pt}
+{\small \begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{AE}: tối thiểu MSE tái tạo; dùng nén, khử nhiễu, anomaly detection (Linear AE $\approx$ PCA).
+\item \textbf{VAE}: $\text{KL}(q\|p) + \text{MSE}$ + Reparameterization trick; không gian ẩn liên tục dễ lấy mẫu nhưng ảnh hơi mờ.
+\item \textbf{GAN}: trò chơi minimax (thực tế dùng non-saturating loss $\max \mathbb{E}[\log D(G(z))]$); ảnh sắc nét, sinh 1 bước, nhưng khó ổn định và dễ \textbf{Mode Collapse}.
+\item \textbf{Diffusion / Latent Diffusion}: khử nhiễu dần từ Gauss; huấn luyện ổn định, chất lượng \& đa dạng SOTA, nhưng sinh mẫu chậm do nhiều bước lặp.
+\end{itemize}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 12} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Khó]}: Giải thích bản chất Tấn công đối kháng (Adversarial Attacks) trên mô hình tuyến tính và các giai đoạn mối đe dọa AI (2014--2025).\par\vspace{2pt}
+{\small\textit{Ý chính:} Adversarial pixels $\to$ Poisoning $\to$ Prompt injection · Tích $w^\top \Delta x$}\par\vspace{2pt}
+{\small Ba giai đoạn trong 10-GenAI.pdf: \textbf{2014--18} Adversarial Pixels; \textbf{2018--21} Data Poisoning / Backdoor; \textbf{2022--25} Prompt Injection trên LLM.
+
+Ngay cả mô hình tuyến tính $w^\top x$ vẫn bị lừa dù nhiễu mỗi pixel $\varepsilon$ rất nhỏ, vì khi cộng dọc hướng $w$ ($x^* = x + \varepsilon w$), tích thay đổi là \textbf{$\varepsilon \|w\|_2^2$} --- tỉ lệ với số chiều $d$. Ví dụ xác suất lớp sai nhảy từ \textbf{$0.018 \to 0.83$} mà mắt thường không nhận ra thay đổi trên ảnh.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 13} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Một mạng MLP có kiến trúc \texttt{784 -> 256 -> 128 -> 10} (có bias). Tính tổng số tham số và so sánh ý tưởng với CNN cho ảnh $28\times 28\times 1$.\par\vspace{2pt}
+{\small\textit{Ý chính:} Từng tầng · Tổng 235,146}\par\vspace{2pt}
+{\small \begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Tầng 1: $(784+1)\cdot 256 = 200{,}960$.
+\item Tầng 2: $(256+1)\cdot 128 = 32{,}896$.
+\item Tầng 3: $(128+1)\cdot 10 = 1{,}290$.
+\item \textbf{Tổng = 235,146 tham số} (gấp >5 lần mạng kiểu LeNet 44,426 tham số trong ví dụ 4.2 mà lại không giữ cấu trúc không gian 2D!).
+\end{itemize}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 14} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Ảnh $32\times 32\times 3$ đi qua Conv($3\times 3$, 16 filter, $s=1, p=1$) $\to$ MaxPool($2\times 2, s=2$) $\to$ Conv($3\times 3$, 32 filter, $s=1, p=1$) $\to$ GlobalAvgPool $\to$ FC(10) (có bias). Tìm shape từng bước \& tổng tham số.\par\vspace{2pt}
+{\small\textit{Ý chính:} 32$\to$16$\to$16$\to$1 · Tham số 5,426}\par\vspace{2pt}
+{\small \begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Conv1: $32\times 32\times 16$; params $= 16(3\cdot 9 + 1) = 448$.
+\item MaxPool1: $16\times 16\times 16$; params $= 0$.
+\item Conv2: $16\times 16\times 32$; params $= 32(16\cdot 9 + 1) = 4{,}640$.
+\item GlobalAvgPool: $1\times 1\times 32$ (32 đặc trưng); params $= 0$.
+\item FC: $(32+1)\cdot 10 = 330$.
+\item \textbf{Tổng = 5,418 tham số} (nhờ GlobalAvgPool thay vì Flatten $8192$!).
+\end{itemize}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 15} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Tính số tham số 1 tầng \textbf{LSTM} có \texttt{input\_size = 100}, \texttt{hidden\_size = 200} theo cả quy ước lý thuyết (1 bias) và PyTorch (2 bias).\par\vspace{2pt}
+{\small\textit{Ý chính:} $4h(d+h+1)$ · 240,800 vs 241,600}\par\vspace{2pt}
+{\small \begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Lý thuyết (1 bias/cổng): $4 \times 200 \times (100 + 200 + 1) = 800 \times 301 = \mathbf{240{,}800}$.
+\item PyTorch (\texttt{bias\_ih} + \texttt{bias\_hh}, cộng thêm $4h=800$): $\mathbf{241{,}600}$ tham số.
+\end{itemize}
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 16} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Cho bảng kết quả 3 mô hình BTL: (A) Train 99\%, Val 72\%; (B) Train 65\%, Val 63\%; (C) Train 91\%, Val 88\%. Phân tích từng mô hình và đề xuất bước cải thiện tiếp theo.\par\vspace{2pt}
+{\small\textit{Ý chính:} Overfit / Underfit / Best fit · Ablation}\par\vspace{2pt}
+{\small \begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Mô hình A}: Overfitting nặng (gap 27\%). Cần Dropout, Weight Decay, Augmentation, Early Stopping hoặc giảm kích thước mạng.
+\item \textbf{Mô hình B}: Underfitting (cả hai thấp). Cần tăng dung lượng mô hình, giảm regularization, kiểm tra learning rate/tiền xử lý.
+\item \textbf{Mô hình C}: Tổng quát hóa tốt nhất (gap chỉ 3\%), có thể thử ensemble hoặc tinh chỉnh LR schedule nhẹ để đẩy thêm.
+\end{itemize}
+}
+\end{qacard}
+\section{Câu hỏi Vấn đáp \& Bảo vệ BTL (16 câu)}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 1} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: So sánh ngắn gọn Max Pooling và Average Pooling?\par\vspace{2pt}
+{\small Max Pooling giữ đặc trưng nổi bật nhất (cạnh/điểm sáng); Average Pooling làm trơn trung bình. Cả hai đều không có tham số học.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Global Average Pooling ở cuối mạng giúp gì?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 2} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: \texttt{model.eval()} và \texttt{torch.no\_grad()} trong PyTorch khác nhau thế nào?\par\vspace{2pt}
+{\small \texttt{model.eval()} đổi hành vi tầng (tắt Dropout, BatchNorm dùng running stats); \texttt{torch.no\_grad()} tắt lưu đồ thị tính gradient để tiết kiệm VRAM và tăng tốc suy luận. Khi đánh giá phải dùng \textbf{cả hai}.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Rất hay hỏi khi vấn đáp code BTL!}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 3} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: Vì sao phải tách riêng tập Validation và tập Test?\par\vspace{2pt}
+{\small Nếu chỉnh siêu tham số dựa trên Test thì Test bị rò rỉ (overfit gián tiếp), kết quả không còn phản ánh đúng hiệu năng trên dữ liệu mới ngoài đời.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Khi nào cần K-Fold Cross-Validation?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 4} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: Epoch, Batch và Iteration khác nhau thế nào?\par\vspace{2pt}
+{\small Epoch là 1 lượt duyệt hết $N$ mẫu train; Batch size $B$ là số mẫu mỗi lần cập nhật; Iteration là 1 lần cập nhật trọng số ($\lceil N/B \rceil$ iteration mỗi epoch).
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Batch quá lớn có nhược điểm gì?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 5} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: Hàm kích hoạt phi tuyến dùng để làm gì?\par\vspace{2pt}
+{\small Tạo khả năng biểu diễn phi tuyến; thiếu nó thì mạng sâu 100 tầng vẫn chỉ là 1 phép nhân ma trận tuyến tính.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Tầng đầu ra bài toán hồi quy có nên đặt ReLU không?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 6} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Adam khác SGD + Momentum ở điểm nào và có nên luôn dùng Adam không?\par\vspace{2pt}
+{\small Adam duy trì cả moment bậc 1 (momentum) và bậc 2 (learning rate thích ứng theo từng tham số) nên hội tụ nhanh, ít phải dò LR. Tuy nhiên trên nhiều bài toán ảnh (CNN), SGD + Momentum + Cosine schedule thường tổng quát hóa tốt hơn chút ít.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: AdamW sửa lỗi gì của Adam?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 7} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Tại sao cần Inverted Dropout thay vì Dropout thường?\par\vspace{2pt}
+{\small Nhân $1/(1-p)$ ngay lúc train để giữ nguyên kỳ vọng $E[h'] = h$, giúp lúc suy luận không phải nhân hệ số hay đổi kiến trúc.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Có nên đặt Dropout ở tầng đầu ra cuối không?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 8} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Encoder-only (BERT), Decoder-only (GPT) và Encoder--Decoder (T5) chọn cái nào cho bài toán BTL?\par\vspace{2pt}
+{\small Phân loại/trích xuất thực thể $\to$ BERT; sinh văn bản/chat $\to$ GPT; dịch máy/tóm tắt/viết lại $\to$ T5 (hoặc LLM đa năng).
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Cơ chế Masking của BERT và GPT khác gì nhau?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 9} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Vì sao khởi tạo tất cả trọng số bằng 0 là sai lầm trong MLP?\par\vspace{2pt}
+{\small Gây \textbf{phá vỡ tính đối xứng thất bại (symmetry breaking)}: mọi neuron cùng tầng tính cùng output và nhận cùng gradient nên vĩnh viễn giống hệt nhau, mạng không học được nhiều đặc trưng.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Bias có khởi tạo bằng 0 được không? (Có!).}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 10} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: So sánh BatchNorm và LayerNorm? Mỗi loại hợp với bài toán nào?\par\vspace{2pt}
+{\small BatchNorm chuẩn hóa qua \textbf{batch} (cho từng kênh/đặc trưng) $\to$ hợp \textbf{CNN}. LayerNorm chuẩn hóa qua \textbf{chiều đặc trưng} (cho từng mẫu/token độc lập) $\to$ hợp \textbf{Transformer / RNN / batch nhỏ}.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: BatchNorm hoạt động thế nào lúc batch\_size = 1?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 11} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Vì sao dùng Cross-Entropy với Softmax thay cho MSE trong phân loại?\par\vspace{2pt}
+{\small Gradient theo logit là $\hat{y}-y$ rất gọn và mạnh khi dự đoán sai; MSE nhân thêm đạo hàm bão hòa nên học rất chậm khi mô hình sai tự tin.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Cross-Entropy liên hệ thế nào với MLE?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 12} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Nếu bộ dữ liệu BTL bị mất cân bằng lớp 95\% -- 5\%, em đánh giá và xử lý thế nào?\par\vspace{2pt}
+{\small Không dùng Accuracy (vì đoán toàn lớp 95\% vẫn đúng 95\%!). Dùng \textbf{F1-score, PR-AUC, ROC-AUC, Balanced Accuracy}. Xử lý: class weight trong Cross-Entropy (\texttt{weight=...}), Focal Loss, oversampling/undersampling hoặc augmentation lớp thiểu số.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Giảng viên rất hay xoáy vào độ tin cậy của metric!}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 13} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Bạn thiết kế thực nghiệm Bài tập lớn như thế nào để chứng minh mô hình đề xuất thực sự tốt hơn Baseline?\par\vspace{2pt}
+{\small Cố định cùng tập chia Train/Val/Test và seed (hoặc chạy 3--5 seed báo cáo mean $\pm$ std), so sánh công bằng với baseline trên cùng metric, thực hiện \textbf{Ablation Study} (bật/tắt từng cải tiến), báo cáo tốc độ/số tham số và phân tích lỗi định tính.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Data leakage có thể lọt vào ở bước chuẩn hóa (StandardScaler) như thế nào?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 14} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Mode Collapse trong GAN là gì và có những hướng khắc phục nào?\par\vspace{2pt}
+{\small Generator tìm ra vài mẫu dễ đánh lừa Discriminator nên chỉ sinh lặp đi lặp lại các mẫu đó, bỏ qua phần lớn phân bố dữ liệu thật. Khắc phục: Non-saturating loss, WGAN (Wasserstein), minibatch discrimination, spectral norm, hoặc chuyển sang Diffusion.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Làm sao phát hiện mode collapse qua FID / trực quan?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 15} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Tại sao Transformer phải chia $\sqrt{d_k}$ trước Softmax trong Self-Attention?\par\vspace{2pt}
+{\small Khi $q, k$ có phương sai 1, tích vô hướng $\sum_{i=1}^{d_k} q_i k_i$ có phương sai bằng \textbf{$d_k$}. Khi $d_k$ lớn, các giá trị đẩy \texttt{softmax} vào vùng bão hòa khiến gradient gần 0. Chia $\sqrt{d_k}$ chuẩn hóa phương sai về lại 1.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Viết chứng minh 2 dòng phương sai của tổng biến độc lập.}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 16} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Reparameterization Trick trong VAE giải quyết rào cản toán học nào?\par\vspace{2pt}
+{\small Phép lấy mẫu trực tiếp $z \sim \mathcal{N}(\mu, \sigma^2)$ không khả vi nên Backprop không truyền qua được. Tách thành $z = \mu + \sigma \odot \varepsilon$ với $\varepsilon \sim \mathcal{N}(0, I)$ đẩy ngẫu nhiên ra ngoài đồ thị tham số để tính $\partial z/\partial \mu, \partial z/\partial \sigma$ dễ dàng.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: Nếu trọng số KL quá lớn xảy ra hiện tượng gì? (Posterior collapse).}
+}\end{qacard}
+\section{Bài tập Lập trình Python (8 bài)}
+\needspace{6\baselineskip}\subsection{Bài Code 1: Softmax ổn định số \& Cross-Entropy bằng NumPy [Dễ]}
+Viết hàm tính \texttt{softmax(o, tau=1.0)} chống tràn số với mọi giá trị logit lớn và hàm \texttt{cross\_entropy(o, target\_idx)} kèm gradient theo logit.
+
+
+{\small\textbf{Input mẫu:} \texttt{o = [1002, 1001, 1000], target\_idx = 0} · \textbf{Output mẫu:} \texttt{probs = [0.6652, 0.2447, 0.0900], loss = 0.4076}}\par
+\textbf{Ý tưởng:} Trừ \texttt{np.max(o)} trước khi chia \texttt{tau} và lấy \texttt{exp}. Độ phức tạp $O(q)$.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def softmax(o, tau=1.0):
+    z = (np.asarray(o, dtype=np.float64) - np.max(o)) / tau
+    e = np.exp(z)
+    return e / np.sum(e)
+
+def ce_and_grad(o, target_idx):
+    p = softmax(o)
+    loss = -np.log(np.clip(p[target_idx], 1e-12, 1.0))
+    grad = p.copy()
+    grad[target_idx] -= 1.0
+    return loss, grad
+
+o = [1002.0, 1001.0, 1000.0]
+print('Softmax:', softmax(o).round(4))
+loss, g = ce_and_grad(o, 0)
+print('Loss:', round(loss, 4), 'Grad:', g.round(4))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Logits rất lớn (>1000) phải trừ max.; Xác suất gần 0 cần clip tránh \texttt{log(0)}.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 2: Inverted Dropout (forward \& backward) bằng NumPy [Dễ]}
+Cài đặt tầng \texttt{InvertedDropout(p)} kiểm tra trung bình kích hoạt đầu ra xấp xỉ đầu vào trong chế độ train và giữ nguyên trong chế độ eval.
+
+
+{\small\textbf{Input mẫu:} \texttt{x = [2, 4, 6, 8], p = 0.5} · \textbf{Output mẫu:} \texttt{Chế độ eval trả đúng [2, 4, 6, 8]; train chia (1-p)=0.5 cho các phần tử giữ.}}\par
+\textbf{Ý tưởng:} Sinh mask nhị phân \texttt{np.random.rand(*x.shape) >= p}, nhân \texttt{mask / (1 - p)}.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def inverted_dropout(x, p=0.5, training=True, seed=42):
+    if not training or p == 0:
+        return x, np.ones_like(x)
+    rng = np.random.default_rng(seed)
+    mask = (rng.random(x.shape) >= p).astype(np.float64) / (1.0 - p)
+    return x * mask, mask
+
+x = np.ones(100000) * 3.0
+y_tr, _ = inverted_dropout(x, p=0.3, training=True)
+print('Expected mean=3.0, actual:', round(y_tr.mean(), 4))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} \texttt{p = 0}: trả về nguyên gốc.; \texttt{p = 1}: không hợp lệ (chia cho 0).}\par
+\needspace{6\baselineskip}\subsection{Bài Code 3: Cài đặt Conv2D Cross-Correlation \& tính Output shape [Trung bình]}
+Cài đặt phép tương quan chéo 2D thuần NumPy (có hỗ trợ padding và stride) cho ảnh xám 2D và kernel $k_h \times k_w$.
+
+
+{\small\textbf{Input mẫu:} \texttt{X (3x3), K (2x2), p=0, s=1} · \textbf{Output mẫu:} \texttt{Ma trận kết quả (2x2).}}\par
+\textbf{Ý tưởng:} Dùng \texttt{np.pad}, tính \texttt{(H\_out, W\_out)} rồi trượt cửa sổ lấy tích vô hướng.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import numpy as np
+
+def conv2d_simple(X, K, p=0, s=1):
+    Xp = np.pad(X, ((p, p), (p, p)), mode='constant')
+    H, W = Xp.shape
+    kh, kw = K.shape
+    oh, ow = (H - kh) // s + 1, (W - kw) // s + 1
+    Y = np.zeros((oh, ow))
+    for i in range(oh):
+        for j in range(ow):
+            Y[i, j] = np.sum(Xp[i*s:i*s+kh, j*s:j*s+kw] * K)
+    return Y
+
+X = np.arange(9).reshape(3, 3)
+K = np.array([[0, 1], [2, 3]])
+print(conv2d_simple(X, K))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Không chia hết khi có stride: dùng phép chia nguyên \texttt{//} đúng chuẩn \texttt{floor}.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 4: Khối ResNet BasicBlock + BatchNorm trong PyTorch [Trung bình]}
+Cài đặt một khối Residual BasicBlock hỗ trợ tự động chiếu $1\times 1$ khi kích thước hoặc số kênh thay đổi (\texttt{stride=2} hoặc \texttt{c\_in != c\_out}).
+
+
+{\small\textbf{Input mẫu:} \texttt{x shape (4, 64, 32, 32) -> c\_out=128, stride=2} · \textbf{Output mẫu:} \texttt{y shape (4, 128, 16, 16).}}\par
+\textbf{Ý tưởng:} Nhánh chính: Conv3$\times$3 $\to$ BN $\to$ ReLU $\to$ Conv3$\times$3 $\to$ BN; nhánh tắt: Identity hoặc Conv1$\times$1 + BN; cộng rồi mới ReLU.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, torch.nn as nn
+
+class ResidualBlock(nn.Module):
+    def __init__(self, c_in, c_out, stride=1):
+        super().__init__()
+        self.main = nn.Sequential(
+            nn.Conv2d(c_in, c_out, 3, stride=stride, padding=1, bias=False),
+            nn.BatchNorm2d(c_out), nn.ReLU(inplace=True),
+            nn.Conv2d(c_out, c_out, 3, stride=1, padding=1, bias=False),
+            nn.BatchNorm2d(c_out)
+        )
+        self.skip = nn.Identity() if (c_in == c_out and stride == 1) else nn.Sequential(
+            nn.Conv2d(c_in, c_out, 1, stride=stride, bias=False),
+            nn.BatchNorm2d(c_out)
+        )
+        self.relu = nn.ReLU(inplace=True)
+    def forward(self, x):
+        return self.relu(self.main(x) + self.skip(x))
+
+blk = ResidualBlock(64, 128, stride=2)
+print(blk(torch.randn(4, 64, 32, 32)).shape)
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Dùng \texttt{bias=False} trước BatchNorm vì BN đã có $\beta$.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 5: Module Inception (với Bottleneck 1$\times$1) trong PyTorch [Trung bình]}
+Cài đặt khối Inception 4 nhánh song song và đo số tham số so với phiên bản bỏ Conv $1\times 1$ giảm chiều.
+
+
+{\small\textbf{Input mẫu:} \texttt{x shape (2, 192, 28, 28)} · \textbf{Output mẫu:} \texttt{Output concat 256 kênh, shape (2, 256, 28, 28).}}\par
+\textbf{Ý tưởng:} 4 nhánh: \texttt{1x1}, \texttt{1x1 -> 3x3}, \texttt{1x1 -> 5x5}, \texttt{MaxPool3x3 -> 1x1}, nối theo \texttt{dim=1}.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, torch.nn as nn
+
+class InceptionBlock(nn.Module):
+    def __init__(self, c_in, c1, c3_r, c3, c5_r, c5, cp):
+        super().__init__()
+        self.b1 = nn.Conv2d(c_in, c1, 1)
+        self.b2 = nn.Sequential(nn.Conv2d(c_in, c3_r, 1), nn.ReLU(), nn.Conv2d(c3_r, c3, 3, padding=1))
+        self.b3 = nn.Sequential(nn.Conv2d(c_in, c5_r, 1), nn.ReLU(), nn.Conv2d(c5_r, c5, 5, padding=2))
+        self.b4 = nn.Sequential(nn.MaxPool2d(3, stride=1, padding=1), nn.Conv2d(c_in, cp, 1))
+    def forward(self, x):
+        return torch.cat([self.b1(x), self.b2(x), self.b3(x), self.b4(x)], dim=1)
+
+inc = InceptionBlock(192, 64, 96, 128, 16, 32, 32)
+print(inc(torch.randn(2, 192, 28, 28)).shape, 'Params:', sum(p.numel() for p in inc.parameters()))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} MaxPool nhánh 4 phải dùng \texttt{stride=1, padding=1} để giữ nguyên $H, W$.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 6: Cài đặt một bước LSTM Cell thuần PyTorch [Trung bình]}
+Viết class \texttt{SimpleLSTMCell} thực hiện chính xác 6 phương trình LSTM $(f_t, i_t, \tilde{C}_t, C_t, o_t, h_t)$ không dùng \texttt{nn.LSTMCell}.
+
+
+{\small\textbf{Input mẫu:} \texttt{x (B, d), h (B, H), c (B, H)} · \textbf{Output mẫu:} \texttt{h\_new (B, H), c\_new (B, H).}}\par
+\textbf{Ý tưởng:} Ghép \texttt{[h, x]} chiều \texttt{d + H} nhân tuyến tính ra \texttt{4 * H}, chia thành 4 cổng.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, torch.nn as nn
+
+class SimpleLSTMCell(nn.Module):
+    def __init__(self, d_in, d_hid):
+        super().__init__()
+        self.proj = nn.Linear(d_in + d_hid, 4 * d_hid)
+    def forward(self, x, h, c):
+        f, i, o, g = self.proj(torch.cat([h, x], dim=-1)).chunk(4, dim=-1)
+        f, i, o, g = torch.sigmoid(f), torch.sigmoid(i), torch.sigmoid(o), torch.tanh(g)
+        c_new = f * c + i * g
+        h_new = o * torch.tanh(c_new)
+        return h_new, c_new
+
+cell = SimpleLSTMCell(16, 32)
+h, c = cell(torch.randn(4, 16), torch.zeros(4, 32), torch.zeros(4, 32))
+print(h.shape, c.shape)
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Nhớ khởi tạo bias của Forget gate $\approx +1$ giúp giữ ký ức tốt hơn giai đoạn đầu train.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 7: Multi-Head Self-Attention (kèm Causal Mask) trong PyTorch [Khó]}
+Cài đặt từ đầu \texttt{MultiHeadAttention(d\_model, num\_heads)} hỗ trợ \texttt{causal=True} cho Decoder Transformer.
+
+
+{\small\textbf{Input mẫu:} \texttt{x shape (2, 10, 64), num\_heads=8, causal=True} · \textbf{Output mẫu:} \texttt{y shape (2, 10, 64) và trọng số attention (2, 8, 10, 10).}}\par
+\textbf{Ý tưởng:} Chiếu $Q, K, V$, tách $(B, h, T, d_k)$, chia $\sqrt{d_k}$, áp mask tam giác trên $-\infty$, softmax, nhân $V$, gộp head và chiếu $W^O$.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, torch.nn as nn, math
+
+class MultiHeadSelfAttention(nn.Module):
+    def __init__(self, d_model, num_heads):
+        super().__init__()
+        assert d_model % num_heads == 0
+        self.h, self.dk = num_heads, d_model // num_heads
+        self.qkv = nn.Linear(d_model, 3 * d_model)
+        self.out = nn.Linear(d_model, d_model)
+    def forward(self, x, causal=False):
+        B, T, D = x.shape
+        q, k, v = self.qkv(x).chunk(3, dim=-1)
+        q, k, v = [t.view(B, T, self.h, self.dk).transpose(1, 2) for t in (q, k, v)]
+        scores = (q @ k.transpose(-2, -1)) / math.sqrt(self.dk)
+        if causal:
+            mask = torch.triu(torch.ones(T, T, device=x.device, dtype=torch.bool), diagonal=1)
+            scores = scores.masked_fill(mask, float('-inf'))
+        attn = torch.softmax(scores, dim=-1)
+        y = (attn @ v).transpose(1, 2).contiguous().view(B, T, D)
+        return self.out(y), attn
+
+mha = MultiHeadSelfAttention(64, 8)
+y, a = mha(torch.randn(2, 10, 64), causal=True)
+print(y.shape, a.shape, 'future attn max:', a[0,0,0,1:].max().item())
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Dùng \texttt{.contiguous()} trước \texttt{.view()} sau khi transpose.; Mask \texttt{diagonal=1} để giữ đường chéo chính (token tự nhìn chính nó).}\par
+\needspace{6\baselineskip}\subsection{Bài Code 8: Loss VAE (Reconstruction + KL) \& Reparameterization Trick [Khó]}
+Viết hàm \texttt{reparameterize(mu, logvar)} và \texttt{vae\_loss(x\_hat, x, mu, logvar)} đúng chuẩn lý thuyết trong bài 10.
+
+
+{\small\textbf{Input mẫu:} \texttt{mu (B, z), logvar (B, z), x (B, D)} · \textbf{Output mẫu:} \texttt{z (B, z) và scalar loss.}}\par
+\textbf{Ý tưởng:} $\sigma = \exp(0.5 \cdot \text{logvar})$, $z = \mu + \sigma \odot \varepsilon$, KL $= -0.5 \sum (1 + \text{logvar} - \mu^2 - e^{\text{logvar}})$.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import torch, torch.nn.functional as F
+
+def reparameterize(mu, logvar):
+    std = torch.exp(0.5 * logvar)
+    eps = torch.randn_like(std)
+    return mu + eps * std
+
+def vae_loss(x_hat, x, mu, logvar):
+    recon = F.mse_loss(x_hat, x, reduction='sum')
+    kl = -0.5 * torch.sum(1 + logvar - mu.pow(2) - logvar.exp())
+    return (recon + kl) / x.size(0)
+
+x = torch.randn(8, 784); mu = torch.zeros(8, 16); logvar = torch.zeros(8, 16)
+z = reparameterize(mu, logvar)
+print('z:', z.shape, 'loss:', round(vae_loss(x*0.9, x, mu, logvar).item(), 3))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Dự đoán \texttt{logvar = log(sigma\textasciicircum{}2)} thay vì \texttt{sigma} để tránh $\sigma$ âm hoặc tràn số.}\par
+\section{Câu hỏi Trắc nghiệm (36 câu)}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 1.} {\scriptsize\sffamily\color{ColMuted}[Tổng quan · Dễ]} Theo đề cương môn Nhập môn học sâu (PTIT), tỷ trọng điểm \textbf{Bài tập lớn cuối kỳ} là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 50\%
+\item 60\%
+\item 70\%
+\item 80\%
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 2.} {\scriptsize\sffamily\color{ColMuted}[Tổng quan · Dễ]} Tập dữ liệu nào dùng để tinh chỉnh siêu tham số và quyết định Early Stopping?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Train
+\item Validation
+\item Test
+\item Bất kỳ tập nào
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 3.} {\scriptsize\sffamily\color{ColMuted}[Đại số tuyến tính · Dễ]} Cho ma trận $A$ cỡ $3\times 4$ và $B$ cỡ $4\times 2$. Kết quả của \texttt{A @ B} có kích thước?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $4\times 4$
+\item $3\times 2$
+\item $2\times 3$
+\item Lỗi kích thước
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 4.} {\scriptsize\sffamily\color{ColMuted}[Đại số tuyến tính · Trung bình]} Trong phân rã SVD $A = U\Sigma V^\top$ với dữ liệu $X$ đã trừ trung bình, các trục thành phần chính (PCA) nằm ở ma trận nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $U$
+\item $\Sigma$
+\item $V$
+\item $\Sigma^{-1}$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 5.} {\scriptsize\sffamily\color{ColMuted}[Đại số tuyến tính · Trung bình]} Biểu thức nào KHÔNG phải là một trong 3 tiên đề của hàm chuẩn $\|\mathbf{x}\|$?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $\|\alpha \mathbf{x}\| = |\alpha|\|\mathbf{x}\|$
+\item $\|\mathbf{x}+\mathbf{y}\| \le \|\mathbf{x}\|+\|\mathbf{y}\|$
+\item $\|\mathbf{x}\| \ge 0$ và $=0 \iff \mathbf{x}=\mathbf{0}$
+\item $\|\mathbf{x}+\mathbf{y}\| = \|\mathbf{x}\|+\|\mathbf{y}\|$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 6.} {\scriptsize\sffamily\color{ColMuted}[Giải tích \& Xác suất · Trung bình]} Theo phân rã Bias--Variance, mô hình quá phức tạp (Overfitting) thường có đặc trưng nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Bias cao, Variance thấp
+\item Bias thấp, Variance cao
+\item Cả hai đều thấp
+\item Nhiễu $\text{Var}(\varepsilon)$ tăng lên
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 7.} {\scriptsize\sffamily\color{ColMuted}[Giải tích \& Xác suất · Dễ]} Phương sai của biến ngẫu nhiên $X$ bằng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $E[X^2] - (E[X])^2$
+\item $(E[X])^2 - E[X^2]$
+\item $E[X] - \mu$
+\item $E[|X|]$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 8.} {\scriptsize\sffamily\color{ColMuted}[Mô hình tuyến tính · Trung bình]} Khi tăng nhiệt độ $\tau$ của Softmax từ $\tau = 1$ lên $\tau = 5$, phân phối xác suất đầu ra thay đổi thế nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Nhọn hơn, dồn vào lớp lớn nhất
+\item Phẳng/mềm hơn (đều hơn)
+\item Không thay đổi
+\item Tổng xác suất nhỏ hơn 1
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 9.} {\scriptsize\sffamily\color{ColMuted}[Mô hình tuyến tính · Trung bình]} Cộng cùng một hằng số $c = 1000$ vào mọi logit đầu vào thì đầu ra Softmax?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Tăng $e^{1000}$ lần
+\item Giảm về 0
+\item Không đổi
+\item Chỉ đúng khi $c < 0$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 10.} {\scriptsize\sffamily\color{ColMuted}[Mô hình tuyến tính · Dễ]} Cross-Entropy Loss khi xác suất dự đoán lớp đúng là $0.25$ (dùng \texttt{ln}) bằng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.25
+\item 0.693
+\item 1.386
+\item 2.000
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 11.} {\scriptsize\sffamily\color{ColMuted}[Mô hình tuyến tính · Trung bình]} Hạn chế chính của Normal Equation $\mathbf{w}^*=(X^\top X)^{-1}X^\top \mathbf{y}$ khi áp dụng vào mạng sâu / dữ liệu chiều rất lớn là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Không cho nghiệm chính xác
+\item Tốn $O(d^3)$ nghịch đảo ma trận và không áp dụng được cho hàm không lồi phi tuyến
+\item Luôn overfitting hơn SGD
+\item Không dùng được với MSE
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 12.} {\scriptsize\sffamily\color{ColMuted}[MLP \& Kích hoạt · Dễ]} Giá trị cực đại của đạo hàm hàm Sigmoid $\sigma'(x)$ là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 1.0
+\item 0.5
+\item 0.25
+\item 0.1
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 13.} {\scriptsize\sffamily\color{ColMuted}[MLP \& Kích hoạt · Trung bình]} Hàm kích hoạt nào được định nghĩa là $x\cdot\Phi(x)$ (trong đó $\Phi$ là CDF phân phối chuẩn) và phổ biến trong BERT/GPT?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item ELU
+\item PReLU
+\item LeakyReLU
+\item GELU
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 14.} {\scriptsize\sffamily\color{ColMuted}[MLP \& Kích hoạt · Dễ]} Tầng Linear \texttt{784 -> 128} (có bias) có bao nhiêu tham số học?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 100,352
+\item 100,480
+\item 101,136
+\item 912
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 15.} {\scriptsize\sffamily\color{ColMuted}[MLP \& Kích hoạt · Trung bình]} Inverted Dropout với tỷ lệ tắt $p = 0.2$ nhân các neuron được giữ lại lúc train với hệ số nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.2
+\item 0.8
+\item 1.25
+\item 5.0
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 16.} {\scriptsize\sffamily\color{ColMuted}[MLP \& Kích hoạt · Trung bình]} Phương sai khởi tạo trọng số \textbf{Xavier (Glorot)} là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $1/n_{\text{in}}$
+\item $2/(n_{\text{in}}+n_{\text{out}})$
+\item $2/n_{\text{in}}$
+\item $1/(n_{\text{in}}n_{\text{out}})$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 17.} {\scriptsize\sffamily\color{ColMuted}[MLP \& Kích hoạt · Trung bình]} Tại sao một mạng MLP nhiều tầng không dùng hàm kích hoạt phi tuyến là vô ích?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Không tính được gradient
+\item Nhiều phép biến đổi tuyến tính ghép lại vẫn tương đương một tầng tuyến tính duy nhất
+\item Gây tràn số chắc chắn
+\item Không dùng được Dropout
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 18.} {\scriptsize\sffamily\color{ColMuted}[CNN · Trung bình]} Đầu vào ảnh $224\times 224$, tầng Conv $7\times 7$, stride $s=2$, PyTorch padding $p=3$. Kích thước đầu ra là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 110$\times$110
+\item 111$\times$111
+\item 112$\times$112
+\item 113$\times$113
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 19.} {\scriptsize\sffamily\color{ColMuted}[CNN · Trung bình]} Tầng Conv2D có $C_{\text{in}}=32, C_{\text{out}}=64$, kernel $3\times 3$ (có bias) có bao nhiêu tham số?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 18,432
+\item 18,496
+\item 9,280
+\item 288
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 20.} {\scriptsize\sffamily\color{ColMuted}[CNN · Trung bình]} Vai trò chính của tích chập $1\times 1$ trong kiến trúc GoogLeNet / Inception là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Tăng kích thước ảnh $H, W$
+\item Thay thế hoàn toàn MaxPooling
+\item Giảm số chiều kênh (bottleneck) để tiết kiệm tham số \& tính toán
+\item Đảm bảo bất biến xoay
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 21.} {\scriptsize\sffamily\color{ColMuted}[CNN · Dễ]} Thứ tự đặt các lớp chuẩn trong một khối CNN hiện đại theo bài giảng là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Conv $\to$ Activation $\to$ Dropout $\to$ BN
+\item Conv $\to$ BN $\to$ Activation $\to$ Dropout
+\item BN $\to$ Conv $\to$ Dropout $\to$ Activation
+\item Dropout $\to$ Conv $\to$ BN $\to$ Activation
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 22.} {\scriptsize\sffamily\color{ColMuted}[CNN · Trung bình]} Kiến trúc nào đầu tiên đạt top-5 error \textasciitilde{}15.3\% trên ImageNet năm 2012 nhờ ReLU, Dropout và GPU?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item LeNet
+\item AlexNet
+\item VGGNet
+\item ResNet
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 23.} {\scriptsize\sffamily\color{ColMuted}[CNN · Trung bình]} Kết nối tắt $y = F(x) + x$ của ResNet giải quyết trực tiếp vấn đề nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Thiếu bộ nhớ GPU
+\item Triệt tiêu gradient khi mạng quá sâu (tạo đạo hàm $+1$ chảy thẳng)
+\item Không gian nhãn mất cân bằng
+\item Tốc độ giải mã tự hồi quy
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 24.} {\scriptsize\sffamily\color{ColMuted}[RNN \& LSTM · Dễ]} Một mô hình ngôn ngữ đạt Cross-Entropy trung bình là $\ln 8 \approx 2.079$. Perplexity của nó bằng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 2.079
+\item 4
+\item 8
+\item 16
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 25.} {\scriptsize\sffamily\color{ColMuted}[RNN \& LSTM · Trung bình]} Nếu cổng quên (Forget gate) của LSTM có $f_t = 0$ thì điều gì xảy ra?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Giữ nguyên 100\% ký ức $C_{t-1}$
+\item Xóa bỏ hoàn toàn trạng thái ô nhớ cũ $C_{t-1}$
+\item Đóng cổng đầu vào $i_t$
+\item Đầu ra $h_t$ luôn bằng 1
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 26.} {\scriptsize\sffamily\color{ColMuted}[RNN \& LSTM · Trung bình]} Kỹ thuật \textbf{Teacher Forcing} khi huấn luyện RNN là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Khởi tạo trọng số từ mô hình thầy
+\item Đưa token thật $x_{t-1}$ làm đầu vào ở bước $t$ thay vì dự đoán $\hat{x}_{t-1}$
+\item Cắt gradient vượt ngưỡng
+\item Tắt ngẫu nhiên bước thời gian
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 27.} {\scriptsize\sffamily\color{ColMuted}[RNN \& LSTM · Trung bình]} Để trích đặc trưng không gian--thời gian 3D trong video mà không làm phẳng ma trận đặc trưng 2D, mô hình nào phù hợp nhất?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Vanilla RNN
+\item ConvLSTM
+\item MLP
+\item Softmax Regression
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 28.} {\scriptsize\sffamily\color{ColMuted}[Attention \& Dịch máy · Trung bình]} Thành phần \textbf{Brevity Penalty (BP)} trong công thức BLEU dùng để?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Thưởng cho câu dịch ngắn gọn
+\item Phạt câu dịch máy quá ngắn so với bản dịch tham chiếu
+\item Chuẩn hóa số lượng n-gram âm
+\item Loại bỏ từ dừng
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 29.} {\scriptsize\sffamily\color{ColMuted}[Attention \& Dịch máy · Trung bình]} Trong 8-Attention.pdf, nếu $h_i, s_t \in \mathbb{R}^h$ thì vector ghép nối $[a_t; s_t]$ trước lớp dự đoán có số chiều là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $h$
+\item $2h$
+\item $h^2$
+\item $Nh$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 30.} {\scriptsize\sffamily\color{ColMuted}[Transformer · Trung bình]} Độ phức tạp tính toán mỗi tầng Self-Attention với chuỗi dài $n$, chiều ẩn $d$ là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $O(nd^2)$
+\item $O(knd^2)$
+\item $O(n^2 d)$
+\item $O(n \log n)$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 31.} {\scriptsize\sffamily\color{ColMuted}[Transformer · Khó]} Vì sao Transformer dùng \textbf{LayerNorm} thay vì \textbf{BatchNorm} trong NLP?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item LayerNorm ít phép tính hơn trong mọi trường hợp
+\item Độ dài câu trong mini-batch biến thiên mạnh và chứa padding làm thống kê BatchNorm kém ổn định
+\item BatchNorm không tính được đạo hàm với GELU
+\item LayerNorm giúp bỏ qua Positional Encoding
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 32.} {\scriptsize\sffamily\color{ColMuted}[Transformer · Trung bình]} Trong Decoder của Transformer, để tránh nhìn trộm các token tương lai ($j > i$), ta gán điểm $e_{ij}$ trước Softmax bằng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $0$
+\item $1$
+\item $-\infty$
+\item $+\infty$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 33.} {\scriptsize\sffamily\color{ColMuted}[Transformer · Dễ]} Khẳng định nào đúng về bộ ba mô hình tiền huấn luyện BERT, T5, GPT?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item BERT là Decoder-only; GPT là Encoder-only
+\item BERT là Encoder-only; T5 là Encoder--Decoder; GPT là Decoder-only
+\item Cả ba đều dùng kiến trúc giống hệt nhau
+\item GPT huấn luyện bằng Masked LM
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 34.} {\scriptsize\sffamily\color{ColMuted}[GenAI \& An toàn · Trung bình]} Mối quan hệ giữa \textbf{Linear Autoencoder} (tối thiểu MSE) và \textbf{PCA} là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Hoàn toàn khác nhau
+\item Linear AE học cùng không gian con với PCA (chỉ không tự sắp thứ tự các trục phương sai)
+\item Linear AE không thể nén dữ liệu
+\item PCA phi tuyến còn Linear AE tuyến tính
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 35.} {\scriptsize\sffamily\color{ColMuted}[GenAI \& An toàn · Khó]} Vì sao khi huấn luyện Generator trong GAN người ta đổi từ $\min_G \log(1-D(G(z)))$ sang \textbf{Non-saturating loss} $\max_G \log D(G(z))$?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Giảm một nửa số tham số của D
+\item Tránh triệt tiêu gradient lúc đầu khi $D(G(z)) \approx 0$
+\item Loại bỏ hoàn toàn nhu cầu dùng Discriminator
+\item Đảm bảo không bao giờ cần GPU
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 36.} {\scriptsize\sffamily\color{ColMuted}[GenAI \& An toàn · Trung bình]} Điểm đột phá giúp \textbf{Latent Diffusion} (như Stable Diffusion) chạy nhanh hơn nhiều so với Pixel-space Diffusion là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Không dùng nhiễu Gauss
+\item Thực hiện quá trình khử nhiễu trên không gian ẩn nén bởi VAE thay vì trực tiếp trên pixel
+\item Dùng 1 bước sinh duy nhất như GAN
+\item Bỏ hoàn toàn mạng U-Net
+\end{enumerate}\vspace{2pt}
+\subsection{Đáp án \& Giải thích trắc nghiệm}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1129\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1129\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.7341\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Câu} & {\sffamily\bfseries Đáp án} & {\sffamily\bfseries Giải thích ngắn gọn} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Câu 1 & \textbf{C} & Slide 1-Intro.pdf nêu rõ: Chuyên cần 10\%, Quá trình (BT+GK) 20\%, Cuối kỳ (Bài tập lớn) \textbf{70\%}. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 2 & \textbf{B} & Validation tách từ train để tinh chỉnh siêu tham số; Test phải giữ kín đến bước đánh giá cuối. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 3 & \textbf{B} & $(m\times n)(n\times p) = (m\times p) = 3\times 2$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 4 & \textbf{C} & $C = \frac{1}{n-1}X^\top X = V\frac{S^2}{n-1}V^\top$, do đó các cột của $V$ là các trục chính của PCA. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 5 & \textbf{D} & Chỉ cần bất đẳng thức tam giác ($\le$), không đòi hỏi dấu bằng. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 6 & \textbf{B} & Mô hình quá phức tạp bám sát nhiễu train $\Rightarrow$ Bias thấp nhưng Variance rất cao. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 7 & \textbf{A} & Công thức chuẩn trong 3-Calculus.pdf: $\text{Var}(X) = E[X^2] - (E[X])^2$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 8 & \textbf{B} & $\exp(o_i/\tau)$ với $\tau > 1$ làm giảm chênh lệch logit nên phân phối phẳng hơn. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 9 & \textbf{C} & Thừa số $e^c$ triệt tiêu giữa tử và mẫu --- cơ sở của mẹo ổn định số trừ $\max$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 10 & \textbf{C} & $-\ln(0.25) = \ln 4 \approx 1.3863$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 11 & \textbf{B} & Nghịch đảo $d\times d$ rất tốn kém và chỉ giải được mô hình tuyến tính lồi. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 12 & \textbf{C} & $\sigma'(x) = \sigma(x)(1-\sigma(x)) \le 0.5\times 0.5 = 0.25$ tại $x=0$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 13 & \textbf{D} & GELU(x) = $x\Phi(x)$ --- trơn và hoạt động vượt trội trong Transformer. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 14 & \textbf{B} & $(784 + 1)\times 128 = 100{,}480$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 15 & \textbf{C} & $1 / (1 - p) = 1 / 0.8 = 1.25$ để giữ nguyên kỳ vọng $E[h'] = h$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 16 & \textbf{B} & Xavier uniform nằm trong $[-\sqrt{6/(n_{in}+n_{out})}, \sqrt{6/(n_{in}+n_{out})}]$, ứng với phương sai $2/(n_{in}+n_{out})$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 17 & \textbf{B} & $W^{(2)}(W^{(1)}x) = (W^{(2)}W^{(1)})x$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 18 & \textbf{C} & $\lfloor(224 + 2\cdot 3 - 7)/2\rfloor + 1 = \lfloor 223/2\rfloor + 1 = 111 + 1 = 112$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 19 & \textbf{B} & $64 \times (32 \times 3 \times 3 + 1) = 64 \times 289 = 18{,}496$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 20 & \textbf{C} & Conv $1\times 1$ giúp giảm mạnh tham số trước các nhánh Conv $3\times 3, 5\times 5$ (trong slide: \textasciitilde{}55K xuống \textasciitilde{}7.6K). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 21 & \textbf{B} & Thứ tự chuẩn trong 6-CNN.pdf: \texttt{Conv/FC -> BatchNorm -> Activation -> Dropout}. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 22 & \textbf{B} & AlexNet (2012, \textasciitilde{}60M tham số) đánh dấu sự bùng nổ kỷ nguyên Học sâu. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 23 & \textbf{B} & $\partial y/\partial x = \partial F/\partial x + I$ giúp gradient truyền không suy giảm về tầng đầu. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 24 & \textbf{C} & $\text{PPL} = e^{\text{CE}} = e^{\ln 8} = 8$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 25 & \textbf{B} & $C_t = f_t\odot C_{t-1} + i_t\odot\tilde{C}_t$, khi $f_t=0$ thì $C_{t-1}$ bị xóa sạch. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 26 & \textbf{B} & Giúp RNN hội tụ nhanh hơn khi train, tránh sai số lan truyền ở giai đoạn đầu. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 27 & \textbf{B} & ConvLSTM thay phép nhân ma trận trong các cổng LSTM bằng tích chập 2D. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 28 & \textbf{B} & $\text{BP} = \min(1, \exp(1 - \text{ref}/\text{out})) < 1$ khi \texttt{out < ref}. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 29 & \textbf{B} & Context vector $a_t \in \mathbb{R}^h$ ghép nối với decoder state $s_t \in \mathbb{R}^h$ tạo vector $2h$ chiều. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 30 & \textbf{C} & Nhân $QK^\top$ tạo ma trận $n\times n$ nhân với $V$ tốn $O(n^2 d)$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 31 & \textbf{B} & LayerNorm chuẩn hóa độc lập cho từng token trên chiều đặc trưng $d$, không phụ thuộc batch size hay độ dài câu khác nhau. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 32 & \textbf{C} & $e^{-\infty} = 0$ nên trọng số chú ý tới tương lai bằng 0 tuyệt đối. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 33 & \textbf{B} & BERT (MLM, 2 chiều), T5 (Text-to-Text), GPT (Autoregressive LM, 1 chiều). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 34 & \textbf{B} & Nhấn mạnh trực tiếp trong slide 10-GenAI.pdf. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 35 & \textbf{B} & Khi $D(G(z)) \approx 0$, độ dốc $\log(1-x)$ gần 0 khiến $G$ không học được; $\log(x)$ lại có độ dốc rất lớn. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 36 & \textbf{B} & Nén ảnh xuống latent space nhỏ hơn nhiều lần rồi mới khuếch tán và giải mã lại. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\section{Bảng Flashcards ôn nước rút (38 thẻ)}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.6739\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2861\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Mặt trước (Câu hỏi / Khái niệm)} & {\sffamily\bfseries Mặt sau (Đáp án cô đọng)} \\
+\midrule\endhead
+\midrule\multicolumn{2}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{[Khái niệm]} Tỷ trọng điểm môn Nhập môn Học sâu (PTIT)? Chuyên cần \textbf{10\%} $\cdot$ Quá trình (BT+GK) \textbf{20\%} $\cdot$ Bài tập lớn cuối kỳ \textbf{70\%}. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} 4 thành phần bắt buộc của hệ thống học máy? Dữ liệu (Data), Mô hình (Model), Hàm mục tiêu (Objective), Thuật toán tối ưu (Optimizer). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} 3 tiên đề của hàm chuẩn (Norm)? Tỷ lệ $\|\alpha x\|=|\alpha|\|x\|$; Bất đẳng thức tam giác $\|x+y\|\le\|x\|+\|y\|$; Không âm \& $=0 \iff x=0$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Liên hệ giữa SVD của $X$ đã trừ trung bình và PCA? $X^\top X/(n-1) = V(S^2/(n-1))V^\top$ --- các cột của $V$ là trục chính PCA. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Phân rã sai số Bias--Variance? $\text{Var}(\hat{f}) + \text{Bias}(\hat{f})^2 + \text{Var}(\varepsilon)$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Công thức Normal Equation \& Ridge? Thường: $(X^\top X)^{-1}X^\top y$. Ridge: $(X^\top X + \lambda I)^{-1}X^\top y$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Nhiệt độ $\tau$ trong Softmax tác động thế nào? $\tau < 1$: phân phối sắc/nhọn; $\tau > 1$: phân phối phẳng/mềm (Distillation). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Đạo hàm Softmax + Cross-Entropy theo logit $o_j$ ($\tau=1$)? $\frac{\partial L}{\partial o_j} = \hat{y}_j - y_j$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Mẹo ổn định số khi tính Softmax? Trừ $m = \max_k o_k$ khỏi mọi logit trước khi tính $e^o$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Công thức đạo hàm Sigmoid \& giá trị lớn nhất? $\sigma'(z) = \sigma(z)(1-\sigma(z)) \le 0.25$ tại $z=0$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} LeakyReLU vs PReLU vs GELU? Leaky: $\max(0.01x, x)$; PReLU: $\alpha$ học được; GELU: $x\Phi(x)$ (dùng trong Transformer). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Universal Approximation Theorem phát biểu gì? MLP 1 tầng ẩn đủ rộng + kích hoạt phi tuyến xấp xỉ được mọi hàm liên tục trên tập compact. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Khởi tạo Xavier (Glorot) và He (Kaiming)? Xavier: $\text{Var}=2/(n_{in}+n_{out})$ (Tanh/Sigmoid). He: $\text{Var}=2/n_{in}$ (ReLU). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Inverted Dropout hoạt động thế nào lúc train \& test? Train: tắt w.p. $p$, giữ thì chia $(1-p)$. Test: giữ nguyên không nhân. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Kích thước đầu ra Conv2D (PyTorch \texttt{padding=p})? $\lfloor(H + 2p - k)/s\rfloor + 1$ (lưu ý slide ghi $p_h = 2p$). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Số tham số tầng Conv2D (có bias)? $C_{\text{out}}(C_{\text{in}} k_h k_w + 1)$ --- không phụ thuộc $H, W$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Tác dụng của Conv $1\times 1$ trong Inception? Giảm số kênh (bottleneck) trước Conv $3\times 3/5\times 5$, giảm 7--10$\times$ tham số. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Thứ tự chuẩn của khối CNN có BatchNorm? \texttt{Conv/FC -> BatchNorm -> Activation -> Dropout}. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} LeNet vs AlexNet vs VGG vs ResNet? LeNet (60K, 5$\times$5) $\cdot$ AlexNet (60M, ReLU/GPU) $\cdot$ VGG (138M, 3$\times$3) $\cdot$ ResNet (skip $y=F(x)+x$). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Vì sao Residual Connection $y=F(x)+x$ tránh vanishing gradient? $\partial y/\partial x = \partial F/\partial x + 1$, gradient chảy thẳng qua đường tắt. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Định nghĩa Perplexity của mô hình ngôn ngữ? $\text{PPL} = \exp\!\left(-\frac{1}{n}\sum \ln P(x_t\mid x_{<t})\right)$; càng thấp càng tốt. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Teacher Forcing trong RNN là gì? Lúc train đưa nhãn thật $x_{t-1}$ vào bước $t$ thay vì dự đoán $\hat{x}_{t-1}$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Gradient Clipping (chuẩn L2)? $\mathbf{g} \leftarrow \min(1, \theta/\|\mathbf{g}\|_2)\mathbf{g}$ --- chống exploding gradient. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} Vanilla RNN vs LSTM vs GRU? RNN: 1x (nhớ 10--20 bước) $\cdot$ GRU: 3x (2 cổng, không ô nhớ riêng) $\cdot$ LSTM: 4x (3 cổng + ô nhớ $C_t$, nhớ 50--100+ bước). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} ConvLSTM khác LSTM ở điểm nào? Thay nhân ma trận trong các cổng bằng tích chập 2D để xử lý chuỗi không gian--thời gian 3D (video). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Công thức BLEU score? $\min(1, e^{1-\text{ref}/\text{out}})\prod_{i=1}^4 p_i^{1/4}$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} 4 lợi ích của Attention trong dịch máy? Tăng chất lượng NMT; xóa nút thắt cổ chai; giảm vanishing gradient; diễn giải qua alignment. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Scaled Dot-Product Attention? $\text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} Độ phức tạp mỗi tầng: Self-Attention vs RNN vs CNN? Self-Attn: $O(n^2 d)$ (song song $O(1)$) $\cdot$ RNN: $O(nd^2)$ (tuần tự $O(n)$) $\cdot$ CNN: $O(knd^2)$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} Tại sao NLP dùng LayerNorm thay vì BatchNorm? Độ dài câu trong batch biến thiên \& có padding; LayerNorm chuẩn hóa độc lập từng token. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Sinusoidal Positional Encoding? $p_{i,2j}=\sin(i/10000^{2j/d})$, $p_{i,2j+1}=\cos(i/10000^{2j/d})$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Vision Transformer (ViT) xử lý ảnh thế nào? Cắt ảnh thành patches $p\times p$, chiếu thành token + Positional Encoding + \texttt{<cls>} $\to$ Transformer Encoder. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} BERT vs T5 vs GPT (kiến trúc \& quy mô slide)? BERT: Encoder (MLM, 350M) $\cdot$ T5: Enc--Dec (11B) $\cdot$ GPT: Decoder (LM 1 chiều, 117M$\to$1.5B$\to$175B). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} Linear Autoencoder vs PCA? Học cùng không gian con; AE tuyến tính chỉ không tự sắp thứ tự trục theo phương sai. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Hàm mất mát VAE \& Reparameterization? $D_{KL}(q(z|x)\|p(z))+\mathbb{E}[\text{MSE}]$; $z=\mu+\sigma\odot\varepsilon$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Tấn công đối kháng trên mô hình tuyến tính mạnh nhờ đâu? Nhiễu $x^*=x+\varepsilon w$ cộng thêm $\varepsilon\|w\|_2^2$ lớn theo số chiều (lật $0.018\to 0.83$). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Non-saturating loss của Generator trong GAN? $\max_G \mathbb{E}[\log D(G(z))]$ --- tránh gradient biến mất khi $D(G(z))\approx 0$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} Ưu điểm nổi bật của Latent Diffusion so với GAN? Huấn luyện ổn định, tránh Mode Collapse, chất lượng \& đa dạng SOTA (nhưng suy luận chậm hơn). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\end{document}

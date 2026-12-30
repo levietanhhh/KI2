@@ -1,0 +1,2657 @@
+\documentclass[10.5pt,a4paper,oneside]{book}
+\usepackage[top=2.0cm,bottom=2.1cm,left=2.0cm,right=1.9cm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Calibri}
+\setmonofont[Scale=0.84]{Consolas}
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array,calc,colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{fvextra}
+\usepackage{needspace}
+\usepackage{adjustbox}
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{breakable,skins}
+
+\definecolor{CurrentAccent}{HTML}{D97706}
+\definecolor{ColInk}{HTML}{1E293B}
+\definecolor{ColMuted}{HTML}{475569}
+\definecolor{ColPaper}{HTML}{FAF9F6}
+\definecolor{ColCodeBg}{HTML}{F8FAFC}
+\definecolor{ColWarn}{HTML}{B45309}
+\definecolor{ColTip}{HTML}{047857}
+\definecolor{ColExam}{HTML}{1D4ED8}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=ColInk,
+  urlcolor=CurrentAccent,
+  citecolor=CurrentAccent,
+  bookmarksopen=true,
+  bookmarksdepth=2,
+  pdftitle={Cẩm nang Ôn tập - Dữ liệu lớn (MMDS) (PTIT Kì 2)},
+  pdfauthor={PTIT Study Hub}
+]{hyperref}
+
+\raggedbottom
+\emergencystretch=2.5em
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.10}
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ColMuted}\leftmark}
+\fancyhead[R]{\small\sffamily\color{CurrentAccent}\textbf{Dữ liệu lớn (MMDS) · PTIT Kì 2}}
+\fancyfoot[C]{\small\sffamily\color{ColMuted}\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{CurrentAccent!45}\leaders\hrule height \headrulewidth\hfill}}
+
+\renewcommand{\contentsname}{Mục lục chi tiết}
+\renewcommand{\chaptername}{Chương}
+
+\titleformat{\chapter}[display]
+  {\sffamily\bfseries}
+  {\fontsize{11}{13}\selectfont\color{CurrentAccent}\MakeUppercase{\chaptername~\thechapter}}
+  {4pt}
+  {\fontsize{18}{22}\selectfont\color{ColInk}}
+  [\vspace{4pt}{\color{CurrentAccent!55}\rule{\textwidth}{1pt}}]
+\titlespacing*{\chapter}{0pt}{-12pt}{12pt}
+
+\titleformat{\section}
+  {\sffamily\bfseries\fontsize{12.5}{15.5}\selectfont\color{CurrentAccent}}
+  {\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\fontsize{10.5}{13.5}\selectfont\color{ColInk}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+\newtcolorbox{defbox}[1][]{
+  breakable, enhanced, colback=CurrentAccent!5, colframe=CurrentAccent!70,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{CurrentAccent},
+  coltitle=CurrentAccent, title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{formulabox}[1][Công thức]{
+  breakable, enhanced, colback=ColPaper, colframe=CurrentAccent!45,
+  boxrule=0.5pt, arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColInk},
+  colbacktitle=CurrentAccent!10, title={#1}
+}
+
+\newtcolorbox{tipbox}[1][Mẹo nhớ]{
+  breakable, enhanced, colback=ColTip!5, colframe=ColTip!65,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColTip},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{warnbox}[1][Lưu ý / Bẫy hay sai]{
+  breakable, enhanced, colback=ColWarn!6, colframe=ColWarn!70,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColWarn},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{exambox}[1][Trọng tâm thi cử]{
+  breakable, enhanced, colback=ColExam!5, colframe=ColExam!70,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColExam},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{notebox}[1][Ghi chú]{
+  breakable, enhanced, colback=black!3, colframe=black!25,
+  boxrule=0.4pt, leftrule=3pt, arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=5pt,
+  fonttitle=\sffamily\bfseries\small\color{ColMuted},
+  title={#1}, attach title to upper={\par\vspace{2pt}}
+}
+
+\newtcolorbox{examplebox}[1][Ví dụ mẫu]{
+  breakable, enhanced, colback=white, colframe=CurrentAccent!55,
+  boxrule=0.5pt, arc=2pt, top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=6pt, after skip=6pt,
+  fonttitle=\sffamily\bfseries\small\color{CurrentAccent},
+  colbacktitle=CurrentAccent!8, title={#1}
+}
+
+\newtcolorbox{codebox}[1][python]{
+  breakable, enhanced, colback=ColCodeBg, colframe=black!20,
+  boxrule=0.4pt, arc=2pt, top=4pt, bottom=4pt, left=6pt, right=6pt,
+  before skip=4pt, after skip=5pt,
+  fonttitle=\ttfamily\scriptsize\color{ColMuted},
+  colbacktitle=black!5, title={#1}
+}
+
+\newtcolorbox{qacard}{
+  breakable, enhanced, colback=white, colframe=CurrentAccent!55,
+  boxrule=0.4pt, leftrule=2.5pt,
+  arc=2pt, top=4pt, bottom=4pt, left=8pt, right=8pt,
+  before skip=4pt, after skip=4pt
+}
+
+\begin{document}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \noindent{\color{CurrentAccent}\rule{\textwidth}{5pt}}\par
+  \vspace{1.3cm}
+  {\sffamily\fontsize{11}{14}\selectfont\bfseries\color{ColMuted} HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG (PTIT) · KHOA CNTT1 · HỌC KỲ 2\par}
+  \vspace{1.0cm}
+  {\sffamily\fontsize{13}{16}\selectfont\bfseries\color{CurrentAccent} CẨM NANG ÔN TẬP \& GIẢI BÀI TẬP CHUYÊN SÂU\par}
+  \vspace{0.35cm}
+  {\sffamily\fontsize{30}{36}\selectfont\bfseries\color{ColInk} Khai phá dữ liệu lớn\par}
+  \vspace{0.35cm}
+  {\sffamily\fontsize{14}{19}\selectfont\color{ColMuted} \textit{Mining of Massive Datasets (MMDS)}\par}
+  \vspace{0.85cm}
+  {\color{CurrentAccent}\rule{5.5cm}{2pt}}\par
+  \vspace{1.0cm}
+  \begin{tcolorbox}[enhanced,colback=ColPaper,colframe=CurrentAccent!30,boxrule=0.6pt,arc=4pt,top=12pt,bottom=12pt,left=14pt,right=14pt]
+    {\sffamily\small\textbf{Nguồn / Giảng viên:} Giáo trình Stanford MMDS --- Jure Leskovec, Anand Rajaraman, Jeffrey D. Ullman (ấn bản v3, 13 chương)\par}
+    \vspace{5pt}
+    {\sffamily\small\textbf{Hình thức thi cuối kỳ:} \textcolor{CurrentAccent}{\textbf{Tự luận tính tay + Lý thuyết thuật toán / Trắc nghiệm hiểu bản chất (slide gốc Stanford MMDS không nêu cấu trúc đề riêng của lớp)}}\par}
+    \vspace{5pt}
+    {\sffamily\small\color{ColMuted} Hệ thống thuật toán và kiến trúc phân tán xử lý dữ liệu quy mô cực lớn (Big Data): MapReduce/Spark, LSH, khai phá luồng dữ liệu, PageRank/HITS, luật kết hợp, phân cụm ngoài RAM, quảng cáo trực tuyến, hệ khuyến nghị, đồ thị mạng xã hội, giảm chiều SVD/CUR, học máy quy mô lớn và học sâu.\par}
+  \end{tcolorbox}
+  \vspace{0.8cm}
+  \begin{tcolorbox}[enhanced,colback=white,colframe=CurrentAccent!40,boxrule=0.6pt,arc=4pt,top=10pt,bottom=10pt,left=12pt,right=12pt]
+    {\sffamily\small
+    \begin{tabular}{@{}p{0.215\linewidth}p{0.215\linewidth}p{0.215\linewidth}p{0.215\linewidth}@{}}
+      \centering\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 13 &
+      \centering\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 8 &
+      \centering\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 71 &
+      \centering\arraybackslash\fontsize{18}{20}\selectfont\bfseries\color{CurrentAccent} 30 \\
+      \centering\scriptsize\color{ColMuted} Chương lý thuyết &
+      \centering\scriptsize\color{ColMuted} Dạng bài tập mẫu &
+      \centering\scriptsize\color{ColMuted} Câu hỏi \& bài code &
+      \centering\arraybackslash\scriptsize\color{ColMuted} Thẻ Flashcards \\
+    \end{tabular}}
+  \end{tcolorbox}
+  \vspace{0.5cm}
+  {\sffamily\scriptsize\color{ColMuted} Ngân hàng luyện thi bao gồm: \textbf{38} trắc nghiệm · \textbf{15} tự luận/đề cương · \textbf{13} vấn đáp · \textbf{5} bài tập lập trình Python.\par}
+  \vfill
+  {\sffamily\small\color{ColMuted} Biên soạn từ nền tảng \textbf{KÌ 2 · Study Hub} — kiểm duyệt 100\% công thức toán học KaTeX/LaTeX.\par}
+  \vspace{0.3cm}
+  \noindent{\color{ColInk}\rule{\textwidth}{1.5pt}}\par
+\end{titlepage}
+
+\frontmatter
+\tableofcontents
+\mainmatter
+\chapter{Hồ sơ đánh giá \& Chiến lược ôn thi}
+\begin{exambox}[{Hình thức thi: Tự luận tính tay + Lý thuyết thuật toán / Trắc nghiệm hiểu bản chất (slide gốc Stanford MMDS không nêu cấu trúc đề riêng của lớp)}]
+\textbf{Thời lượng:} Chưa ghi trong slide (thường 75--90 phút theo chuẩn học phần đại học)\\
+Vì thư mục tài liệu là bộ giáo trình chuẩn Stanford MMDS (13 chương, gồm cả Chương 13: Neural Nets and Deep Learning ở bản v3), bộ ôn tập này bao phủ cân bằng 4 mũi nhọn: (1) Lý thuyết cốt lõi 13 chương, (2) 10 sổ tay giải bài tập tính tay chi tiết, (3) 25 câu trắc nghiệm + 18 câu tự luận + 15 câu vấn đáp, và (4) 4 mẫu cài đặt Python/MapReduce chuẩn.
+
+
+\end{exambox}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Cơ cấu đầu điểm thành phần}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.5413\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1514\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2673\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Đầu điểm} & {\sffamily\bfseries Tỷ trọng} & {\sffamily\bfseries Ghi chú từ tài liệu môn học} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Nguồn học liệu trong thư mục & ** & 13 chương MMDS \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Trụ cột 1 --- Lý thuyết thuật toán Big Data & ** & Trọng tâm \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Trụ cột 2 --- Bài tập tính tay từng bước & ** & Trọng tâm \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Trụ cột 3 --- Trắc nghiệm \& Vấn đáp & ** & Trọng tâm \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\begin{warnbox}[{Quy định quan trọng}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item Tài liệu gốc không đính kèm đề cương tỷ trọng điểm riêng; sinh viên cần đối chiếu thêm thông báo của giảng viên bộ môn về phạm vi chương thi (thường Chương 2--11 là lõi Big Data, Chương 12--13 là ML \& Deep Learning quy mô lớn).
+\item Mọi bài toán MMDS đều xoay quanh một nút cổ chai tài nguyên: băng thông mạng (MapReduce), bộ nhớ chính RAM (Streams, A-Priori/PCY, BFR), số lượt đọc đĩa (Disk Passes) hoặc độ phức tạp cặp O(N\textasciicircum{}2) (LSH).
+\item Trong bài tập tính tay, luôn viết rõ công thức trước khi thay số, giữ phân số tối giản (PageRank, MinHash, Girvan-Newman) hoặc làm tròn 3--4 chữ số thập phân nhất quán.
+\end{itemize}\end{warnbox}
+\begin{tipbox}[{Chiến lược ôn thi đạt điểm A/A+}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item Giai đoạn 1 (Nền tảng 4 chương xương sống): Nắm chắc Chương 2 (MapReduce), Chương 3 (MinHash \& LSH), Chương 4 (Streams: Bloom/FM/AMS/DGIM) và Chương 5 (PageRank/HITS) --- chiếm tỷ trọng câu hỏi tính tay cao nhất trong các đề MMDS.
+\item Giai đoạn 2 (Thuật toán khai phá \& Đồ thị): Luyện thành thạo Chương 6 (A-Priori, PCY, SON, Toivonen), Chương 7 (BFR \& Mahalanobis, CURE), Chương 8 (Online Matching \& BALANCE) và Chương 10 (Girvan-Newman, Laplacian/Fiedler, AGM/BigCLAM).
+\item Giai đoạn 3 (Ma trận, ML \& Deep Learning): Ôn Chương 9 (UV-Decomposition cập nhật u\_rs, v\_rs), Chương 11 (SVD bảo toàn năng lượng \& CUR giữ tính thưa), Chương 12 (Perceptron, SVM Hinge Loss + SGD, Decision Tree GINI/Entropy) và Chương 13 (Backprop, CNN, RNN/LSTM, Regularization).
+\item Giai đoạn 4 (Tổng duyệt): Học thuộc Bảng chọn thuật toán \& Cheat Sheet 1 trang, làm 25 câu MCQ + 40 Flashcards để loại bỏ hoàn toàn các bẫy công thức.
+\end{itemize}\end{tipbox}
+\chapter{Chương 1: Tổng quan Khai phá dữ liệu lớn (Data Mining)}
+{\itshape\color{ColMuted}Định nghĩa khai phá dữ liệu lớn dưới góc nhìn mô hình thống kê và thuật toán tính toán, giới hạn thống kê qua Nguyên lý Bonferroni, và các công cụ toán học nền tảng (TF.IDF, hàm băm, đĩa cứng, hằng số e và quy luật lũy thừa).}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch01-intro.pdf \& ch1n.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{1.1 Bản chất Khai phá dữ liệu (Modeling: Statistical vs Computational)}
+\begin{defbox}[{Khai phá dữ liệu lớn (Mining of Massive Datasets)}]
+Là việc sử dụng phần cứng mạnh, hệ thống lập trình phân tán và các thuật toán hiệu quả để trích xuất \textbf{mô hình (model)} hoặc \textbf{tóm tắt xấp xỉ (summarization)} và \textbf{đặc trưng nổi bật (feature extraction)} từ tập dữ liệu khổng lồ vượt quá bộ nhớ chính.
+
+
+\end{defbox}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} So sánh các góc nhìn về Khai phá dữ liệu}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1773\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3913\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3913\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Góc nhìn} & {\sffamily\bfseries Trọng tâm} & {\sffamily\bfseries Ví dụ tiêu biểu trong MMDS} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Thống kê (Statistical Modeling) & Giả định dữ liệu sinh ra từ phân phối xác suất ẩn, ước lượng tham số. & Phân phối chuẩn Gaussian, MLE cho đồ thị mạng xã hội (AGM). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Học máy (Machine Learning) & Dùng tập huấn luyện xây bộ phân lớp/dự đoán khi khó mô tả luật bằng tay. & Netflix Prize, SVM, Decision Forests, Neural Nets (nhưng mô hình sâu khó giải thích). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Khoa học máy tính (Computational) & Xem mô hình như kết quả thuật toán tóm tắt xấp xỉ hoặc trích xuất đặc trưng. & PageRank (tóm tắt đồ thị Web), Clustering (John Snow 1854), Frequent Itemsets, LSH. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\needspace{4\baselineskip}\section{1.2 Giới hạn thống kê --- Nguyên lý Bonferroni (Bonferroni's Principle)}
+\begin{defbox}[{Nguyên lý Bonferroni (Bonferroni's Principle)}]
+Nếu ta tìm kiếm các mẫu/sự kiện trong một tập dữ liệu khổng lồ, số lượng sự kiện xuất hiện \textbf{chỉ do ngẫu nhiên thuần túy} tăng rất nhanh theo kích thước dữ liệu. Nếu kỳ vọng số lượng trường hợp giả (bogus / statistical artifacts) lớn hơn nhiều so với số trường hợp thật cần tìm, hầu hết phát hiện sẽ là nhiễu.
+
+
+\end{defbox}
+\begin{exambox}[{Ví dụ kinh điển: Bài toán khách sạn (Total Information Awareness --- TIA)}]
+Giả sử có $10^9$ người, mỗi người ở khách sạn xác suất $0.01$/ngày, có $10^5$ khách sạn (mỗi nơi chứa 100 người), theo dõi $1000$ ngày. Tìm cặp người ở cùng khách sạn vào 2 ngày khác nhau:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Xác suất 2 người bất kỳ ở cùng khách sạn trong 1 ngày cụ thể: $(0.01)^2 / 10^5 = 10^{-9}$.
+\item Xác suất trong 2 ngày cụ thể: $(10^{-9})^2 = 10^{-18}$.
+\item Số cặp người $\binom{10^9}{2} \approx 5 \times 10^{17}$; số cặp ngày $\binom{1000}{2} \approx 5 \times 10^5$.
+\item Kỳ vọng số sự kiện ngẫu nhiên: $5\times 10^{17} \times 5\times 10^5 \times 10^{-18} = 250{,}000$ cặp giả! Nếu chỉ có 10 cặp tội phạm thật thì gần như toàn bộ báo động đều là vô tội.
+\end{itemize}
+
+\end{exambox}
+\needspace{4\baselineskip}\section{1.3 Các công cụ nền tảng: TF.IDF, Hàm băm, Bộ nhớ ngoài, Hằng số e \& Power Laws}
+\begin{formulabox}[{Trọng số TF.IDF chuẩn trong MMDS}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{TF}_{ij} = \frac{f_{ij}}{\max_k f_{kj}}, \quad \text{IDF}_i = \log_2\!\left(\frac{N}{n_i}\right), \quad \text{TF.IDF}_{ij} = \text{TF}_{ij} \times \text{IDF}_i $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $f_{ij}$: số lần xuất hiện của từ $i$ trong tài liệu $j$ (chuẩn hóa theo từ xuất hiện nhiều nhất $\max_k f_{kj}$ trong tài liệu $j$).
+\item $N$: tổng số tài liệu trong kho; $n_i$: số tài liệu có chứa từ $i$.
+\item Từ đặc trưng cho chủ đề có tần suất cao trong vài tài liệu nhưng xuất hiện ít trong toàn bộ kho (khác stop words và khác từ hiếm xuất hiện rời rạc).
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Xấp xỉ hằng số e và Quy luật lũy thừa (Power Laws)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle (1 + a)^b \approx e^{ab}, \quad (1 - a)^b \approx e^{-ab} \;(|a| \ll 1); \qquad y = c \cdot x^{a} \iff \log y = b + a \log x $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Xấp xỉ $(1 - 1/x)^x \to e^{-1} \approx 0.3679$ dùng liên tục trong Bloom Filter, LSH và Flajolet-Martin.
+\item Power Laws (Zipf's Law, hiệu ứng Matthew --- 'người giàu càng giàu'): bậc vào trang Web ($a \approx -2.1$), doanh số sách Amazon (Long Tail), tần suất từ vựng.
+\end{itemize}
+\end{formulabox}
+\textbf{Lưu ý kiến trúc phần cứng \& Hàm băm:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Hàm băm (Hash Functions)}: $h(x) = x \bmod B$ nên chọn số bucket $B$ là \textbf{số nguyên tố} để tránh ước chung với khóa (tránh dồn vào một số bucket như khóa chẵn với $B=10$).
+\item \textbf{Bộ nhớ ngoài (Secondary Storage / Disk)}: Truy cập block đĩa (64 KB) mất \textasciitilde{}10 ms --- chậm hơn truy cập RAM tới \textbf{$10^5$ lần}! Băng thông đọc tuần tự tối đa \textasciitilde{}100 MB/s. Do đó mọi thuật toán Big Data đều tối ưu giảm số lượt đọc đĩa (passes) và tránh tráo trang (thrashing).
+\end{itemize}
+\chapter{Chương 2: MapReduce và Kiến trúc phần mềm mới (MapReduce \& Spark)}
+{\itshape\color{ColMuted}Hệ thống tệp phân tán DFS (GFS/HDFS), mô hình tính toán chịu lỗi MapReduce, các thuật toán ma trận và đại số quan hệ, mở rộng sang Spark/TensorFlow/Pregel, mô hình chi phí truyền thông và lý thuyết độ phức tạp (Reducer Size vs Replication Rate).}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch02-mapreduce.pdf \& ch2n.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{2.1 Cụm máy tính \& Hệ thống tệp phân tán (DFS: GFS / HDFS)}
+\begin{codebox}[{Kiến trúc cụm máy tính \& Luồng xử lý MapReduce}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+[Input File trên DFS: chia thành các Chunk 64MB, nhân bản 3x khác Rack]
+          |
+          v
+  +--------------+   +--------------+   +--------------+
+  |  Map Task 1  |   |  Map Task 2  |   |  Map Task m  |  (chạy gần dữ liệu)
+  +------+-------+   +------+-------+   +------+-------+
+         | (Combiner tùy chọn: kết hợp & giao hoán)
+         v
+  ============== Shuffle / Group by Key (hash(k) mod r) ==============
+         |                                             |
+         v                                             v
+  +--------------+                             +--------------+
+  | Reduce Task 1|  (k, [v1, v2, ...])         | Reduce Task r|
+  +------+-------+                             +------+-------+
+         +----------------------+---------------------+
+                                v
+                    [Output File ghi lên DFS]
+\end{Verbatim}
+\end{codebox}
+\textbf{Đặc điểm DFS \& Cơ chế chịu lỗi MapReduce:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{DFS (GFS / HDFS / Colossus)}: Phù hợp tệp cực lớn (TB), hiếm khi cập nhật tại chỗ (chỉ đọc và append). Tệp chia thành \textbf{chunk 64 MB}, nhân bản mặc định \textbf{3 bản trên các rack khác nhau} để chống lỗi cả node lẫn lỗi switch rack; quản lý vị trí bởi \textbf{Master Node / NameNode} (cũng được nhân bản).
+\item \textbf{Blocking Property (Tính chất chặn)}: Mỗi tác vụ Map/Reduce chỉ phát đầu ra khi đã hoàn thành trọn vẹn $\to$ cho phép Master khởi chạy lại (restart) tác vụ hỏng mà không gây trùng lặp dữ liệu.
+\item \textbf{Xử lý lỗi (Node Failures)}: Nếu \textbf{Map worker} hỏng $\to$ phải chạy lại \textbf{cả các Map task đã hoàn thành} trên worker đó (vì tệp trung gian lưu trên đĩa cục bộ của nó đã mất). Nếu \textbf{Reduce worker} hỏng $\to$ chỉ chạy lại các Reduce task đang thực thi. Nếu \textbf{Master} hỏng $\to$ phải chạy lại toàn bộ job.
+\item \textbf{Combiner}: Gom cục bộ các cặp \texttt{(k, v)} cùng khóa ngay tại Map task để giảm mạnh lưu lượng mạng Shuffle. \textbf{Điều kiện bắt buộc}: phép Reduce phải có tính \textbf{kết hợp (associative)} và \textbf{giao hoán (commutative)} (ví dụ: \texttt{SUM}, \texttt{MAX}, \texttt{MIN}, lọc trùng; KHÔNG áp dụng trực tiếp cho \texttt{AVG} nếu không truyền cặp \texttt{(sum, count)}).
+\end{itemize}
+\needspace{4\baselineskip}\section{2.2 Các thuật toán kinh điển trên MapReduce}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Thiết kế hàm Map và Reduce cho các bài toán cốt lõi}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.2061\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.377\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.377\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Bài toán} & {\sffamily\bfseries Map(input) $\to$ (key, value)} & {\sffamily\bfseries Reduce(key, list\_values) $\to$ output} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+WordCount & Mỗi từ $w$ trong tài liệu $\to$ \texttt{(w, 1)} & Tính tổng danh sách 1 $\to$ \texttt{(w, sum)} (dùng được Combiner) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Nhân ma trận--vector $x = Mv$ ($v$ vừa RAM) & Đọc $v$ vào RAM; mỗi $m_{ij}$ $\to$ \texttt{(i, m\_ij * v\_j)} & Cộng các giá trị theo khóa \texttt{i} $\to$ \texttt{(i, x\_i)} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Nhân $Mv$ ($v$ quá lớn --- Striping) & Chia $M$ thành $k$ dải dọc, $v$ thành $k$ dải ngang; Map xử lý dải $M_p$ với $v_p$ vừa RAM $\to$ \texttt{(i, m\_ij * v\_j)} & Cộng theo khóa \texttt{i} $\to$ \texttt{(i, x\_i)} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Selection $\sigma_C(R)$ & Nếu tuple $t$ thỏa $C$ $\to$ \texttt{(t, t)} & Identity: trả về \texttt{(t, t)} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Projection $\pi_S(R)$ & Chiếu $t \to t'$ trên tập thuộc tính $S$ $\to$ \texttt{(t', t')} & Khử trùng: \texttt{(t', [t', ...])} $\to$ \texttt{(t', t')} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Set Difference $R - S$ & Tuple $t \in R \to (t, R)$; $t \in S \to (t, S)$ & Chỉ xuất \texttt{(t, t)} nếu danh sách giá trị đúng bằng \texttt{[R]} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Natural Join $R(A,B) \bowtie S(B,C)$ & $(a,b) \in R \to (b, (R, a))$; $(b,c) \in S \to (b, (S, c))$ & Ghép tích Đề-các mọi $(R, a)$ với $(S, c)$ $\to$ \texttt{(a, b, c)} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Grouping \& Aggregation $\gamma_{A, \theta(B)}(R)$ & Tuple $(a,b,c) \to (a, b)$ & Áp dụng hàm $\theta$ (SUM/MAX/MIN/COUNT/AVG) lên list $\to$ \texttt{(a, agg)} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Nhân ma trận $P = MN$ (2 bước MR) & \textbf{MR1 Map}: $m_{ij} \to (j, (M, i, m_{ij}))$; $n_{jk} \to (j, (N, k, n_{jk}))$. \textbf{MR1 Reduce}: cặp cùng $j \to ((i,k), m_{ij}n_{jk})$ & \textbf{MR2 Map}: Identity. \textbf{MR2 Reduce}: cộng theo khóa \texttt{(i, k)} $\to$ \texttt{((i, k), p\_ik)} \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Nhân ma trận $P = MN$ (1 bước MR) & $m_{ij} \to ((i,k), (M, j, m_{ij})) \; \forall k$; $n_{jk} \to ((i,k), (N, j, n_{jk})) \; \forall i$ & Với khóa \texttt{(i, k)}, ghép $m_{ij}$ và $n_{jk}$ có cùng $j$, nhân rồi cộng $\sum_j m_{ij}n_{jk}$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\needspace{4\baselineskip}\section{2.3 Mở rộng MapReduce: Spark, TensorFlow \& Pregel}
+\textbf{Ba hướng mở rộng hệ thống phân tán:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Workflow Systems \& Apache Spark}: Tổng quát hóa 2 bước Map--Reduce thành đồ thị luồng không chu trình (DAG). Trung tâm của Spark là \textbf{RDD (Resilient Distributed Dataset)}, phân chia thành các \textit{splits}, hỗ trợ \textbf{Transformations} (\texttt{Map}, \texttt{FlatMap}, \texttt{Filter}, \texttt{Join}, \texttt{GroupByKey}) và \textbf{Actions} (\texttt{Reduce}, lưu tệp). Hai đột phá giúp Spark nhanh gấp nhiều lần Hadoop: \textbf{Lazy Evaluation} (đánh giá lười, gộp pipeline trên RAM, tránh ghi trung gian xuống đĩa) và \textbf{Lineage} (lưu phả hệ biến đổi để tái tạo split khi node hỏng thay vì nhân bản lưu trữ trung gian).
+\item \textbf{TensorFlow}: Hệ thống workflow chuyên biệt cho học máy, dùng \textbf{Tensors} (mảng đa chiều) và tích hợp sẵn các toán tử đại số tuyến tính + Gradient Descent.
+\item \textbf{Hệ thống đệ quy \& Bulk-Synchronous (Google Pregel / Giraph)}: Các bài toán đệ quy (PageRank, Transitive Closure) không có tính chất chặn (blocking). Pregel tổ chức dữ liệu dạng đồ thị, tính toán theo các \textbf{Supersteps} (gom gói thông điệp giữa các nút để giảm chi phí mạng) và chịu lỗi bằng \textbf{Checkpointing định kỳ}.
+\end{itemize}
+\needspace{4\baselineskip}\section{2.4 Mô hình chi phí truyền thông \& Lý thuyết độ phức tạp MapReduce}
+\begin{defbox}[{Chi phí truyền thông (Communication Cost), Reducer Size ($q$) \& Replication Rate ($r$)}]
+Trong cụm máy tính, băng thông mạng là nút cổ chai lớn nhất nên chi phí thuật toán được đo bằng \textbf{tổng kích thước dữ liệu đầu vào của mọi tác vụ}. Hai tham số đánh đổi cốt lõi của họ thuật toán MapReduce:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Reducer Size ($q$)}: số lượng phần tử đầu vào tối đa một reducer được phép nhận (quyết định khả năng vừa RAM và mức độ song song).
+\item \textbf{Replication Rate ($r$)}: số lượng cặp key-value trung bình mà Map sinh ra cho mỗi phần tử đầu vào ($r = \frac{\sum_i q_i}{|\text{Inputs}|}$).
+\end{itemize}
+
+\end{defbox}
+\begin{formulabox}[{Tối ưu Multiway Join 3 bảng $R(A,B) \bowtie S(B,C) \bowtie T(C,D)$ bằng nhân tử Lagrange}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle b \cdot c = k, \quad b = \sqrt{\frac{kr}{t}}, \quad c = \sqrt{\frac{kt}{r}}, \quad \text{Comm}_{\text{Reduce}} = s + cr + bt = s + 2\sqrt{krt} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $r, s, t$: kích thước các quan hệ $R, S, T$; $k = bc$: tổng số reducer chia lưới $b \times c$ theo thuộc tính $B$ và $C$.
+\item Tổng chi phí cả Map và Reduce: $r + 2s + t + 2\sqrt{krt}$. Thường thắng hai phép 2-way join tuần tự khi bảng trung gian $R \bowtie S$ phình to.
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Cận dưới Replication Rate \& So sánh nhân ma trận $n \times n$ (1-pass vs 2-pass)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{All-Pairs: } r \ge \frac{p}{q} \;(\text{nhóm } g \text{ cụm đạt } r \approx \frac{2p}{q}) \qquad \text{MatMul 1-pass: } r \ge \frac{2n^2}{q} \implies \text{Comm}_{1\text{-pass}} = \frac{4n^4}{q} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Với nhân ma trận \textbf{2-pass chia khối vuông} ($g \times g$ khối): $q = 2n^2/g^2 \implies g = n\sqrt{2/q}$, tổng chi phí truyền thông là $\frac{3\sqrt{2}\,n^3}{\sqrt{q}}$ (giảm còn $\frac{4n^3}{\sqrt{q}}$ với khối chữ nhật).
+\item \textbf{Kết luận quan trọng}: Khi $q \approx 2n$ (nhỏ), thuật toán \textbf{2-pass tiết kiệm chi phí truyền thông gấp $O(\sqrt{n})$ lần} so với 1-pass!
+\end{itemize}
+\end{formulabox}
+\chapter{Chương 3: Tìm kiếm đối tượng tương tự \& LSH (Finding Similar Items)}
+{\itshape\color{ColMuted}Pipeline 3 bước kinh điển (k-Shingling $\to$ MinHashing $\to$ LSH Banding) để phá vỡ độ phức tạp O(N\textasciicircum{}2) khi tìm tài liệu gần trùng lặp; các độ đo khoảng cách chuẩn; lý thuyết tổng quát họ hàm LSH cho Jaccard, Hamming, Cosine và Euclidean; và phương pháp chính xác cho độ tương tự rất cao.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch03-lsh.pdf \& ch3n.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{3.1 Độ tương tự Jaccard \& Kỹ thuật k-Shingling}
+\begin{formulabox}[{Độ tương tự Jaccard (Tập hợp và Đa tập/Bag)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{SIM}(S, T) = \frac{|S \cap T|}{|S \cup T|}, \qquad d_{\text{Jaccard}}(S, T) = 1 - \text{SIM}(S, T) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Với \textbf{đa tập (bags)} theo chuẩn SQL (hợp là tổng số lần xuất hiện ở cả hai bag), giá trị tối đa của Jaccard bag similarity là $1/2$ (không phải 1!).
+\item \textbf{k-Shingle}: mọi chuỗi con liên tiếp dài $k$ ký tự trong văn bản. Quy tắc chọn $k$: đủ lớn để xác suất một shingle xuất hiện ngẫu nhiên rất thấp ($20^k$ khả năng thực tế cho tiếng Anh $\to$ $k=5$ cho email ngắn, $k=9$ cho tài liệu dài/Web).
+\item \textbf{Hashing Shingles}: Băm 9-shingle thành số nguyên 4 byte ($0 \dots 2^{32}-1$) giúp nén 9 byte $\to$ 4 byte nhưng vẫn giữ khả năng phân biệt tốt hơn nhiều so với dùng 4-shingle thô.
+\item \textbf{News Articles Shingling}: Dùng \textbf{stop word + 2 từ kế tiếp} để thiên vị phần nội dung bài báo (nhiều stop words) và bỏ qua quảng cáo/tiêu đề xung quanh.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{3.2 Minhashing \& Ma trận chữ ký (Signature Matrix)}
+\begin{defbox}[{Định lý cốt lõi của Minhashing}]
+Biểu diễn các tập hợp dưới dạng \textbf{ma trận đặc trưng (characteristic matrix)} $M$ (hàng = phần tử vũ trụ, cột = tập hợp). Với một hoán vị ngẫu nhiên $\pi$ các hàng, giá trị minhash $h_\pi(C)$ là \textbf{chỉ số hàng đầu tiên theo thứ tự hoán vị có giá trị 1 trong cột $C$}. Khi đó:
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \Pr[h_\pi(C_1) = h_\pi(C_2)] = \text{SIM}(C_1, C_2) $
+\end{adjustbox}\end{center}
+
+
+\end{defbox}
+\textbf{Chứng minh nhanh \& Thuật toán mô phỏng thực tế (1 lượt quét):}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Chứng minh 3 loại hàng}: Xét 2 cột $C_1, C_2$: hàng loại \textbf{X} có $(1,1)$ ($x$ hàng), loại \textbf{Y} có $(1,0)$ hoặc $(0,1)$ ($y$ hàng), loại \textbf{Z} có $(0,0)$. Hàng Z bị bỏ qua; $h(C_1)=h(C_2)$ khi và chỉ khi hàng khác Z đầu tiên gặp phải thuộc loại X $\to$ xác suất là $\frac{x}{x+y} = \text{SIM}(C_1, C_2)$.
+\item \textbf{Thuật toán tính Signature Matrix bằng $n$ hàm băm} $h_1, \dots, h_n$ (không thể hoán vị trực tiếp hàng tỷ hàng): Khởi tạo $SIG(i, c) = \infty$. Quét từng hàng $r = 0, 1, \dots$: tính $h_1(r), \dots, h_n(r)$; với mỗi cột $c$ có $M[r, c] = 1$, cập nhật $SIG(i, c) \leftarrow \min(SIG(i, c), h_i(r))$.
+\item \textbf{Tăng tốc Minhashing}: Chia $k$ hàng thành $k/m$ nhóm con $m$ hàng để lấy nhiều giá trị minhash trong 1 pass; xử lý giá trị $\infty$ (cả hai cột cùng $\infty$ $\to$ bỏ qua không tính; một cột $\infty$ cột kia hữu hạn $\to$ tính là khác nhau).
+\end{itemize}
+\needspace{4\baselineskip}\section{3.3 Locality-Sensitive Hashing (LSH) \& Kỹ thuật chia dải (Banding)}
+\begin{codebox}[{Pipeline 3 bước Tìm văn bản tương tự (LSH cho MinHash)}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+[Văn bản gốc] --(k-Shingling)--> [Tập Shingles] --(MinHash n hàm)--> [Ma trận chữ ký n x D]
+                                                                              |
+                                                  Chia thành b dải (bands), mỗi dải r hàng (b.r = n)
+                                                                              v
+   [Cặp thực sự tương tự] <--(Kiểm tra ứng viên)-- [Cặp ứng viên: trùng ít nhất 1 band]
+\end{Verbatim}
+\end{codebox}
+\begin{formulabox}[{Xác suất trở thành cặp ứng viên (Đường cong chữ S --- S-Curve) \& Ngưỡng chuyển tiếp}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle p(s) = 1 - (1 - s^r)^b, \qquad t \approx \left(\frac{1}{b}\right)^{1/r} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $s = \text{SIM}(C_1, C_2)$: độ tương tự Jaccard thực giữa 2 tài liệu; $b$: số dải (bands); $r$: số hàng mỗi dải ($br = n$).
+\item $s^r$: xác suất trùng toàn bộ $r$ hàng trong 1 band cụ thể (phép AND); $1-(1-s^r)^b$: xác suất trùng ở \textbf{ít nhất 1 band} (phép OR).
+\item Tăng $r$ (giảm $b$) $\to$ đẩy ngưỡng $t$ sang phải (ít False Positive hơn, tăng nguy cơ False Negative). Tăng $b$ (giảm $r$) $\to$ kéo $t$ sang trái (ít False Negative hơn, tăng False Positive).
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{3.4 Các độ đo khoảng cách \& Lý thuyết tổng quát họ hàm LSH}
+\begin{defbox}[{Họ hàm $(d_1, d_2, p_1, p_2)$-sensitive \& Khuếch đại AND/OR}]
+Họ hàm $F$ là $(d_1, d_2, p_1, p_2)$-sensitive (với $d_1 < d_2$) nếu: (1) $d(x,y) \le d_1 \implies \Pr[f(x)=f(y)] \ge p_1$; và (2) $d(x,y) \ge d_2 \implies \Pr[f(x)=f(y)] \le p_2$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{AND-construction ($r$ hàm)}: biến $(d_1, d_2, p_1, p_2) \to (d_1, d_2, p_1^r, p_2^r)$ (kéo giảm mọi xác suất).
+\item \textbf{OR-construction ($b$ hàm)}: biến $(d_1, d_2, p_1, p_2) \to (d_1, d_2, 1-(1-p_1)^b, 1-(1-p_2)^b)$ (đẩy tăng mọi xác suất).
+\end{itemize}
+
+\end{defbox}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} Tổng hợp Độ đo khoảng cách \& Họ hàm LSH tương ứng}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1052\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2743\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3312\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2493\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Độ đo khoảng cách} & {\sffamily\bfseries Định nghĩa} & {\sffamily\bfseries Họ hàm LSH cơ sở} & {\sffamily\bfseries Tham số $(d_1, d_2, p_1, p_2)$} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Jaccard Distance & $1 - |S\cap T|/|S\cup T|$ & MinHash (hoán vị hàng) & $(d_1, d_2, 1-d_1, 1-d_2)$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Hamming Distance & Số vị trí khác nhau của vector $d$ chiều & Chọn bit ngẫu nhiên thứ $i$: $f_i(x) = x_i$ & $(d_1, d_2, 1-d_1/d, 1-d_2/d)$ (họ chỉ có $d$ hàm) \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Cosine Distance & Góc $\theta = \arccos(\frac{x\cdot y}{\|x\|\|y\|}) \in [0^\circ, 180^\circ]$ & Siêu phẳng ngẫu nhiên (\textbf{Random Hyperplanes / SimHash}, vector $\pm 1$ tạo \textit{sketch}) & $(d_1, d_2, 1 - d_1/180, 1 - d_2/180)$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Euclidean ($L_2$) & $\sqrt{\sum (x_i - y_i)^2}$ & Chiếu lên đường thẳng ngẫu nhiên chia đoạn dài $a$ & $(\frac{a}{2}, 2a, \frac{1}{2}, \frac{1}{3})$ trong 2D \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Edit Distance & $|x| + |y| - 2|\text{LCS}(x, y)|$ (chỉ thêm/xóa) & Không có họ LSH trực tiếp đơn giản (thường chuyển sang shingle) & Thỏa 4 tiên đề metric \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\begin{tipbox}[{Phương pháp chính xác cho độ tương tự rất cao ($J \ge 0.9$, Section 3.9)}]
+Khi ngưỡng Jaccard $J$ rất cao và không chấp nhận False Negative, biểu diễn tập hợp thành chuỗi đã sắp xếp theo thứ tự \textbf{hiếm nhất trước (rarest-first)}:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Length-based filtering}: chỉ so chuỗi $s$ với chuỗi $t$ thỏa $L_s \le L_t \le L_s / J$.
+\item \textbf{Prefix indexing}: chỉ đánh chỉ mục tiền tố dài $p = \lfloor (1 - J) L_s \rfloor + 1$ ký tự đầu tiên.
+\item \textbf{Position \& Suffix-length indexing}: ràng buộc vị trí khớp $j \le (L_s(1-J) - i + 1 + J)/J$ để cắt tỉa thêm ứng viên.
+\end{enumerate}
+
+\end{tipbox}
+\chapter{Chương 4: Khai phá luồng dữ liệu (Mining Data Streams)}
+{\itshape\color{ColMuted}Mô hình xử lý luồng dữ liệu tốc độ cao với bộ nhớ làm việc hạn chế: lấy mẫu theo khóa \& Reservoir Sampling, lọc luồng bằng Bloom Filter, đếm phần tử phân biệt Flajolet-Martin, ước lượng mô-men AMS, đếm bit 1 trong cửa sổ trượt DGIM và cửa sổ suy giảm hàm mũ.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch04-streams1.pdf, ch04-streams2.pdf \& ch4.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{4.1 Mô hình luồng dữ liệu \& Lấy mẫu luồng (Stream Sampling)}
+\textbf{Đặc thù DSMS \& Kỹ thuật lấy mẫu đúng bản chất:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{DSMS (Data-Stream Management System)}: Dữ liệu đến liên tục không kiểm soát tốc độ; chỉ có \textbf{Working Store} nhỏ (RAM) để trả lời \textbf{Standing Queries} (truy vấn thường trực) và \textbf{Ad-hoc Queries} trên \textbf{Sliding Window} ($N$ phần tử gần nhất hoặc khoảng thời gian $t$).
+\item \textbf{Bẫy lấy mẫu ngẫu nhiên độc lập}: Nếu giữ $1/10$ số truy vấn ngẫu nhiên để tính tỷ lệ truy vấn lặp lại của người dùng ($s$ lần đơn, $d$ lần đôi), đáp án đúng là $\frac{d}{s+d}$ nhưng mẫu cho ra $\frac{d}{10s + 19d}$ (sai hoàn toàn!).
+\item \textbf{Hash-based Key Sampling}: Muốn lấy mẫu tỷ lệ $a/b$ theo khóa $K$ (ví dụ \texttt{user}), băm $h(K) \in \{0, \dots, b-1\}$ và giữ toàn bộ tuple có $h(K) < a$ --- không cần lưu danh sách user đã chọn trong RAM!
+\item \textbf{Reservoir Sampling (Lấy mẫu kích thước cố định $s$)}: Giữ $s$ phần tử đầu; khi phần tử thứ $n+1$ đến, chọn nó với xác suất $s/(n+1)$ và thay thế ngẫu nhiên đều 1 trong $s$ phần tử cũ $\to$ chứng minh quy nạp mọi phần tử luôn có xác suất được giữ bằng nhau $s/(n+1)$.
+\end{itemize}
+\needspace{4\baselineskip}\section{4.2 Lọc luồng dữ liệu --- Bloom Filter}
+\begin{defbox}[{Cấu trúc \& Nguyên lý Bloom Filter}]
+Gồm mảng $n$ bit (khởi tạo toàn 0) và $k$ hàm băm độc lập $h_1, \dots, h_k$ ánh xạ khóa vào $\{0, \dots, n-1\}$ để biểu diễn tập cho phép $S$ có $m$ phần tử. Với mỗi $x \in S$, bật tất cả $k$ bit $h_i(x) \leftarrow 1$. Khi phần tử $y$ đến, chấp nhận $y$ khi và chỉ khi \textbf{tất cả $k$ bit $h_i(y)$ đều bằng 1}.
+
+
+\end{defbox}
+\begin{formulabox}[{Xác suất dương tính giả (False Positive) \& Số hàm băm tối ưu}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle P(\text{bit} = 0) \approx e^{-km/n}, \qquad P_{\text{FP}} = \left(1 - e^{-km/n}\right)^k, \qquad k_{\text{opt}} = \frac{n}{m}\ln 2 \approx 0.693\,\frac{n}{m} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Tính chất vàng}: \textbf{KHÔNG BAO GIỜ có False Negative} (nếu $y \in S$ chắc chắn qua lọc), chỉ có thể có \textbf{False Positive} (khi $y \notin S$ nhưng vô tình băm trúng các bit 1 của phần tử khác).
+\item Tại $k = k_{\text{opt}}$, xác suất một bit bằng 0 đúng bằng $1/2$, và $P_{\text{FP}} = (1/2)^{k_{\text{opt}}} \approx (0.6185)^{n/m}$.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{4.3 Đếm phần tử phân biệt (Flajolet-Martin) \& Ước lượng mô-men (AMS)}
+\begin{formulabox}[{Thuật toán Flajolet-Martin (FM) cho $F_0$ \& Thuật toán AMS cho $F_k$}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{F}_0 = 2^R \quad (R = \max_{a \in \text{stream}} \text{tail}(h(a))), \qquad F_k = \sum_i m_i^k, \qquad \hat{F}_2 = n(2v - 1), \qquad \hat{F}_k = n\!\left(v^k - (v-1)^k\right) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Flajolet-Martin}: $h(a)$ ánh xạ phần tử thành chuỗi bit; $\text{tail}(h(a))$ là số bit 0 liên tiếp ở tận cùng bên phải. Xác suất không có phần tử nào trong $m$ phần tử phân biệt đạt đuôi $\ge r$ là $(1 - 2^{-r})^m \approx e^{-m 2^{-r}}$.
+\item \textbf{Kết hợp nhiều hàm băm FM (Cực hay hỏi thi!)}: KHÔNG lấy trung bình thuần (vì $\mathbb{E}[2^R] = \infty$, cực nhạy ngoại lai), KHÔNG lấy trung vị thuần (vì kết quả luôn là lũy thừa của 2). Giải pháp chuẩn: chia nhóm cỡ $\sim O(\log_2 m)$, lấy \textbf{trung bình trong từng nhóm}, rồi lấy \textbf{trung vị giữa các nhóm (Median of Group Averages)}!
+\item \textbf{AMS (Alon-Matias-Szegedy)}: Với biến $X$ chọn vị trí ngẫu nhiên trong luồng dài $n$, đếm $v = X.\text{value}$ là số lần xuất hiện của $X.\text{element}$ từ vị trí đó đến cuối luồng. Chứng minh không chệch nhờ tổng số lẻ $1 + 3 + 5 + \dots + (2m_a - 1) = m_a^2 \implies \mathbb{E}[n(2v-1)] = \sum_a m_a^2 = F_2$ (\textbf{Surprise Number}). Với luồng vô hạn, dùng Reservoir Sampling duy trì $s$ biến $X$.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{4.4 Đếm số bit 1 trong cửa sổ trượt (DGIM) \& Cửa sổ suy giảm hàm mũ}
+\textbf{Thuật toán DGIM (Datar-Gionis-Indyk-Motwani) --- Bộ nhớ $O(\log^2 N)$ bit:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Cận dưới chính xác}: Để đếm chính xác số bit 1 trong cửa sổ $N$ bit bắt buộc cần $\Omega(N)$ bit (nguyên lý Dirichlet trên $2^N$ chuỗi). DGIM nén còn \textbf{$O(\log^2 N)$ bit} ($O(\log N)$ bucket $\times$ $O(\log N)$ bit/bucket gồm timestamp $\bmod N$ tốn $\log_2 N$ bit và lũy thừa kích thước tốn $\log_2\log_2 N$ bit).
+\item \textbf{6 quy tắc bất biến của DGIM}: (1) Đầu phải (mới nhất) của mỗi bucket luôn là bit 1; (2) Mọi bit 1 thuộc đúng 1 bucket; (3) Các bucket không chồng lấn; (4) Kích thước bucket là lũy thừa của 2 ($1, 2, 4, 8, \dots$); (5) Có \textbf{1 hoặc 2 bucket} cho mỗi kích thước; (6) Kích thước không giảm khi đi sang trái (về quá khứ).
+\item \textbf{Cập nhật khi bit mới đến ($O(\log N)$)}: Xóa bucket trái nhất nếu timestamp của nó rời khỏi cửa sổ ($t_{\text{now}} - t_{\text{bucket}} \ge N$). Nếu bit mới = 0 $\to$ xong. Nếu bit mới = 1 $\to$ tạo bucket cỡ 1 tại $t_{\text{now}}$; nếu xuất hiện \textbf{3 bucket cùng cỡ} $\to$ gộp \textbf{2 bucket cũ nhất (bên trái nhất)} thành 1 bucket cỡ gấp đôi giữ \textbf{timestamp của bucket mới hơn (bên phải)}, lan truyền sang trái nếu cần.
+\item \textbf{Trả lời truy vấn $k$ bit gần nhất}: Cộng toàn bộ kích thước các bucket nằm hoàn toàn trong $k$ bit cuối + \textbf{một nửa kích thước bucket cũ nhất bị cắt biên} $\to$ sai số tương đối đảm bảo \textbf{$\le 50\%$}. Nếu cho phép $r-1$ hoặc $r$ bucket mỗi cỡ $\to$ sai số giảm còn \textbf{$\le \frac{1}{r-1}$}.
+\end{itemize}
+\begin{formulabox}[{Cửa sổ suy giảm hàm mũ (Exponentially Decaying Windows)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle S_t = \sum_{i=0}^{t-1} a_{t-i}(1 - c)^i \approx \sum_{i=0}^{t-1} a_{t-i} e^{-ci}, \qquad S_{t+1} = S_t(1 - c) + a_{t+1} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Hằng số suy giảm $c$ nhỏ (vd $10^{-6}$); tổng trọng số bằng $\sum_{i=0}^\infty (1-c)^i = 1/c$ (tương đương cửa sổ cố định cỡ $1/c$).
+\item Tìm phần tử phổ biến gần đây: mỗi khi phần tử mới đến, nhân mọi điểm số hiện giữ với $(1-c)$, cộng 1 cho phần tử vừa đến, xóa mọi phần tử có điểm $< 1/2 \implies$ tại mọi thời điểm chỉ lưu tối đa \textbf{$2/c$ phần tử}.
+\end{itemize}
+\end{formulabox}
+\chapter{Chương 5: Phân tích liên kết: PageRank, Link Spam \& HITS (Link Analysis)}
+{\itshape\color{ColMuted}Thuật toán PageRank dựa trên mô hình người lướt Web ngẫu nhiên, cấu trúc nơ bướm của Web, khắc phục Đường cụt (Dead Ends) và Bẫy nhện (Spider Traps) bằng Taxation, tối ưu tính toán Block-Stripe, Topic-Sensitive PageRank, chống Link Spam (TrustRank, Spam Mass) và HITS (Hubs \& Authorities).}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch05-linkanalysis1.pdf, ch05-linkanalysis2.pdf \& ch5.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{5.1 PageRank cơ bản, Dead Ends, Spider Traps \& Taxation}
+\begin{formulabox}[{Phương trình PageRank lý tưởng \& PageRank có thuế/dịch chuyển tức thời (Taxation / Teleportation)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{r} = M\mathbf{r} \quad (M_{ij} = \frac{1}{d_{\text{out}}(j)} \text{ nếu } j \to i); \qquad \mathbf{r}' = \beta M\mathbf{r} + (1 - \beta)\frac{\mathbf{e}}{n} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $M$: ma trận chuyển trạng thái cột ngẫu nhiên (column-stochastic, tổng mỗi cột bằng 1 nếu không có dead end); $\mathbf{r}$ là vector riêng chính ứng với trị riêng $\lambda = 1$, tìm bằng \textbf{Power Iteration} (\textasciitilde{}50--75 vòng cho Web).
+\item $\beta \in [0.8, 0.9]$ (thường $\beta = 0.85$): xác suất đi theo liên kết; $1 - \beta$: xác suất nhảy ngẫu nhiên (teleport) tới một trang bất kỳ trong $n$ trang ($\mathbf{e} = [1, \dots, 1]^T$).
+\item \textbf{Dead Ends (Đường cụt)}: nút bậc ra = 0 làm cột bằng 0 ($M$ trở thành \textit{substochastic}) $\to$ toàn bộ PageRank rò rỉ về 0. Khắc phục: (a) xóa đệ quy dead ends rồi tính ngược lại, hoặc (b) dùng Taxation / thay cột 0 bằng $\frac{1}{n}\mathbf{e}$ (dịch chuyển xác suất 1 khi gặp dead end).
+\item \textbf{Spider Traps (Bẫy nhện)}: tập nút không có cạnh ra ngoài $\to$ hút toàn bộ 100\% PageRank vào bẫy. Khắc phục triệt để bằng \textbf{Taxation} ($\beta < 1$).
+\end{itemize}
+\end{formulabox}
+\begin{notebox}[{Cấu trúc Bowtie của Web \& Tính toán PageRank hiệu quả (Block-Stripe)}]
+Đồ thị Web gồm thành phần liên thông mạnh lõi (\textbf{SCC}), \textbf{IN}, \textbf{OUT}, \textbf{Tendrils}, \textbf{Tubes} và thành phần rời rạc. \\
+Để tính PageRank khi $M$ cực thưa (\textasciitilde{}10 link/trang) và $\mathbf{r}$ không vừa RAM: mã hóa thưa theo cột \texttt{(Source, Degree, Destinations)} chỉ tốn \textasciitilde{}4 byte/cạnh, và chia $M$ thành $k^2$ khối vuông $M_{ij}$ (\textbf{Block-Stripe Update}) để giữ đồng thời dải $v_j$ và dải $v'_i$ trong RAM, loại bỏ hoàn toàn lỗi tráo trang (thrashing).
+
+
+\end{notebox}
+\needspace{4\baselineskip}\section{5.2 Topic-Sensitive PageRank, Link Spam, TrustRank \& Spam Mass}
+\begin{formulabox}[{Topic-Sensitive PageRank, Phân tích Spam Farm \& Chỉ số Spam Mass}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{r}' = \beta M\mathbf{r} + (1 - \beta)\frac{\mathbf{e}_S}{|S|}, \qquad y = \frac{x}{1 - \beta^2} + \frac{\beta}{1 + \beta}\frac{m}{n}, \qquad \text{SpamMass}(p) = \frac{r_p - t_p}{r_p} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Topic-Sensitive PageRank}: chỉ teleport vào tập trang hạt giống $S$ thuộc chủ đề quan tâm (vd 16 danh mục gốc DMOZ).
+\item \textbf{Spam Farm}: 1 trang đích $t$ liên kết tới $m$ trang hỗ trợ và $m$ trang này chỉ trỏ về $t$, cộng thêm lượng PageRank ngoài $x$ từ các trang truy cập được (blog comments). Với $\beta = 0.85$: $y \approx 3.6x + 0.46\frac{m}{n}$ --- khuếch đại 360\% lượng $x$ và chiếm 46\% tỷ trọng trang hỗ trợ!
+\item \textbf{TrustRank}: chính là Topic-Sensitive PageRank với tập teleport $S$ là các trang đáng tin cậy (\texttt{.edu}, \texttt{.gov}, hoặc trang uy tín do người chọn).
+\item \textbf{Spam Mass}: so sánh PageRank thường $r_p$ với TrustRank $t_p$. Nếu $\text{SpamMass}(p) \to 1$ $\to$ trang rất có khả năng là spam; âm hoặc gần 0 $\to$ trang sạch.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{5.3 Thuật toán HITS --- Hubs \& Authorities (Kleinberg)}
+\begin{formulabox}[{Quan hệ đệ quy tương hỗ giữa Hub ($\mathbf{h}$) và Authority ($\mathbf{a}$)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{h} = \lambda L \mathbf{a}, \qquad \mathbf{a} = \mu L^T \mathbf{h} \implies \mathbf{h} = (\lambda\mu) L L^T \mathbf{h}, \quad \mathbf{a} = (\lambda\mu) L^T L \mathbf{a} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $L$: ma trận kề liên kết ($L_{ij} = 1$ nếu $i \to j$, không chia bậc ra như $M$ của PageRank).
+\item \textbf{Authority (Trang thẩm quyền)}: chứa thông tin giá trị, được nhiều Hub tốt trỏ tới ($a = L^T h$).
+\item \textbf{Hub (Trang trung chuyển)}: liệt kê đường dẫn tốt, trỏ tới nhiều Authority tốt ($h = L a$).
+\item \textbf{Lặp HITS}: Khởi tạo $\mathbf{h} = \mathbf{1}$; lặp (1) $\mathbf{a} \leftarrow L^T \mathbf{h}$, chuẩn hóa chia cho phần tử lớn nhất (hoặc chuẩn $L_2$); (2) $\mathbf{h} \leftarrow L \mathbf{a}$, chuẩn hóa tương tự. \textbf{Điểm khác biệt}: HITS không bị hỏng bởi Dead Ends hay Spider Traps nên không cần Taxation.
+\end{itemize}
+\end{formulabox}
+\chapter{Chương 6: Tập phổ biến và Luật kết hợp (Frequent Itemsets)}
+{\itshape\color{ColMuted}Mô hình giỏ hàng (Market-Basket), độ hỗ trợ/độ tin cậy/độ thú vị, nút cổ chai RAM khi đếm cặp, thuật toán A-Priori, họ cải tiến dựa trên băm PCY/Multistage/Multihash, và các thuật toán giới hạn số lượt đọc đĩa (Sampling, SON trên MapReduce, Toivonen với Negative Border).}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch06-assocrules.pdf \& ch6.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{6.1 Mô hình giỏ hàng \& Các độ đo luật kết hợp}
+\begin{formulabox}[{Support, Confidence, Interest \& Lift của luật $I \to j$}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{conf}(I \to j) = \frac{\text{supp}(I \cup \{j\})}{\text{supp}(I)}, \quad \text{Interest}(I \to j) = \text{conf}(I \to j) - \Pr[j], \quad \text{Lift}(I \to j) = \frac{\text{conf}(I \to j)}{\Pr[j]} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Support}: số lượng (hoặc tỷ lệ) giỏ hàng chứa tất cả phần tử của tập $I$. Tập $I$ phổ biến nếu $\text{supp}(I) \ge s$.
+\item \textbf{Interest}: phân biệt luật thực sự có quan hệ nhân quả/bổ trợ (Interest dương cao, vd \texttt{\{diaper\} -> beer}; hoặc âm mạnh, vd \texttt{\{coke\} -> pepsi}) với luật có confidence cao chỉ vì mặt hàng $j$ vốn quá phổ biến (như sữa \texttt{milk}).
+\item \textbf{Maximal Frequent Itemset}: tập phổ biến không có tập cha trực tiếp nào phổ biến (nén mạnh nhưng mất số đếm chính xác). \textbf{Closed Itemset}: không có tập cha trực tiếp nào có cùng số đếm $> 0$ (bảo toàn trọn vẹn thông tin đếm).
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{6.2 Nút cổ chai đếm cặp \& Thuật toán A-Priori}
+\textbf{Hai cấu trúc lưu số đếm cặp trong RAM \& Tính đơn điệu (Monotonicity):}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Triangular Matrix (Ma trận tam giác)}: lưu chỉ số 1 chiều $k = (i-1)(n - i/2) + j - i$ cho $1 \le i < j \le n$, tốn \textbf{4 byte/cặp} (tổng $2n^2$ byte), lưu cả các cặp có số đếm bằng 0.
+\item \textbf{Triples Method}: lưu bộ ba \texttt{[i, j, count]} trong bảng băm, tốn \textbf{12 byte/cặp có count > 0}. Tốt hơn Triangular Matrix khi \textbf{ít hơn $1/3$ số cặp khả dĩ} thực sự xuất hiện.
+\item \textbf{Tính đơn điệu (Monotonicity)}: Nếu tập $I$ phổ biến thì \textbf{mọi tập con $J \subseteq I$ đều phổ biến} (phản đảo: nếu 1 phần tử không phổ biến thì không có cặp nào chứa nó phổ biến).
+\item \textbf{A-Priori}: Cần $k$ passes đọc đĩa cho tập cỡ $k$. Pass 1 đếm từng item đơn ($C_1 \to L_1$); Pass 2 chỉ đếm các cặp mà cả 2 item thuộc $L_1$ ($C_2 \to L_2$, đánh số lại item phổ biến $1 \dots m$ để dùng Triangular Matrix cỡ $2m^2$); Pass $k$ sinh $C_k$ gồm tập cỡ $k$ mà mọi tập con cỡ $k-1$ thuộc $L_{k-1}$.
+\end{itemize}
+\needspace{4\baselineskip}\section{6.3 PCY, Multistage, Multihash \& Thuật toán giới hạn 2 lượt (SON, Toivonen)}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} So sánh các thuật toán tìm Tập phổ biến quy mô lớn}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1032\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1032\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3768\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3768\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Thuật toán} & {\sffamily\bfseries Số lượt đĩa} & {\sffamily\bfseries Ý tưởng cốt lõi} & {\sffamily\bfseries Độ chính xác / Điều kiện thắng} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+A-Priori & $k$ passes & Dùng $L_{k-1}$ lọc ứng viên $C_k$ bằng tính đơn điệu. & Chính xác 100\%. Pass 1 lãng phí phần lớn RAM nhàn rỗi. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+PCY (Park-Chen-Yu) & $k$ passes (2 cho cặp) & Pass 1 dùng RAM nhàn rỗi lập Hash Table đếm tổng số cặp rơi vào mỗi bucket $\to$ nén thành \textbf{Bitmap} (giảm 32 lần). Pass 2 chỉ đếm cặp có cả 2 item $\in L_1$ \textbf{VÀ} băm vào bucket phổ biến (bit = 1). & Chính xác 100\%. Bắt buộc dùng Triples ở Pass 2 $\to$ phải loại được $\ge 2/3$ cặp ứng viên mới thắng A-Priori dùng Triangular Matrix. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Multistage & 3 passes cho cặp & Thêm Pass trung gian băm lại \textit{chỉ các cặp sống sót sau Pass 1} vào bảng băm 2 độc lập $\to$ giữ 2 Bitmap sang Pass 3 (phải kiểm tra \textbf{cả 2 bitmap}!). & Chính xác 100\%. Giảm sâu False Positive nhưng tốn thêm 1 pass đọc đĩa. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Multihash & 2 passes cho cặp & Chia RAM Pass 1 thành nhiều Hash Table độc lập song song (mỗi bảng ít bucket hơn $\to$ trung bình count/bucket tăng). & Chính xác 100\%. Hiệu quả khi trung bình count/bucket vẫn thấp hơn nhiều so với $s$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Random Sampling & 1--2 passes & Lấy mẫu tỷ lệ $p$ vừa RAM, chạy A-Priori với ngưỡng $ps$ (hoặc $0.9ps$). Pass 2 tùy chọn lọc False Positive. & Xấp xỉ: có thể sót \textbf{False Negative} (tập phổ biến toàn cục nhưng không phổ biến trong mẫu). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+SON (MapReduce) & 2 passes & Chia toàn bộ file thành các chunk tỷ lệ $p$, tìm tập phổ biến từng chunk với ngưỡng $ps$, \textbf{hợp lại} làm ứng viên; Pass 2 đếm toàn bộ ứng viên trên cả file. & \textbf{Chính xác 100\%} (không FP, không FN nhờ tính đơn điệu: phổ biến toàn cục $\implies$ phổ biến ít nhất 1 chunk). Cực hợp MapReduce 2 giai đoạn! \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Toivonen & 2 passes (trung bình) & Chạy trên mẫu với ngưỡng hạ thấp ($0.8ps$), tạo thêm \textbf{Negative Border ($N^-$)} (tập không phổ biến trong mẫu nhưng mọi tập con trực tiếp đều phổ biến). Pass 2 đếm mẫu $\cup N^-$. & \textbf{Chính xác 100\%} nếu không phần tử nào của $N^-$ phổ biến toàn cục; nếu có $\to$ lặp lại với mẫu mới. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\chapter{Chương 7: Phân cụm dữ liệu lớn (Clustering: Hierarchical, K-Means, BFR, CURE)}
+{\itshape\color{ColMuted}Lời nguyền số chiều (Curse of Dimensionality), phân cụm phân cấp (Centroid vs Clustroid), K-Means và cách chọn k, hai thuật toán Big Data ngoài RAM cốt lõi là BFR (dùng DS/CS/RS và khoảng cách Mahalanobis) và CURE (cụm hình dạng bất kỳ), cùng GRGPF cho không gian phi-Euclidean và BDMO cho luồng dữ liệu.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch07-clustering.pdf \& ch7.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{7.1 Lời nguyền số chiều, Hierarchical Clustering \& K-Means}
+\textbf{Đặc thù không gian chiều cao \& Hai chiến lược phân cụm kinh điển:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Curse of Dimensionality}: Trong không gian $d$ chiều lớn: (1) khoảng cách giữa hầu hết mọi cặp điểm ngẫu nhiên gần như \textbf{bằng nhau}; (2) hầu hết mọi cặp vector ngẫu nhiên gần như \textbf{trực giao} (góc $\approx 90^\circ$, $\cos \to 0$).
+\item \textbf{Hierarchical (Agglomerative) Clustering}: Bắt đầu mỗi điểm là 1 cụm, lặp gộp 2 cụm gần nhất. Trong Euclidean dùng \textbf{Centroid} (trung bình tọa độ --- điểm nhân tạo); trong phi-Euclidean (Jaccard, Edit distance) dùng \textbf{Clustroid} (một \textbf{điểm dữ liệu thực} trong cụm tối thiểu hóa tổng khoảng cách / khoảng cách lớn nhất / tổng bình phương khoảng cách tới các điểm khác). Độ phức tạp $O(N^3)$, tối ưu bằng Priority Queue còn $O(N^2 \log N)$ --- vẫn quá đắt cho dữ liệu lớn.
+\item \textbf{K-Means (Point-Assignment, Euclidean)}: Khởi tạo $k$ tâm (chọn 1 điểm ngẫu nhiên rồi chọn $k-1$ điểm tiếp theo có khoảng cách nhỏ nhất tới tập đã chọn là lớn nhất --- \textit{Furthest-First}, hoặc phân cụm phân cấp một mẫu nhỏ). Chọn $k$ bằng phương pháp khuỷu tay (Elbow) hoặc \textbf{tìm kiếm nhị phân theo lũy thừa 2} ($1, 2, 4, 8, \dots$) tốn $O(\log k)$ lần chạy.
+\end{itemize}
+\needspace{4\baselineskip}\section{7.2 Thuật toán BFR (Bradley-Fayyad-Reina) --- K-Means ngoài RAM}
+\begin{defbox}[{Giả định \& Ba tập dữ liệu của BFR}]
+BFR mở rộng K-Means cho dữ liệu trên đĩa (1 pass đọc từng chunk vừa RAM), với giả định mạnh: các cụm tuân theo \textbf{phân phối chuẩn quanh tâm và các trục ellipse song song trục tọa độ (axis-aligned, các chiều độc lập)}. \\
+Bộ nhớ chính duy trì 3 tập:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Discard Set (DS)}: tóm tắt các điểm đã đủ gần một trong $k$ tâm cụm (điểm gốc bị hủy sau khi cộng vào thống kê).
+\item \textbf{Compressed Set (CS)}: tóm tắt các tiểu cụm (miniclusters) điểm gần nhau nhưng chưa gần tâm nào.
+\item \textbf{Retained Set (RS)}: các điểm ngoại lai đơn lẻ lưu nguyên vẹn trong RAM.
+\end{enumerate}
+
+\end{defbox}
+\begin{formulabox}[{Thống kê đủ $(2d+1)$ giá trị \& Khoảng cách Mahalanobis đồng trục}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle c_i = \frac{\text{SUM}_i}{N}, \quad \sigma_i^2 = \frac{\text{SUMSQ}_i}{N} - \left(\frac{\text{SUM}_i}{N}\right)^2, \qquad d_M(p, c) = \sqrt{\sum_{i=1}^{d} \left(\frac{p_i - c_i}{\sigma_i}\right)^2} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Mỗi cụm DS hoặc tiểu cụm CS chỉ tốn \textbf{$2d+1$ số}: $(N, \text{SUM}, \text{SUMSQ})$, cho phép cập nhật/gộp bằng \textbf{phép cộng trực tiếp} cực nhanh (nếu bỏ giả định đồng trục phải lưu ma trận hiệp phương sai $d \times d$ quá lớn!).
+\item Điểm $p$ được gán vào cụm gần nhất (và đưa vào DS) nếu $d_M(p, c)$ nhỏ hơn ngưỡng (vd $2\sqrt{d}$ hoặc $3\sqrt{d}$, hay ngưỡng độ lệch chuẩn chuẩn hóa). Cuối vòng cuối cùng, gộp các CS và RS vào cụm gần nhất (hoặc giữ làm ngoại lai).
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{7.3 CURE, GRGPF \& Phân cụm luồng dữ liệu (BDMO)}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} So sánh 4 thuật toán phân cụm dữ liệu lớn trong MMDS}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1019\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1665\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2472\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.4444\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Thuật toán} & {\sffamily\bfseries Không gian} & {\sffamily\bfseries Hình dạng cụm} & {\sffamily\bfseries Cơ chế tóm tắt \& Số lượt đọc} \\
+\midrule\endhead
+\midrule\multicolumn{4}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+BFR & Euclidean & Phân phối chuẩn, ellipse \textbf{đồng trục} & 3 tập DS/CS/RS lưu $(N, \text{SUM}, \text{SUMSQ})$, 1 pass theo chunk. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+CURE & Euclidean & \textbf{Hình dạng bất kỳ} (chữ S, hình nhẫn bao vòng tròn) & 2 passes: Pass 1 phân cụm phân cấp mẫu $\to$ chọn tập \textbf{điểm đại diện (representatives)} xa nhau nhất $\to$ \textbf{kéo vào 20\% về tâm cụm} $\to$ gộp cụm gần; Pass 2 gán mọi điểm theo đại diện gần nhất. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+GRGPF & Phi-Euclidean (bất kỳ metric) & Tổng quát & Cây giống B-tree lưu $N$, \textbf{clustroid}, $\text{ROWSUM}$, $k$ điểm gần nhất \& $k$ điểm xa nhất; ước lượng $\text{ROWSUM}(p) \approx \text{ROWSUM}(c) + N d^2(p, c)$ nhờ trực giao chiều cao. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+BDMO & Euclidean hoặc Phi-Euclidean (Stream) & Biến đổi chậm theo thời gian & Dùng hệ thống bucket lũy thừa của 2 kiểu DGIM lưu tâm/clustroid cho cửa sổ trượt $N$ điểm. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\chapter{Chương 8: Quảng cáo trực tuyến \& Thuật toán Online (Advertising on the Web)}
+{\itshape\color{ColMuted}Mô hình thuật toán trực tuyến (Online Algorithms) và tỷ số cạnh tranh (Competitive Ratio), bài toán ghép cặp đồ thị hai phía trực tuyến, bài toán Google AdWords (Bid $\times$ CTR, ngân sách), thuật toán BALANCE và Generalized BALANCE tối ưu với tỷ số cạnh tranh 1 - 1/e, cùng kỹ thuật khớp từ khóa vào văn bản theo thứ tự hiếm nhất trước.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch08-advertising.pdf \& ch8.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{8.1 Thuật toán Online, Tỷ số cạnh tranh \& Ghép cặp hai phía (Online Matching)}
+\begin{defbox}[{Thuật toán Online \& Tỷ số cạnh tranh (Competitive Ratio)}]
+Khác với thuật toán \textbf{Offline} (nhìn thấy toàn bộ dữ liệu trước khi quyết định), thuật toán \textbf{Online} phải đưa ra quyết định \textbf{không thể đảo ngược ngay khi từng phần tử đầu vào đến}, không biết tương lai. Chất lượng đo bằng \textbf{Tỷ số cạnh tranh}:
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle c = \min_{\text{mọi input } I} \frac{\text{Giá trị}(\text{ALG}(I))}{\text{Giá trị}(\text{OPT}(I))} $
+\end{adjustbox}\end{center}
+
+
+\end{defbox}
+\textbf{Online Bipartite Matching (Ghép cặp đồ thị hai phía trực tuyến):}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Bài toán}: Tập đỉnh trái (Boys/Servers) cho trước; mỗi vòng 1 đỉnh phải (Girl/Task) cùng các cạnh kề xuất hiện và phải quyết định ghép ngay hay bỏ qua.
+\item \textbf{Thuật toán Greedy}: Ghép đỉnh mới với bất kỳ đỉnh kề hợp lệ nào chưa bị ghép.
+\item \textbf{Chứng minh Competitive Ratio = $1/2$}: Gọi $G$ là tập đỉnh phải được ghép trong $M_{\text{opt}}$ nhưng không được ghép trong $M_{\text{greedy}}$, và $B$ là tập đỉnh trái kề với $G$. Mọi đỉnh trong $B$ chắc chắn đã bị ghép bởi Greedy (nếu chưa thì Greedy đã ghép nó với một đỉnh thuộc $G$). Suy ra $|G| \le |B| \le |M_{\text{greedy}}|$ và $|M_{\text{opt}}| \le |M_{\text{greedy}}| + |G| \le 2|M_{\text{greedy}}| \implies \frac{|M_{\text{greedy}}|}{|M_{\text{opt}}|} \ge \frac{1}{2}$.
+\end{itemize}
+\needspace{4\baselineskip}\section{8.2 Bài toán AdWords, BALANCE \& Generalized BALANCE}
+\textbf{Bản chất bài toán Google AdWords:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Chuyển dịch mô hình}: Từ Banner Ads tính theo lượt hiển thị (\textbf{CPM} --- Cost per Mille) sang Search Ads theo hiệu quả nhấp chuột (\textbf{CPC} --- AdWords): mỗi truy vấn hiển thị giới hạn số quảng cáo, xếp hạng theo \textbf{doanh thu kỳ vọng = $\text{Bid} \times \text{CTR}$}, ràng buộc \textbf{ngân sách (budget)} mỗi nhà quảng cáo, và thực tế dùng \textbf{đấu giá giá thứ hai (second-price auction)} + đánh đổi \textbf{Khám phá vs Khai thác (Exploration vs Exploitation)} khi chưa biết CTR.
+\item \textbf{Phiên bản giản lược} (1 ad/query, bid 0/1, budget $B$ bằng nhau): Thuật toán \textbf{Greedy} chỉ đạt Competitive Ratio $= 1/2$.
+\item \textbf{Thuật toán BALANCE (Mehta--Saberi--Vazirani--Vazirani)}: Chọn nhà quảng cáo có đấu giá từ khóa này và còn \textbf{ngân sách chưa tiêu lớn nhất}. Với 2 nhà quảng cáo đạt Competitive Ratio $= 3/4$; với $N$ nhà quảng cáo tổng quát đạt \textbf{$1 - 1/e \approx 0.632$} --- là \textbf{cận trên tối ưu} của mọi thuật toán online!
+\end{itemize}
+\begin{formulabox}[{Chứng minh $1 - 1/e$ (BALANCE) \& Công thức Generalized BALANCE}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \sum_{i=N-j+1}^{N} \frac{1}{i} \approx \ln\!\left(\frac{N}{N-j}\right) = 1 \implies j = N\!\left(1 - \frac{1}{e}\right); \qquad \Psi_i(q) = x_i \left(1 - e^{-f_i}\right), \quad f_i = 1 - \frac{m_i}{b_i} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item BALANCE thuần thất bại (competitive ratio $\to 0$) khi giá thầu $x_i$ và ngân sách $b_i$ khác nhau (vd $A_1$ bid 1, budget 110 luôn thắng $A_2$ bid 10, budget 100).
+\item \textbf{Generalized BALANCE}: $x_i$ là giá thầu (hoặc $\text{Bid}_i \times \text{CTR}_{i,q}$), $b_i$ là tổng ngân sách, $m_i$ là số tiền đã chi, $f_i$ là \textbf{tỷ lệ ngân sách còn lại} ($f_i \in [0, 1]$). Chọn nhà quảng cáo cực đại hóa $\Psi_i(q)$ $\to$ vẫn giữ nguyên Competitive Ratio tối ưu \textbf{$1 - 1/e \approx 0.632$}!
+\end{itemize}
+\end{formulabox}
+\begin{notebox}[{Cài đặt hệ thống khớp truy vấn / văn bản với Bid (Section 8.5)}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Khớp chính xác truy vấn tìm kiếm}: Sắp xếp các từ của bid và truy vấn theo thứ tự bảng chữ cái rồi tra bảng băm.
+\item \textbf{Khớp bid (tập từ) trong văn bản dài (Email/Tweet)}: Sắp xếp các từ trong mọi bid và văn bản theo thứ tự \textbf{hiếm nhất trước (rarest-first)}, duy trì 2 bảng băm (\textit{all bids} lập chỉ mục theo từ đầu tiên và \textit{partially matched bids} kèm trạng thái \texttt{status} số từ đã khớp) để tối thiểu hóa số bid bị kích hoạt trong RAM.
+\end{itemize}
+
+\end{notebox}
+\chapter{Chương 9: Hệ khuyến nghị trong MMDS (Recommendation Systems)}
+{\itshape\color{ColMuted}Ma trận tiện ích thưa và hiện tượng Đuôi dài (Long Tail), khuyến nghị dựa trên nội dung (Content-Based), lọc cộng tác User-User và Item-Item kèm Baseline Estimator, mô hình nhân tử ẩn (UV-Decomposition / Matrix Factorization với Regularization \& SGD) và bài học Netflix Prize.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch09-recsys1.pdf, ch09-recsys2.pdf \& ch9.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{9.1 Ma trận tiện ích, Long Tail, Content-Based \& Collaborative Filtering}
+\textbf{Bức tranh tổng quan Hệ khuyến nghị trong MMDS:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Long Tail (Đuôi dài --- Chris Anderson)}: Cửa hàng vật lý bị giới hạn kệ hàng nên chỉ bán sản phẩm phổ biến nhất; thương mại điện tử cung cấp hàng triệu mặt hàng ở phần đuôi dài nên bắt buộc cần hệ khuyến nghị cá nhân hóa.
+\item \textbf{Ma trận tiện ích (Utility Matrix $R$)}: Cực kỳ thưa; phản hồi \textbf{tường minh (explicit)} (1--5 sao) hoặc \textbf{ngầm định (implicit)} (mua/xem --- chỉ có 1 và trống, không biết không thích). Thách thức: \textbf{Cold Start} (user/item mới) và \textbf{Sparsity}.
+\item \textbf{Content-Based}: Xây \textit{Item Profile} (TF.IDF, diễn viên/thể loại, chuẩn hóa thuộc tính số bằng hệ số $\alpha$) và \textit{User Profile} (trung bình có trọng số trừ điểm trung bình user). Dự đoán bằng Cosine Similarity. Ưu: không cold-start item mới, dễ giải thích; Nhược: khó trích đặc trưng ảnh/nhạc, \textbf{quá chuyên biệt hóa (overspecialization)}.
+\item \textbf{Collaborative Filtering (CF)}: So sánh hàng (User-User) hoặc cột (Item-Item) của $R$. \textbf{Cần trừ trung bình hàng/cột (Centered Cosine / Pearson)} vì Cosine thô xem ô trống = 0 (như đánh giá tiêu cực). Thực tế \textbf{Item-Item thường vượt trội User-User} vì item đơn giản (thuộc 1--2 thể loại), còn user có nhiều sở thích pha trộn.
+\end{itemize}
+\begin{formulabox}[{Dự đoán Item-Item CF kết hợp Baseline Estimator}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle b_{xi} = \mu + b_x + b_i, \qquad \hat{r}_{xi} = b_{xi} + \frac{\sum_{j \in N(i; x)} s_{ij}(r_{xj} - b_{xj})}{\sum_{j \in N(i; x)} s_{ij}} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $\mu$: điểm đánh giá trung bình toàn hệ thống; $b_x$: độ lệch đánh giá của user $x$ (khó tính/dễ tính); $b_i$: độ lệch chất lượng của item $i$.
+\item $N(i; x)$: tập $k$ item tương tự $i$ nhất đã được user $x$ đánh giá; $s_{ij}$: độ tương tự giữa item $i$ và $j$.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{9.2 Phân rã UV (UV-Decomposition), Regularization, SGD \& Netflix Prize}
+\begin{formulabox}[{Công thức dạng đóng cập nhật tối ưu từng phần tử $u_{rs}$ và $v_{rs}$ (giảm RMSE)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle u_{rs} = \frac{\sum_{j \in \text{nonblank}(r)} v_{sj}\left(m_{rj} - \sum_{k \neq s} u_{rk} v_{kj}\right)}{\sum_{j \in \text{nonblank}(r)} v_{sj}^2}, \qquad v_{rs} = \frac{\sum_{i \in \text{nonblank}(s)} u_{ir}\left(m_{is} - \sum_{k \neq r} u_{ik} v_{ks}\right)}{\sum_{i \in \text{nonblank}(s)} u_{ir}^2} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Xấp xỉ ma trận $M_{n \times m} \approx U_{n \times d} V_{d \times m}$ \textbf{chỉ tính sai số trên các ô đã biết (nonblank)} --- khắc phục nhược điểm của SVD cổ điển (SVD không định nghĩa khi khuyết ô và coi ô trống là 0).
+\item Khởi tạo tốt: điền các phần tử bằng $\sqrt{a/d}$ (với $a$ là trung bình các ô đã biết của $M$) cộng nhiễu ngẫu nhiên nhỏ, chạy từ nhiều điểm khởi đầu để tránh cực tiểu địa phương; chống overfitting bằng dịch chuyển một phần, dừng sớm hoặc trung bình nhiều phân rã.
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Latent Factor Model có Regularization, Biases \& Temporal Dynamics (Netflix Prize)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \min_{P, Q, b} \sum_{(x,i) \in R} \left(r_{xi} - (\mu + b_x + b_i + q_i \cdot p_x)\right)^2 + \lambda_1 \sum_x \|p_x\|^2 + \lambda_2 \sum_i \|q_i\|^2 + \lambda_3 \sum_x b_x^2 + \lambda_4 \sum_i b_i^2 $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Cập nhật \textbf{SGD} cho mỗi rating $r_{xi}$: sai số $\epsilon_{xi} = 2(r_{xi} - q_i \cdot p_x)$; $q_i \leftarrow q_i + \eta(\epsilon_{xi} p_x - 2\lambda_2 q_i)$, $p_x \leftarrow p_x + \eta(\epsilon_{xi} q_i - 2\lambda_1 p_x)$.
+\item \textbf{Bài học Netflix Prize (1 triệu USD)}: CineMatch RMSE = \texttt{0.9514} $\to$ Basic CF \texttt{0.94} $\to$ Latent Factors \texttt{0.90} $\to$ + Biases \texttt{0.89} $\to$ + Temporal Dynamics $b_x(t), b_i(t), p_x(t)$ \texttt{0.876} $\to$ Ensemble đa mô hình (BellKor's Pragmatic Chaos) thắng giải tại \textbf{\texttt{0.8563}} (giảm >10\%).
+\end{itemize}
+\end{formulabox}
+\chapter{Chương 10: Khai phá đồ thị mạng xã hội (Mining Social-Network Graphs)}
+{\itshape\color{ColMuted}Phát hiện cộng đồng tách rời bằng Girvan-Newman (Edge Betweenness \& Modularity), phát hiện trực tiếp đồ thị hai phía đầy đủ K\_\{s,t\}, phân hoạch phổ bằng ma trận Laplacian và vector Fiedler, cộng đồng chồng lấn (AGM \& BigCLAM), SimRank, đếm tam giác tối ưu O(m\textasciicircum{}\{3/2\}) và đóng bắc cầu / ANF.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch10-graphs1.pdf, ch10-graphs2.pdf \& ch10n.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{10.1 Girvan-Newman (Edge Betweenness), Modularity \& Đồ thị hai phía $K_{s,t}$}
+\textbf{Thuật toán Girvan-Newman (3 bước BFS) --- Độ phức tạp $O(n \cdot e)$:}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{Edge Betweenness}: Tổng tỷ lệ số đường đi ngắn nhất giữa mọi cặp đỉnh $(x, y)$ đi qua cạnh $e$. Cạnh nối giữa hai cộng đồng (cầu nối) có betweenness cực cao $\to$ lặp lại bước xóa cạnh có betweenness lớn nhất để tách cộng đồng phân cấp.
+\item \textbf{Bước 1 (BFS từ đỉnh gốc $X$)}: Phân tầng theo khoảng cách ngắn nhất từ $X$; chỉ giữ các cạnh đi giữa hai tầng liên tiếp (\textbf{DAG edges}), bỏ cạnh cùng tầng.
+\item \textbf{Bước 2 (Từ trên xuống --- Đếm số đường đi ngắn nhất)}: Gán nhãn gốc $p_X = 1$; mỗi đỉnh $Y$ nhận nhãn bằng \textbf{tổng nhãn các đỉnh cha} của nó ở tầng ngay trên.
+\item \textbf{Bước 3 (Từ dưới lên --- Tính Credit)}: Mỗi lá có credit $= 1$; đỉnh không phải lá có credit $= 1 + \sum \text{credit(cạnh đi xuống)}$; cạnh từ cha $Y_i$ xuống $Z$ nhận phần credit tỷ lệ với nhãn cha: $\text{credit}(Y_i, Z) = \text{credit}(Z) \cdot \frac{p_{Y_i}}{\sum_j p_{Y_j}}$. Lặp với mọi gốc $X$, cộng dồn credit mọi cạnh rồi \textbf{CHIA 2} (vì mỗi đường đi ngắn nhất bị đếm 2 lần từ 2 đầu mút).
+\end{itemize}
+\begin{formulabox}[{Độ đo Modularity $Q$ \& Điều kiện tồn tại đồ thị hai phía đầy đủ $K_{s,t}$}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle Q = \frac{1}{2m} \sum_{s \in S} \sum_{i, j \in s} \left(A_{ij} - \frac{k_i k_j}{2m}\right), \qquad n\left(\frac{d}{n}\right)^t \ge s $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Modularity $Q \in [-1, 1]$}: so sánh số cạnh thực trong cộng đồng với kỳ vọng của mô hình ngẫu nhiên giữ nguyên phân phối bậc (Configuration Model). $Q \in [0.3, 0.7]$ báo hiệu cấu trúc cộng đồng rất rõ --- dùng để chọn điểm dừng tối ưu trong Girvan-Newman.
+\item \textbf{Tìm cộng đồng trực tiếp $K_{s,t}$}: Quy về bài toán \textbf{Frequent Itemsets} (mỗi nút bên phải là 1 giỏ hàng chứa các láng giềng bên trái; tập phổ biến cỡ $t$ có support $\ge s$ chính là một $K_{s,t}$!).
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{10.2 Phân hoạch đồ thị \& Spectral Clustering (Ma trận Laplacian \& Vector Fiedler)}
+\begin{formulabox}[{Normalized Cut, Ma trận Laplacian $L = D - A$ \& Bài toán tối ưu Vector Fiedler}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{NCut}(A, B) = \frac{\text{cut}(A, B)}{\text{vol}(A)} + \frac{\text{cut}(A, B)}{\text{vol}(B)}, \qquad L = D - A, \qquad \lambda_2 = \min_{\|x\|=1,\; x \perp \mathbf{1}} x^T L x = \min \sum_{(i,j)\in E} (x_i - x_j)^2 $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Normalized Cut (Shi-Malik)}: khắc phục nhược điểm của Min-Cut thuần (hay cắt rời 1 đỉnh cô lập) bằng cách chia cho thể tích $\text{vol}(A) = \sum_{i \in A} d_i$.
+\item \textbf{Tính chất ma trận Laplacian $L$}: đối xứng, nửa xác định dương (mọi trị riêng $\lambda_i \ge 0$), tổng mỗi hàng/cột bằng 0. Trị riêng nhỏ nhất luôn là $\lambda_1 = 0$ ứng với $x_1 = \mathbf{1}$.
+\item \textbf{Vector Fiedler $x_2$}: vector riêng ứng với trị riêng nhỏ thứ hai $\lambda_2$ (thỏa $\sum x_i = 0$). Để cực tiểu hóa $\sum_{(i,j)\in E}(x_i - x_j)^2$, các đỉnh nối với nhau có xu hướng cùng dấu $\to$ tách đồ thị thành 2 cụm theo dấu của $x_2$ (hoặc quét ngưỡng tối ưu NCut). Đảm bảo xấp xỉ Cheeger: $2\alpha \ge \lambda_2 \ge \frac{\alpha^2}{2 d_{\max}}$.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{10.3 Cộng đồng chồng lấn (AGM \& BigCLAM), SimRank, Đếm tam giác \& ANF}
+\begin{formulabox}[{Mô hình sinh AGM \& BigCLAM (Overlapping Community Detection)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{AGM: } P(u,v) = 1 - \prod_{c \in M_u \cap M_v} (1 - p_c); \qquad \text{BigCLAM: } P(u,v) = 1 - e^{-F_u F_v^T}, \quad \ell(F) = \sum_{(u,v)\in E} \log(1 - e^{-F_u F_v^T}) - \sum_{(u,v)\notin E} F_u F_v^T $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Quan sát thực tế}: Vùng giao nhau (overlap) giữa nhiều cộng đồng có \textbf{mật độ cạnh cao hơn} vùng chỉ thuộc 1 cộng đồng.
+\item \textbf{BigCLAM}: nới lỏng thành viên rời rạc của AGM thành ma trận cường độ không âm $F \ge 0$, tối ưu Log-Likelihood bằng Coordinate Gradient Ascent cực nhanh trong $O(|N(u)|)$ nhờ lưu sẵn tổng $\sum_v F_v$ (xử lý đồ thị 100 triệu cạnh).
+\end{itemize}
+\end{formulabox}
+\textbf{SimRank, Đếm tam giác \& Đóng bắc cầu (Transitive Closure / ANF):}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=2pt]
+\item \textbf{SimRank (Random Walk with Restart)}: Đo độ tương tự với đỉnh nguồn $S$ bằng Topic-Sensitive PageRank chỉ teleport về đúng 1 đỉnh $S$: $v' = \beta M v + (1-\beta) e_S$. \textbf{Approximate SimRank} chỉ lan truyền phần dư $q_U > \epsilon \cdot d_U$ (giữ lại một nửa và chia một nửa cho láng giềng) giúp tìm cộng đồng cục bộ cực tiểu \textbf{Conductance} $\phi(C) = \frac{\text{cut}(C, \bar{C})}{\min(\text{vol}(C), \text{vol}(\bar{C}))}$.
+\item \textbf{Đếm tam giác (Counting Triangles)}: Thuật toán \textbf{Heavy-Hitter} đạt cận dưới tối ưu \textbf{$O(m^{3/2})$}: nút heavy-hitter có bậc $\ge \sqrt{m}$ (tối đa $2\sqrt{m}$ nút $\to$ kiểm tra bộ ba hết $O(m^{3/2})$); các tam giác khác duyệt từ cạnh $(v_1, v_2)$ có $v_1$ không phải heavy-hitter ($v_1 \prec v_2$) hết $O(m\sqrt{m})$. Trên MapReduce: 3-way join với $b^3$ reducers tốn $3mb$ comm; tối ưu thứ tự $(h(i), i)$ giảm còn $\binom{b+2}{3} \approx b^3/6$ reducers và $mb$ comm.
+\item \textbf{Transitive Closure \& ANF}: Linear TC cần $d$ vòng MapReduce ($d$ là đường kính đồ thị); \textbf{Recursive Doubling} \& \textbf{Smart TC} chỉ cần \textbf{$\log_2 d$ vòng} (Smart TC chia đường đi thành đầu dài $2^i$ và đuôi $\le 2^i$ để không khám phá lặp cùng 1 đường); \textbf{ANF} dùng \textbf{Flajolet-Martin} lan truyền độ dài đuôi $R_i(x, d+1) = \max(R_i(x, d), \max_{x \to y} R_i(y, d))$ để ước lượng kích thước lân cận mọi đỉnh.
+\end{itemize}
+\chapter{Chương 11: Giảm chiều dữ liệu: PCA, SVD \& CUR (Dimensionality Reduction)}
+{\itshape\color{ColMuted}Trị riêng/vector riêng ma trận đối xứng và Power Iteration với Deflation, phân tích thành phần chính PCA, phân rã giá trị kỳ dị SVD (xấp xỉ hạng-k tối ưu theo chuẩn Frobenius, quy tắc 80--90\% năng lượng, truy vấn không gian khái niệm), và phân rã CUR bảo toàn tính thưa cho ma trận lớn.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch11-dimred.pdf \& ch11.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{11.1 Power Iteration, PCA \& Phân rã giá trị kỳ dị SVD}
+\begin{formulabox}[{Phân rã SVD, Liên hệ Eigen-decomposition \& Xấp xỉ hạng-$k$ tối ưu (Eckart-Young)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle M_{m \times n} = U_{m \times r} \Sigma_{r \times r} V_{n \times r}^T = \sum_{i=1}^{r} \sigma_i u_i v_i^T; \qquad M^T M = V \Sigma^2 V^T, \quad M M^T = U \Sigma^2 U^T $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item $U$ ($m \times r$) và $V$ ($n \times r$) là ma trận \textbf{trực chuẩn cột} ($U^TU = I, V^TV = I$); $\Sigma$ đường chéo chứa các giá trị kỳ dị sắp giảm dần $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$.
+\item \textbf{Diễn giải khái niệm (Concepts)}: $U$ nối hàng (user/tài liệu) với khái niệm; $\Sigma$ là cường độ mỗi khái niệm; $V$ nối cột (phim/từ) với khái niệm. Ánh xạ truy vấn mới $q$ vào không gian khái niệm: \textbf{$q_{\text{concept}} = q V$} (có thể khớp 2 user dù không có rating chung!).
+\item \textbf{Tối ưu chuẩn Frobenius}: Giữ $k$ giá trị kỳ dị lớn nhất (đặt $\sigma_{k+1} = \dots = \sigma_r = 0$) tạo ma trận $M_k$ hạng $k$ tối thiểu hóa $\|M - M_k\|_F^2 = \sum_{i=k+1}^r \sigma_i^2$. \textbf{Quy tắc thực nghiệm}: chọn $k$ giữ \textbf{80--90\% năng lượng (energy)} $\frac{\sum_{i=1}^k \sigma_i^2}{\sum_{i=1}^r \sigma_i^2}$.
+\item \textbf{Power Iteration + Deflation}: Tìm cặp riêng lớn nhất $(\lambda_1, x_1)$ qua $x_{t+1} = Mx_t / \|Mx_t\|$, $\lambda_1 = x_1^T M x_1$; sau đó triệt tiêu $M^* = M - \lambda_1 x_1 x_1^T$ để tìm cặp riêng thứ hai.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{11.2 Phân rã CUR (CUR Decomposition) --- Bảo toàn tính thưa của Big Data}
+\begin{defbox}[{Vì sao cần CUR thay SVD trên ma trận thưa khổng lồ?}]
+Ngay cả khi ma trận dữ liệu gốc $M$ rất \textbf{thưa (sparse)}, hai ma trận $U$ và $V$ của SVD đều \textbf{dày đặc (dense)} (tốn RAM khủng khiếp) và khó diễn giải (mỗi vector kỳ dị là tổ hợp tuyến tính của tất cả cột/hàng). \textbf{CUR} chọn trực tiếp $c$ cột thực ($C$) và $r$ hàng thực ($R$) từ $M$ nên \textbf{$C, R$ giữ nguyên tính thưa và dễ diễn giải}; chỉ ma trận lõi $U$ kích thước nhỏ là dày đặc!
+
+
+\end{defbox}
+\begin{formulabox}[{Xác suất lấy mẫu Frobenius, Chuẩn hóa \& Ma trận lõi $U$ của CUR}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle q_j = \frac{\sum_i m_{ij}^2}{\|M\|_F^2}, \quad p_i = \frac{\sum_j m_{ij}^2}{\|M\|_F^2}; \qquad C_{:, t} = \frac{M_{:, j}}{\sqrt{c\, q_j}}, \quad R_{t, :} = \frac{M_{i, :}}{\sqrt{r\, p_i}}; \qquad W = X\Sigma Y^T $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Lấy mẫu ngẫu nhiên có hoàn lại (quan trọng hơn $\to$ xác suất cao hơn theo bình phương chuẩn Frobenius). Nếu 1 cột/hàng bị chọn trùng $k$ lần, có thể gộp thành 1 bản và nhân với $\sqrt{k}$.
+\item \textbf{Lưu ý 2 quy ước ma trận $U$ trong tài liệu MMDS}: Khi lấy $W$ là giao của các cột/hàng đã chọn từ $M$ và phân rã $W = X\Sigma Y^T$: (a) \textbf{Trong sách giáo trình Mục 11.4.1} (với $C, R$ đã chia $\sqrt{c q_j}, \sqrt{r p_i}$): dùng $U = Y(\Sigma^+)^2 X^T$; (b) \textbf{Trong slide \texttt{ch11-dimred.pdf}} (chuẩn Drineas với $W$ là giao trực tiếp của $C$ và $R$): dùng giả nghịch đảo Moore-Penrose $U = W^+ = Y\Sigma^+ X^T$ (với $\Sigma^+_{ii} = 1/\sigma_i$ nếu $\sigma_i \neq 0$, còn lại $0$).
+\item \textbf{Định lý Drineas et al.}: CUR chạy trong $O(mn)$ đạt $\|M - CUR\|_F \le \|M - M_k\|_F + \epsilon \|M\|_F$ với xác suất $\ge 1 - \delta$ (thực tế thường chọn $c = r \approx 4k$).
+\end{itemize}
+\end{formulabox}
+\chapter{Chương 12: Học máy quy mô lớn (Large-Scale Machine Learning)}
+{\itshape\color{ColMuted}Kiến trúc học có giám sát (Batch, Online, Active Learning), Perceptron \& thuật toán Winnow, Support-Vector Machines (lề cực đại, Hinge Loss và giải bằng Batch/Stochastic/Minibatch Gradient Descent song song), học láng giềng gần nhất (k-NN, Voronoi, Kernel Regression, VA-Files/LSH) và Cây quyết định / Rừng quyết định song song.}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch12-ml1.pdf, ch12-ml2.pdf \& ch12n.pdf}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{12.1 Perceptron, Thuật toán Winnow \& Song song hóa trên MapReduce}
+\begin{formulabox}[{Quy tắc cập nhật Perceptron \& Thủ thuật hấp thụ ngưỡng $\theta$}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle y' = w \cdot x; \quad \text{Nếu } y' \cdot y \le 0: \; w \leftarrow w + \eta\, y\, x; \qquad w' = [w_1, \dots, w_d, \theta], \; x' = [x_1, \dots, x_d, -1] $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Perceptron} hội tụ nếu và chỉ nếu dữ liệu \textbf{tách tuyến tính (linearly separable)}; nếu không tách tuyến tính sẽ lặp vô hạn (cần điều kiện dừng: số vòng cố định, lỗi trên tập kiểm định không giảm, giảm dần $\eta_t = \eta_0 / (1+ct)$).
+\item \textbf{Winnow Algorithm}: dành cho đặc trưng nhị phân $0/1$ với trọng số luôn dương (khởi tạo $w = \mathbf{1}, \theta = d$). Khi $y=+1$ bị đoán sai ($w\cdot x \le \theta$): nhân đôi $w_i \leftarrow 2w_i$ tại các chiều $x_i=1$; khi $y=-1$ bị đoán sai ($w\cdot x \ge \theta$): chia đôi $w_i \leftarrow w_i/2$ tại các chiều $x_i=1$.
+\item \textbf{Song song hóa Perceptron (Batch MapReduce)}: Cố định vector $w$, các Map task tính lượng cập nhật $\eta y x_i$ cho các điểm sai trong chunk của mình và phát \texttt{(i, eta*y*x\_i)}; Reduce cộng dồn theo chiều \texttt{i} cập nhật $w$.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{12.2 Support-Vector Machines (SVM), Hinge Loss \& Gradient Descent / SGD}
+\begin{formulabox}[{Hàm mục tiêu Soft-Margin SVM (Hinge Loss) \& Đạo hàm dưới (Subgradient)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle f(w, b) = \frac{1}{2}\|w\|^2 + C \sum_{i=1}^{n} \max\!\big(0,\; 1 - y_i(w \cdot x_i + b)\big), \qquad \frac{\partial f}{\partial w_j} = w_j + C \sum_{i=1}^{n} \begin{cases} 0 & \text{nếu } y_i(w\cdot x_i + b) \ge 1 \\ -y_i x_{ij} & \text{ngược lại} \end{cases} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Chuẩn hóa siêu phẳng}: Đặt hai biên hỗ trợ tại $w\cdot x + b = \pm 1 \implies$ độ rộng lề $\gamma = \frac{1}{\|w\|}$. Cực đại lề $\gamma$ tương đương cực tiểu $\frac{1}{2}\|w\|^2$.
+\item \textbf{Tham số điều chuẩn $C$}: $C$ \textbf{lớn} $\to$ phạt nặng điểm sai/vi phạm lề (chấp nhận lề hẹp hơn); $C$ \textbf{nhỏ} $\to$ ưu tiên lề rộng $\|w\|$ nhỏ (chấp nhận một số điểm lọt vào trong lề).
+\item \textbf{Batch GD vs SGD vs Minibatch GD}: Batch GD quét cả $n$ điểm mỗi bước (dễ song song hóa trên MapReduce nhưng chậm khi $n$ cực lớn); \textbf{SGD} cập nhật sau từng điểm (hội tụ cực nhanh trên Big Data nhưng tuần tự, dao động nhiễu); \textbf{Minibatch GD} cân bằng giữa tốc độ hội tụ và khả năng song song.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{12.3 k-Nearest Neighbors (k-NN), Decision Trees \& Decision Forests}
+\begin{formulabox}[{Ba độ đo độ hỗn tạp (Impurity) của Decision Tree \& Kernel Regression}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Accuracy} = 1 - \max_i p_i, \quad \text{GINI} = 1 - \sum_{i=1}^{k} p_i^2, \quad \text{Entropy} = \sum_{i=1}^{k} p_i \log_2\!\left(\frac{1}{p_i}\right); \qquad \hat{y}(q) = \frac{\sum_i w_i y_i}{\sum_i w_i} $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Tính lồi (Convexity)}: GINI và Entropy là hàm lõm chặt (sách MMDS gọi là \textit{convex} theo chiều nằm trên dây cung) nên luôn phân biệt tốt các phép chia cải thiện độ thuần khiết; \textbf{Accuracy không lồi chặt} nên dễ bỏ sót phép chia tốt!
+\item \textbf{Chọn điểm chia nút Decision Tree}: Thuộc tính số $\to$ sắp xếp + tổng tích lũy song song $O(\log n)$ bước; thuộc tính phân loại (2 lớp) $\to$ sắp xếp các giá trị theo tỷ lệ thuộc lớp 1 rồi chia tiền tố. Chống overfitting bằng \textbf{Node Pruning} (dùng tập validation) và \textbf{Decision Forests} (tập hợp nhiều cây nông xây song song, bỏ phiếu hoặc học trọng số tổ hợp).
+\item \textbf{k-NN cho dữ liệu lớn}: 2D dùng \textbf{Voronoi Diagram} ($O(n\log n)$ xây, $O(\log n)$ truy vấn); chiều cao gặp lời nguyền số chiều $\to$ dùng \textbf{VA-Files} (nén bit cao lọc ứng viên 2 bước), \textbf{Giảm chiều SVD/PCA}, hoặc \textbf{LSH} cho khoảng cách phi-Euclidean.
+\end{itemize}
+\end{formulabox}
+\chapter{Chương 13: Mạng nơ-ron và Học sâu (Neural Nets and Deep Learning)}
+{\itshape\color{ColMuted}Chương mới của MMDS v3: Mạng truyền thẳng dày đặc (Dense Feedforward Nets), các hàm kích hoạt \& hàm mất mát (Sigmoid, Tanh, Softmax, ReLU/ELU; MSE, Huber Loss, Cross-Entropy \& KL-Divergence), đồ thị tính toán và thuật toán Lan truyền ngược (Backpropagation), Mạng tích chập CNN (im2col trên GPU), Mạng hồi quy RNN/BPTT/LSTM và các kỹ thuật điều chuẩn (L1/L2, Dropout, Early Stopping, Augmentation).}\par
+{\scriptsize\sffamily\color{ColMuted} Tài liệu tham chiếu: \texttt{ch13.pdf (MMDS ấn bản v3)}}\par\vspace{3pt}
+\needspace{4\baselineskip}\section{13.1 Mạng truyền thẳng, Hàm kích hoạt \& Hàm mất mát}
+\begin{formulabox}[{Hàm kích hoạt cốt lõi \& Đạo hàm + Softmax ổn định số}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \sigma(x) = \frac{1}{1+e^{-x}} \;(\sigma' = y(1-y)), \quad \tanh(x) = 2\sigma(2x)-1 \;(\tanh' = 1-y^2), \quad \mu(x_i) = \frac{e^{x_i - c}}{\sum_j e^{x_j - c}} \;(c = \max_j x_j) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{ReLU} $f(x) = \max(0, x)$: không bão hòa khi $x > 0$, tính toán siêu nhanh (không hàm mũ), nhưng gặp \textbf{dying ReLU} khi $x < 0$ $\to$ khắc phục bằng \textbf{Leaky ReLU} ($\alpha x$ khi $x < 0$), \textbf{PReLU} (học $\alpha$) và \textbf{ELU} ($\alpha(e^x - 1)$ khi $x < 0$).
+\item \textbf{Mẹo ổn định Softmax}: trừ $c = \max_j x_j$ ở mọi thành phần để $e^{x_j - c} \in (0, 1]$, tránh tràn số floating-point.
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Hàm mất mát Hồi quy (MSE, Huber) \& Phân loại (Cross-Entropy, KL-Divergence)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle L_{\delta}(z) = \begin{cases} z^2 & |z| \le \delta \\ 2\delta(|z| - \frac{1}{2}\delta) & |z| > \delta \end{cases}; \qquad H(p, q) = -\sum_i p_i \log q_i, \quad D(p \| q) = H(p, q) - H(p) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Huber Loss}: bình phương khi sai số nhỏ (mượt quanh 0) và tuyến tính khi $|z| > \delta$ $\to$ \textbf{chống nhiễu ngoại lai (outliers)} tốt hơn nhiều so với MSE.
+\item \textbf{Cross-Entropy \& KL-Divergence}: cực tiểu $D(p \| q)$ tương đương cực tiểu $H(p, q)$ vì $H(p)$ không phụ thuộc tham số mô hình. Khi kết hợp \textbf{Softmax + Cross-Entropy}, đạo hàm cực kỳ gọn đẹp và không bão hòa: \textbf{$\nabla_y l = q - p$}!
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{13.2 Đồ thị tính toán (Compute Graphs) \& Lan truyền ngược (Backpropagation)}
+\begin{formulabox}[{Quy tắc dây chuyền vector--Jacobian trong Backpropagation}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle g(a) = \nabla_a L = J_a(b)\, g(b), \qquad u = Wx,\; v = u+b,\; y = \sigma(v) \implies g(v) = [y \circ (1-y)] \circ g(y),\; g(b)=g(u)=g(v),\; g(w_i)=g(u_i)x $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{Compute Graph}: là đồ thị có hướng không chu trình (DAG); lan truyền xuôi (forward) tính mất mát $L$, lan truyền ngược (backward) tính gradient từ đầu ra về từng tham số bằng quy tắc dây chuyền.
+\item \textbf{Tensors}: mảng $n$ chiều biểu diễn dữ liệu ảnh/lớp; cài đặt Backprop quy về vector bằng thao tác \textbf{duỗi phẳng (flattening)}.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{13.3 Mạng tích chập CNN \& Mạng hồi quy RNN / LSTM}
+\begin{formulabox}[{Kích thước đầu ra, Số tham số CNN \& Cài đặt GPU (im2col)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle n = \frac{m - f + 2p}{s} + 1, \qquad \text{\#Params} = k(d f^2 + 1), \qquad C = Y^T F + B $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item Ảnh đầu vào $m \times m \times d$ ($d$ kênh màu), $k$ bộ lọc (filters) kích thước $f \times f$, bước trượt (stride) $s$, đệm 0 (zero padding) $p$ $\to$ đầu ra $n \times n \times k$. \textbf{Chia sẻ trọng số (Weight Sharing)} giảm hàng chục triệu tham số xuống chỉ vài nghìn!
+\item \textbf{Pooling Layer} (Max/Avg Pooling, phổ biến $f=2, s=2$): giảm kích thước không gian, bảo toàn số kênh, tạo tính bất biến với dịch chuyển nhỏ. Cài đặt CNN trên GPU biến đổi tích chập thành 1 phép nhân ma trận lớn $C = Y^T F + B$ (ma trận $Y$ kích thước $df^2 \times n^2$).
+\end{itemize}
+\end{formulabox}
+\begin{formulabox}[{Phương trình RNN \& Kiến trúc LSTM (giải quyết Vanishing Gradients)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{RNN: } s_t = f(Ux_t + Ws_{t-1} + b), \quad y_t = g(Vs_t + c); \qquad \text{LSTM: } c_t = c_{t-1} \circ f_t + h_t \circ i_t, \quad s_t = \tanh(c_t \circ o_t) $
+\end{adjustbox}\end{center}
+
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]\small
+\item \textbf{BPTT (Backpropagation Through Time)} trên RNN sinh tích chuỗi ma trận $\prod_{k=i+1}^t Q_k$: với \texttt{tanh} dẫn đến \textbf{tiêu biến đạo hàm (Vanishing Gradients)} không học được phụ thuộc xa; với ReLU dẫn đến \textbf{bùng nổ đạo hàm (Exploding Gradients)} (khắc phục tạm bằng \textit{gradient clipping}).
+\item \textbf{LSTM} tách 2 trạng thái: bộ nhớ dài hạn (\textbf{cell state $c_t$}) và bộ nhớ làm việc (\textbf{hidden state $s_t$}), điều khiển qua 3 cổng Sigmoid: \textbf{Forget Gate} $f_t = \sigma(W_f s_{t-1} + U_f x_t + b_f)$, \textbf{Input Gate} $i_t = \sigma(W_i s_{t-1} + U_i x_t + b_i)$ (cùng ứng viên $h_t = \tanh(W_h s_{t-1} + U_h x_t + b_h)$), \textbf{Output Gate} $o_t = \sigma(W_o s_{t-1} + U_o x_t + b_o)$. Biến thể gọn hơn: \textbf{GRU} (gộp còn 1 trạng thái).
+\item Xử lý chuỗi độ dài thay đổi: \textbf{Zero-padding} + \textbf{Bucketing}.
+\end{itemize}
+\end{formulabox}
+\needspace{4\baselineskip}\section{13.4 Điều chuẩn chống Overfitting trong Học sâu (Regularization)}
+\par\vspace{5pt}\noindent{\small\sffamily\bfseries\color{CurrentAccent} 4 kỹ thuật Regularization cốt lõi trong MMDS Chương 13}\par\vspace{2pt}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1297\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.4152\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.4152\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Kỹ thuật} & {\sffamily\bfseries Cơ chế hoạt động} & {\sffamily\bfseries Đặc điểm nổi bật} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Norm Penalties ($L_2$ / $L_1$) & $L = L_0 + \alpha\|w\|^2$ ($L_2$) hoặc $L = L_0 + \alpha\sum |w_i|$ ($L_1$). & $L_2$ phổ biến và hiệu quả nhất; $L_1$ đẩy nhiều trọng số về đúng 0 (nén mô hình thưa). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Dropout & Mỗi minibatch SGD xóa ngẫu nhiên tỷ lệ $p$ nút ẩn; khi dự đoán giữ đủ nút nhưng nhân trọng số đầu ra với tỷ lệ phù hợp. & Giả lập \textbf{ensemble} của vô số mạng nơ-ron con có cấu trúc khác nhau mà không tốn chi phí lưu nhiều mạng. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Early Stopping & Tách 3 tập \textbf{Train / Validation / Test}; dừng huấn luyện ngay khi \textbf{Validation Loss} bắt đầu tăng trở lại. & KHÔNG được dừng theo Test Loss vì sẽ làm rò rỉ thông tin và overfit vào tập Test. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Dataset Augmentation & Tạo thêm mẫu huấn luyện tổng hợp bằng phép biến đổi giữ nguyên nhãn (xoay nhẹ ảnh chữ số, thêm nhiễu). & Đưa tri thức miền (domain knowledge) vào giúp tăng kích thước tập train hiệu quả. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\chapter{Cẩm nang giải bài tập theo từng dạng}
+\needspace{6\baselineskip}\section{Dạng 1: Thiết kế MapReduce (Join, Nhân ma trận 1-step/2-step) \& Tính Communication Cost}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Chương 2 --- MapReduce \& Complexity}\par
+\textbf{1. Nhận diện dạng bài:} Đề bài yêu cầu: viết cặp hàm Map \& Reduce (mã giả hoặc luồng \texttt{(key, value)}) cho bài toán thống kê/quan hệ/nhân ma trận, đánh giá có dùng được Combiner không, hoặc tối ưu chi phí truyền thông (Communication Cost) / Replication Rate cho Multiway Join hoặc Matrix Multiply.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Natural Join R(A,B) $\bowtie$ S(B,C)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Map}: (a,b)\in R \mapsto (b,(R,a)),\; (b,c)\in S \mapsto (b,(S,c)) $
+\end{adjustbox}\end{center}
+
+{\small Khóa là thuộc tính chung B; nhớ gắn thẻ nguồn R/S!}
+\end{formulabox}
+\begin{formulabox}[{Multiway Join R(A,B) $\bowtie$ S(B,C) $\bowtie$ T(C,D)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle b = \sqrt{\frac{kr}{t}}, \quad c = \sqrt{\frac{kt}{r}}, \quad \text{Comm}_{\text{Red}} = s + 2\sqrt{krt} $
+\end{adjustbox}\end{center}
+
+{\small Với bc = k reducers; tổng chi phí cả Map là r + 2s + t + 2$\sqrt{\cdot}$(krt).}
+\end{formulabox}
+\begin{formulabox}[{Replication Rate \& MatMul 1-pass vs 2-pass}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle r = \frac{\sum_{i} q_i}{|\text{Inputs}|}, \quad \text{Comm}_{1\text{-pass}} = \frac{4n^4}{q}, \quad \text{Comm}_{2\text{-pass}} = \frac{3\sqrt{2}\,n^3}{\sqrt{q}} $
+\end{adjustbox}\end{center}
+
+{\small q là reducer size; 2-pass thắng 1-pass hệ số O($\sqrt{\cdot}$n) khi q nhỏ.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Xác định khóa gom nhóm (Key):} Tự hỏi: những phần tử đầu vào nào CẦN GẶP NHAU tại cùng một Reducer để tính ra 1 kết quả? Biến chỉ số chung đó làm \texttt{key} (ví dụ: thuộc tính chung \texttt{b} cho Natural Join; chỉ số chung \texttt{j} cho MR1 của nhân ma trận 2 bước; cặp \texttt{(i, k)} cho nhân ma trận 1 bước).
+\item \textbf{Bước 2: Thiết kế Value kèm thẻ định danh (Tag):} Nếu đầu vào đến từ nhiều bảng/ma trận (như $R, S$ hoặc $M, N$), BẮT BUỘC gắn nhãn nguồn (\texttt{'R'}, \texttt{'S'} hoặc \texttt{'M'}, \texttt{'N'}) và tọa độ phụ vào \texttt{value} để Reduce phân biệt được nguồn gốc.
+\item \textbf{Bước 3: Viết hàm Reduce \& kiểm tra Combiner:} Reduce nhận \texttt{(key, [v1, v2, ...])}, tách danh sách theo thẻ nguồn rồi ghép cặp/tổng hợp. Kiểm tra Combiner: chỉ dùng trực tiếp nếu Reduce có tính \textbf{kết hợp và giao hoán}.
+\item \textbf{Bước 4: Tính Communication Cost \& Replication Rate:} Đếm tổng số cặp \texttt{(k, v)} đầu vào Map (bằng kích thước dữ liệu gốc) + tổng số cặp \texttt{(k, v)} từ Map gửi tới Reduce. Nếu tối ưu số bucket $b, c$, lập hàm Lagrange $L = \text{Comm} - \lambda(bc - k)$ và giải đạo hàm bằng 0.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Biểu diễn Input/Output}: Nêu rõ dạng tuple đầu vào và cặp \texttt{(key, value)} đầu ra.
+\item \textbf{Hàm Map}: Viết rõ với mỗi phần tử input sẽ phát ra các cặp \texttt{(key, value)} nào.
+\item \textbf{Giai đoạn Shuffle/Group}: Mô tả danh sách giá trị hội tụ tại mỗi khóa.
+\item \textbf{Hàm Reduce}: Viết rõ cách xử lý danh sách và kết quả phát ra (kèm nhận xét Combiner).
+\item \textbf{Đánh giá chi phí}: Tính rõ Reducer Size $q$, Replication Rate $r$ và Communication Cost.
+\end{enumerate}
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 1.1: Tối ưu Multiway Join $R(A,B) \bowtie S(B,C) \bowtie T(C,D)$ và so sánh với 2-way Join}]
+\textbf{Đề bài:} Cho 3 bảng $R(A,B)$, $S(B,C)$, $T(C,D)$ có kích thước lần lượt là $r = 10^6$, $s = 2\times 10^6$, $t = 4\times 10^6$ bản ghi. Thực hiện phép nối 3 chiều trong 1 job MapReduce với $k = 16$ reducers (băm $B$ vào $b$ bucket, $C$ vào $c$ bucket với $bc = 16$). Hãy tìm $b, c$ tối ưu và tính chi phí truyền thông (Map + Reduce).
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Lập biểu thức chi phí Reduce)}: Mỗi tuple của $S(v, w)$ biết cả $B, C$ nên gửi đến đúng $1$ reducer $(h(v), g(w))$ $\to$ tốn $s$. Mỗi tuple của $R(u, v)$ không biết $C$ nên phải gửi đến cả $c$ reducers $(h(v), y)$ $\to$ tốn $cr$. Tương tự, mỗi tuple của $T(w, x)$ gửi đến $b$ reducers $(z, g(w))$ $\to$ tốn $bt$. Vậy $\text{Comm}_{\text{Red}} = s + cr + bt$.
+
+
+\item \textbf{Bước 2 (Tìm $b, c$ tối ưu theo Lagrange)}: Áp dụng công thức tối ưu với $bc = k = 16$:
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle b = \sqrt{\frac{kr}{t}} = \sqrt{\frac{16 \times 10^6}{4\times 10^6}} = \sqrt{4} = 2 $
+\end{adjustbox}\end{center}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle c = \sqrt{\frac{kt}{r}} = \sqrt{\frac{16 \times 4\times 10^6}{10^6}} = \sqrt{64} = 8 $
+\end{adjustbox}\end{center}
+
+Kiểm tra điều kiện: $b \cdot c = 2 \times 8 = 16 = k$ (thỏa mãn!).
+
+
+\item \textbf{Bước 3 (Tính Communication Cost)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Chi phí đầu vào Map: $r + s + t = 10^6 + 2\times 10^6 + 4\times 10^6 = 7\times 10^6$ tuples.
+\item Chi phí đầu vào Reduce: $s + cr + bt = 2\times 10^6 + 8(10^6) + 2(4\times 10^6) = (2 + 8 + 8)\times 10^6 = 18\times 10^6$ tuples (kiểm chứng: $s + 2\sqrt{krt} = 2\times 10^6 + 2\sqrt{16\cdot 4\cdot 10^{12}} = 2\times 10^6 + 16\times 10^6 = 18\times 10^6$).
+\item Tổng Communication Cost $= 7\times 10^6 + 18\times 10^6 = 25\times 10^6$ tuples.
+\end{itemize}
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Chọn $b = 2$ bucket cho thuộc tính $B$ và $c = 8$ bucket cho thuộc tính $C$; tổng chi phí truyền thông tối ưu là $25 \times 10^6$ bản ghi ($7 \times 10^6$ cho Map và $18 \times 10^6$ cho Reduce).
+\end{examplebox}
+\begin{examplebox}[{Ví dụ 1.2: So sánh Nhân ma trận $2\times 2$ bằng 1 bước vs 2 bước MapReduce}]
+\textbf{Đề bài:} Cho $M = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ và $N = \begin{bmatrix} 5 & 6 \\ 7 & 8 \end{bmatrix}$. Trình bày các cặp \texttt{(key, value)} sinh ra tại bước Map và Reduce để tính $P = MN$ bằng phương pháp 1 bước (1-step) và cho biết Replication Rate $r$, Reducer Size $q$.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Hàm Map 1-step)}: Với ma trận $2\times 2$ ($n=2$):
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Từ $M$: $m_{11}=1 \mapsto ((1,1),(M,1,1)),\; ((1,2),(M,1,1))$; $m_{12}=2 \mapsto ((1,1),(M,2,2)),\; ((1,2),(M,2,2))$; tương tự $m_{21}=3, m_{22}=4$ phát cho khóa $(2,1)$ và $(2,2)$.
+\item Từ $N$: $n_{11}=5 \mapsto ((1,1),(N,1,5)),\; ((2,1),(N,1,5))$; $n_{21}=7 \mapsto ((1,1),(N,2,7)),\; ((2,1),(N,2,7))$; tương tự $n_{12}=6, n_{22}=8$ phát cho khóa $(1,2)$ và $(2,2)$.
+\end{itemize}
+
+\item \textbf{Bước 2 (Hàm Reduce tại khóa \texttt{(1, 1)})}: Danh sách nhận được là \texttt{[(M,1,1), (M,2,2), (N,1,5), (N,2,7)]}. Ghép theo $j$: $j=1 \Rightarrow 1\times 5 = 5$; $j=2 \Rightarrow 2\times 7 = 14$. Cộng lại: $p_{11} = 5 + 14 = 19$. Tương tự thu được $p_{12}=22, p_{21}=43, p_{22}=50$.
+
+
+\item \textbf{Bước 3 (Thông số $q$ và $r$)}: Có $2n^2 = 8$ đầu vào; mỗi đầu vào tạo $n = 2$ cặp key-value $\to$ tổng 16 cặp $\to$ \textbf{Replication Rate $r = 16/8 = 2 = n$}. Mỗi reducer \texttt{(i, k)} nhận đúng $2n = 4$ giá trị $\to$ \textbf{Reducer Size $q = 4 = 2n$} (thỏa mãn $qr = 8 = 2n^2$).
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} $P = \begin{bmatrix} 19 & 22 \\ 43 & 50 \end{bmatrix}$, với $r = 2$ và $q = 4$.
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhớ mẹo Join: \textbf{Khóa = Cột chung}, \textbf{Value = (Tên bảng, Cột riêng)}.
+\item Nhớ mẹo Multiway Join: Bảng $R$ lớn hơn $T$ thì phải nhân bản $R$ ít hơn ($c$ nhỏ, $b$ lớn) $\to$ \textbf{$b$ tỷ lệ thuận với $\sqrt{r/t}$}!
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Quên gắn thẻ nguồn \texttt{(M, ...)} / \texttt{(N, ...)} hoặc \texttt{(R, ...)} / \texttt{(S, ...)} khiến Reducer không biết phần tử thuộc bảng nào để ghép.
+\item Dùng Combiner trực tiếp cho hàm \texttt{AVG} (SAI! Vì trung bình không có tính kết hợp: $\text{avg}(\text{avg}(1,3), 5) = 3.5 \neq \text{avg}(1,3,5)=3$; phải xuất \texttt{(sum, count)} mới dùng Combiner được).
+\item Nhầm lẫn trong nhân ma trận 1-step: $m_{ij}$ nhân bản theo số cột $k$ của $N$, còn $n_{jk}$ nhân bản theo số hàng $i$ của $M$.
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 2: Tìm văn bản tương tự: k-Shingling, MinHash Signature Matrix \& LSH Banding}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Chương 3 --- Finding Similar Items}\par
+\textbf{1. Nhận diện dạng bài:} Đề bài cho chuỗi văn bản hoặc ma trận đặc trưng 0/1 (Characteristic Matrix) kèm các hàm băm $h_1(x), h_2(x), \dots$ yêu cầu tính ma trận chữ ký MinHash, ước lượng Jaccard Similarity, hoặc cho $n$ hàng chia thành $b$ bands $\times r$ rows yêu cầu tính xác suất thành cặp ứng viên và ngưỡng $t$.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Độ tương tự Jaccard}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{SIM}(S, T) = \frac{|S \cap T|}{|S \cup T|} $
+\end{adjustbox}\end{center}
+
+{\small Với MinHash: Pr[h(S) = h(T)] = SIM(S, T).}
+\end{formulabox}
+\begin{formulabox}[{Cập nhật Ma trận chữ ký MinHash}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Nếu } M[r, c] = 1: \quad \text{SIG}(i, c) \leftarrow \min\big(\text{SIG}(i, c),\; h_i(r)\big) $
+\end{adjustbox}\end{center}
+
+{\small Khởi tạo SIG toàn +$\infty$; quét từ hàng r = 0 đến cuối.}
+\end{formulabox}
+\begin{formulabox}[{Đường cong chữ S (LSH Banding)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle p(s) = 1 - (1 - s^r)^b, \qquad t \approx \left(\frac{1}{b}\right)^{1/r} $
+\end{adjustbox}\end{center}
+
+{\small b bands $\times$ r rows = n chữ ký.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Lập bảng giá trị hàm băm cho mọi hàng $r$:} Tính sẵn cột $h_1(r), h_2(r), \dots$ với $r = 0, 1, \dots, k-1$. Kiểm tra xem hàm băm $h(x) = (ax+b) \bmod m$ có phải hoán vị thật không (chỉ là hoán vị thật khi $\gcd(a, m) = 1$).
+\item \textbf{Bước 2: Quét từng hàng cập nhật Signature Matrix:} Khởi tạo bảng \texttt{SIG} toàn $\infty$. Với mỗi hàng $r$, chỉ nhìn các cột $c$ có giá trị \texttt{1} tại hàng $r$ và lấy $\min$ với $h_i(r)$. (Mẹo kiểm tra nhanh cuối bài: giá trị $SIG(i, c)$ chính là $\min\{h_i(r) \mid M[r, c] = 1\}$!)
+\item \textbf{Bước 3: So sánh ước lượng MinHash vs Jaccard thực:} Ước lượng $\widehat{\text{SIM}}(C_a, C_b) = \frac{\text{số hàng trùng nhau trong SIG}}{\text{tổng số hàm băm}}$.
+\item \textbf{Bước 4: Tính xác suất ứng viên \& chọn $(b, r)$ trong LSH:} Thay trực tiếp $s, r, b$ vào $1 - (1 - s^r)^b$ và ước lượng ngưỡng $t \approx (1/b)^{1/r}$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Bảng hàm băm}: Liệt kê đầy đủ cột $h_1(r), h_2(r), \dots$ cạnh ma trận đặc trưng.
+\item \textbf{Quá trình cập nhật từng hàng}: Ghi rõ ma trận \texttt{SIG} sau mỗi hàng $r = 0, 1, \dots$ (hoặc trình bày bảng tiến trình).
+\item \textbf{Kết quả Signature Matrix \& Kiểm chứng}: Đối chiếu $\widehat{\text{SIM}}$ từ chữ ký với $\text{SIM}$ thực.
+\item \textbf{Phân tích LSH}: Tính rõ $s^r$, $1-s^r$, $(1-s^r)^b$, $1-(1-s^r)^b$ và ngưỡng $t$.
+\end{enumerate}
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 2.1: Tính Ma trận chữ ký MinHash (MMDS Example 3.8)}]
+\textbf{Đề bài:} Cho ma trận đặc trưng 5 hàng (đánh số $0 \dots 4$) cho 4 tập $S_1 = \{0,3\}, S_2 = \{2\}, S_3 = \{1,3,4\}, S_4 = \{0,2,3\}$ và hai hàm băm $h_1(x) = (x+1) \bmod 5$, $h_2(x) = (3x+1) \bmod 5$. Tính ma trận chữ ký MinHash và so sánh ước lượng $\widehat{\text{SIM}}(S_1, S_4)$ với Jaccard thực.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Tính giá trị băm cho hàng $r = 0, 1, 2, 3, 4$)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item $r=0$: $h_1(0)=1, h_2(0)=1$ (cột có 1: $S_1, S_4$)
+\item $r=1$: $h_1(1)=2, h_2(1)=4$ (cột có 1: $S_3$)
+\item $r=2$: $h_1(2)=3, h_2(2)=2$ (cột có 1: $S_2, S_4$)
+\item $r=3$: $h_1(3)=4, h_2(3)=0$ (cột có 1: $S_1, S_3, S_4$)
+\item $r=4$: $h_1(4)=0, h_2(4)=3$ (cột có 1: $S_3$).
+\end{itemize}
+
+\item \textbf{Bước 2 (Cập nhật \texttt{SIG} tuần tự từ $\infty$)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Sau $r=0$: $S_1=[1,1],\; S_2=[\infty,\infty],\; S_3=[\infty,\infty],\; S_4=[1,1]$.
+\item Sau $r=1$: $S_3 \leftarrow [2, 4]$.
+\item Sau $r=2$: $S_2 \leftarrow [3, 2]$; $S_4$ giữ $[1, 1]$ vì $\min(1,3)=1, \min(1,2)=1$.
+\item Sau $r=3$: $h_1(3)=4$ lớn hơn giá trị hiện có ở $S_1, S_3, S_4$ nên giữ nguyên hàng 1; $h_2(3)=0$ nhỏ hơn nên hàng 2 của $S_1, S_3, S_4$ đều thành $0$ $\to$ $S_1=[1,0], S_2=[3,2], S_3=[2,0], S_4=[1,0]$.
+\item Sau $r=4$: $S_3$ cập nhật $h_1: \min(2,0)=0$, giữ $h_2=0$ $\to$ $S_3=[0, 0]$.
+\end{itemize}
+
+\item \textbf{Bước 3 (Đối chiếu Jaccard)}: Từ chữ ký cuối cùng $S_1=[1,0]^T$ và $S_4=[1,0]^T$ trùng nhau $2/2$ hàng $\to$ $\widehat{\text{SIM}}(S_1, S_4) = 1.0$. Độ tương tự thực $\text{SIM}(S_1, S_4) = |\{0,3\}| / |\{0,2,3\}| = 2/3 \approx 0.667$ (lệch do chỉ dùng 2 hàm băm nhỏ; với 100--200 hàm sẽ tiệm cận sát $2/3$).
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Ma trận chữ ký cuối: $S_1 = [1, 0]^T,\; S_2 = [3, 2]^T,\; S_3 = [0, 0]^T,\; S_4 = [1, 0]^T$.
+\end{examplebox}
+\begin{examplebox}[{Ví dụ 2.2: Tính xác suất ứng viên \& ngưỡng LSH Banding (MMDS Example 3.12)}]
+\textbf{Đề bài:} Với chữ ký dài $n = 100$ được chia thành $b = 20$ bands, mỗi band $r = 5$ rows. Tính ngưỡng chuyển tiếp gần đúng $t$ và xác suất trở thành cặp ứng viên của cặp tài liệu có Jaccard $s = 0.8$ (cần phát hiện) và $s = 0.3$ (cần loại bỏ).
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Tính ngưỡng $t$)}: $t \approx (1/b)^{1/r} = (1/20)^{1/5} = (0.05)^{0.2} \approx 0.5493$.
+
+
+\item \textbf{Bước 2 (Tại $s = 0.8$)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Xác suất trùng 1 band: $s^r = 0.8^5 = 0.32768$.
+\item Xác suất lệch 1 band: $1 - 0.32768 = 0.67232$.
+\item Xác suất lệch cả 20 bands (False Negative): $(0.67232)^{20} \approx 0.00036$.
+\item Xác suất trở thành ứng viên: $p(0.8) = 1 - 0.00036 = 0.99964$ (99.964\%!).
+\end{itemize}
+
+\item \textbf{Bước 3 (Tại $s = 0.3$)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item $s^r = 0.3^5 = 0.00243$.
+\item Xác suất thành ứng viên (False Positive): $p(0.3) = 1 - (1 - 0.00243)^{20} \approx 1 - 0.95251 = 0.04749$ (chỉ 4.75\%).
+\end{itemize}
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Ngưỡng $t \approx 0.5493$; $p(0.8) \approx 99.96\%$ (rất ít sót), $p(0.3) \approx 4.75\%$ (lọc bỏ >95\% cặp không tương tự).
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Công thức đường cong chữ S: \textbf{'Trong 1 band phải khớp TẤT CẢ ($s^r$ --- AND), giữa các band chỉ cần khớp ÍT NHẤT 1 ($1-(1-\cdot)^b$ --- OR)'}.
+\item Kiểm tra nhanh MinHash: $SIG(i, c) = \min \{ h_i(r) : M[r,c] = 1 \}$.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Đánh số hàng từ 1 thay vì từ 0 (hoặc ngược lại) khác với quy ước đề bài làm sai toàn bộ giá trị \texttt{mod}.
+\item Quên rằng trong thuật toán mô phỏng MinHash, ta chỉ cập nhật \texttt{SIG(i, c)} cho các cột có giá trị \texttt{1} ở hàng \texttt{r} (cột có \texttt{0} bỏ qua).
+\item Nhầm vai trò $b$ và $r$ trong ngưỡng $t \approx (1/b)^{1/r}$ (lũy thừa $1/r$ là căn bậc số hàng trong band, KHÔNG phải $1/b$!).
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 3: Khai phá luồng dữ liệu: Bloom Filter, Flajolet-Martin, AMS \& DGIM}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Chương 4 --- Mining Data Streams}\par
+\textbf{1. Nhận diện dạng bài:} Đề bài yêu cầu: (a) tính tỷ lệ False Positive / số hàm băm tối ưu $k$ của Bloom Filter; (b) chạy Flajolet-Martin ước lượng số phần tử phân biệt $2^R$; (c) tính Surprise Number $F_2$ và ước lượng AMS $n(2v-1)$; (d) phân vùng bucket DGIM, cập nhật khi thêm bit mới và ước lượng số bit 1 trong $k$ bit cuối.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Bloom Filter False Positive \& k tối ưu}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle P_{\text{FP}} = \left(1 - e^{-km/n}\right)^k, \qquad k_{\text{opt}} = \frac{n}{m}\ln 2 $
+\end{adjustbox}\end{center}
+
+{\small n bits, m phần tử trong S, k hàm băm; KHÔNG có False Negative.}
+\end{formulabox}
+\begin{formulabox}[{Flajolet-Martin (FM)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{F}_0 = 2^R, \quad R = \max_a \text{tail}_0(h(a)) $
+\end{adjustbox}\end{center}
+
+{\small Nhiều hàm băm $\to$ Median of Group Averages.}
+\end{formulabox}
+\begin{formulabox}[{AMS Second \& k-th Moment}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat{F}_2 = n(2v - 1), \qquad \hat{F}_k = n\!\left(v^k - (v-1)^k\right) $
+\end{adjustbox}\end{center}
+
+{\small v = X.value: số lần X.element xuất hiện từ vị trí chọn đến hết luồng.}
+\end{formulabox}
+\begin{formulabox}[{DGIM Truy vấn \& Cận sai số}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \widehat{C}_k = \sum_{B \text{ nằm trọn}} |B| + \frac{1}{2}|B_{\text{biên}}|, \qquad \text{Sai số} \le 50\% \;\left(\text{tổng quát } \le \frac{1}{r-1}\right) $
+\end{adjustbox}\end{center}
+
+{\small Bộ nhớ O(log\textasciicircum{}2 N) bits.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Bloom Filter):} Xác định rõ $n$ (số \textbf{bit}, chú ý đổi Byte $\times 8$ sang bit!), $m$ (số khóa trong $S$) và $k$. Tính $km/n$, suy ra $e^{-km/n}$, lấy $(1 - e^{-km/n})^k$.
+\item \textbf{Bước 2 (Flajolet-Martin):} Áp dụng $h(x)$ lên từng phần tử luồng, đổi kết quả sang nhị phân, đếm số bit \texttt{0} liên tiếp ở \textbf{bên phải} (trailing zeros). Lưu ý quy ước đặc biệt: nếu $h(x)=0$ trên chuỗi $L$-bit thì tail $= L$ (hoặc tránh hàm tạo 0). Tìm $R = \max$ và trả về $2^R$.
+\item \textbf{Bước 3 (AMS):} Xác định tổng độ dài luồng $n$. Với mỗi vị trí $p$ được chọn, xác định $X.\text{element} = e(p)$, đếm $v = X.\text{value}$ \textbf{tính cả chính vị trí $p$} đến cuối luồng (bỏ qua các lần xuất hiện TRƯỚC $p$!). Tính $n(2v-1)$ rồi lấy trung bình các biến.
+\item \textbf{Bước 4 (DGIM):} Khi có bit \texttt{1} mới: (1) Xóa bucket quá hạn ($t_{\text{now}} - t_{\text{bucket}} \ge N$); (2) Tạo bucket cỡ 1 tại $t_{\text{now}}$; (3) Nếu có \textbf{3 bucket cùng cỡ} $\to$ gộp \textbf{2 bucket cũ nhất (bên trái)}, giữ \textbf{timestamp của bucket mới hơn trong 2 cái bị gộp}, lan truyền sang trái. Khi truy vấn $k$ bit cuối: cộng hết các bucket có timestamp $\ge t_{\text{now}} - k + 1$, trừ bucket cũ nhất trong số đó chỉ cộng $1/2$ kích thước.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Bloom Filter}: Đổi đơn vị ra bit $\to$ Ghi công thức $\to$ Thay số tính $e^{-km/n}$ $\to$ Tính $P_{FP}$.
+\item \textbf{FM / AMS}: Kẻ bảng từng phần tử/vị trí $\to$ Tính đuôi bit 0 (FM) hoặc đếm $v$ từ vị trí trở về sau (AMS) $\to$ Tính ước lượng và so sánh với giá trị thật.
+\item \textbf{DGIM}: Liệt kê danh sách bucket dạng \texttt{(size, timestamp)} từ cũ (trái) sang mới (phải) sau mỗi bước cập nhật $\to$ Nêu rõ bucket trọn vẹn và bucket cắt biên khi truy vấn.
+\end{itemize}
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 3.1: Bloom Filter (MMDS Example 4.4) \& Flajolet-Martin (Exercise 4.4.1b)}]
+\textbf{Đề bài:} (a) Một Bloom Filter dùng 1 GB RAM ($n = 8\times 10^9$ bit) để lọc tập $S$ gồm $m = 10^9$ địa chỉ email. Tính $P_{\text{FP}}$ với $k = 2$, tìm $k_{\text{opt}}$ và $P_{\text{FP}}$ tương ứng. \\
+(b) Cho luồng \texttt{3, 1, 4, 1, 5, 9, 2, 6, 5} và hàm băm 5-bit $h(x) = (3x + 7) \bmod 32$. Ước lượng số phần tử phân biệt theo Flajolet-Martin.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Phần (a) --- Bloom Filter}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Ta có $n/m = 8$. Với $k = 2$: $km/n = 2/8 = 0.25 \implies e^{-0.25} \approx 0.77880$.
+\item $P_{\text{FP}}(k=2) = (1 - 0.77880)^2 = (0.22120)^2 \approx 0.04893$ ($\approx 4.89\%$, giảm mạnh so với $11.75\%$ khi $k=1$).
+\item Số hàm băm tối ưu: $k_{\text{opt}} = \frac{n}{m}\ln 2 = 8 \times 0.69315 \approx 5.545$. Thử $k=5 \Rightarrow P_{\text{FP}} = (1 - e^{-5/8})^5 \approx 0.02168$; thử $k=6 \Rightarrow P_{\text{FP}} = (1 - e^{-6/8})^6 \approx 0.02158$ (nhỏ nhất!).
+\end{itemize}
+
+\item \textbf{Phần (b) --- Flajolet-Martin}: Các phần tử phân biệt là $\{3, 1, 4, 5, 9, 2, 6\}$ (thực tế $m = 7$):
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item $x=3 \to h=16 = (10000)_2 \to \text{tail} = 4$
+\item $x=1 \to h=10 = (01010)_2 \to \text{tail} = 1$
+\item $x=4 \to h=19 = (10011)_2 \to \text{tail} = 0$
+\item $x=5 \to h=22 = (10110)_2 \to \text{tail} = 1$
+\item $x=9 \to h=2 = (00010)_2 \to \text{tail} = 1$
+\item $x=2 \to h=13 = (01101)_2 \to \text{tail} = 0$
+\item $x=6 \to h=25 = (11001)_2 \to \text{tail} = 0$.
+\item Độ dài đuôi lớn nhất $R = 4 \implies \hat{F}_0 = 2^4 = 16$.
+\end{itemize}
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} (a) $P_{\text{FP}}(k=2) \approx 4.89\%$; tối ưu tại $k = 6$ cho $P_{\text{FP}} \approx 2.16\%$. (b) $R = 4 \implies$ ước lượng FM là $16$ phần tử phân biệt (thực tế 7).
+\end{examplebox}
+\begin{examplebox}[{Ví dụ 3.2: Ước lượng AMS ($F_2$) \& Cập nhật/Truy vấn DGIM (MMDS Examples 4.7, 4.12, 4.13)}]
+\textbf{Đề bài:} (a) Cho luồng dài $n = 15$: \texttt{a, b, c, b, d, a, c, d, a, b, d, c, a, a, b}. Tính $F_2$ chính xác và ước lượng AMS từ 3 biến chọn tại vị trí $3, 8, 13$. \\
+(b) Cho dãy bucket DGIM hiện tại (từ cũ sang mới) ở thời điểm $t = 25$ là \texttt{(8, t-15), (4, t-12), (4, t-8), (2, t-4), (1, t-2), (1, t-1)}. Hãy ước lượng số bit 1 trong $k = 10$ bit gần nhất, và cập nhật danh sách bucket nếu bit mới tại $t+1$ là \texttt{1} (giả sử $N = 24$).
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Phần (a) --- AMS}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Tần suất thực: $m_a=5, m_b=4, m_c=3, m_d=3 \implies F_2 = 5^2 + 4^2 + 3^2 + 3^2 = 25+16+9+9 = 59$.
+\item Biến $X_1$ tại vị trí 3: phần tử \texttt{c}, xuất hiện tại các vị trí $\{3, 7, 12\} \implies v_1 = 3 \implies \hat{F}_{2,1} = 15(2\cdot 3 - 1) = 75$.
+\item Biến $X_2$ tại vị trí 8: phần tử \texttt{d}, xuất hiện tại $\{8, 11\}$ (bỏ vị trí 5 đứng trước 8!) $\implies v_2 = 2 \implies \hat{F}_{2,2} = 15(2\cdot 2 - 1) = 45$.
+\item Biến $X_3$ tại vị trí 13: phần tử \texttt{a}, xuất hiện tại $\{13, 14\} \implies v_3 = 2 \implies \hat{F}_{2,3} = 15(2\cdot 2 - 1) = 45$.
+\item Trung bình 3 ước lượng: $(75 + 45 + 45)/3 = 55$ (rất gần $59$).
+\end{itemize}
+
+\item \textbf{Phần (b) --- DGIM}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Truy vấn $k = 10$ bit gần nhất (gồm các timestamp từ $t-9$ đến $t$): các bucket có timestamp $\ge t-9$ là \texttt{(4, t-8), (2, t-4), (1, t-2), (1, t-1)}. Bucket cũ nhất là \texttt{(4, t-8)} bị cắt biên nên chỉ lấy một nửa: $\widehat{C}_{10} = 1 + 1 + 2 + \frac{4}{2} = 6$.
+\item Khi bit \texttt{1} mới đến tại $t' = t+1$: bucket cũ nhất \texttt{(8, t-15)} có độ tuổi $(t+1)-(t-15) = 16 < 24$ nên chưa hết hạn. Thêm bucket mới \texttt{(1, t+1)} $\to$ xuất hiện 3 bucket cỡ 1: \texttt{(1, t-2), (1, t-1), (1, t+1)}. Gộp 2 bucket cỡ 1 cũ nhất thành \texttt{(2, t-1)} (giữ timestamp của cái mới hơn là $t-1$). Lúc này có 2 bucket cỡ 2 (\texttt{(2, t-4)} và \texttt{(2, t-1)}) --- hợp lệ nên dừng!
+\end{itemize}
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} (a) $F_2 = 59$, ước lượng AMS $= 55$. (b) $\widehat{C}_{10} = 6$; dãy bucket mới: \texttt{(8, t-15), (4, t-12), (4, t-8), (2, t-4), (2, t-1), (1, t+1)}.
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Bloom Filter: \textbf{'1 GB = 8 tỷ BIT'} (đừng quên nhân 8!), \textbf{'0 False Negative, chỉ có False Positive'}.
+\item DGIM gộp bucket: \textbf{'Quá 2 thì gộp 2 CŨ NHẤT, giữ timestamp của thằng MỚI HƠN trong cặp gộp'}.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Trong Bloom Filter, quên đổi Gigabyte/Megabyte sang \textbf{bit} (sai lệch hệ số 8 lần!).
+\item Trong Flajolet-Martin, chọn hàm băm như $h(x) = (2x+1) \bmod 32$ luôn ra số lẻ (đuôi 0 luôn bằng 0) hoặc $4x \bmod 32$ luôn chia hết cho 4 (đuôi luôn $\ge 2$) $\to$ phải chọn $a$ lẻ!
+\item Trong AMS, đếm nhầm cả các lần xuất hiện TRƯỚC vị trí được chọn (sai bản chất công thức không chệch!).
+\item Trong DGIM, gộp nhầm 2 bucket mới nhất thay vì 2 bucket cũ nhất, hoặc giữ nhầm timestamp cũ hơn khi gộp.
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 4: Phân tích liên kết: PageRank (Taxation, Dead Ends, Spider Traps), Topic-Specific \& HITS}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Chương 5 --- Link Analysis}\par
+\textbf{1. Nhận diện dạng bài:} Đề bài cho đồ thị có hướng $3\text{--}6$ đỉnh, yêu cầu: lập ma trận chuyển $M$, tính vài vòng lặp Power Iteration hoặc giải nghiệm hội tụ PageRank (có/không Taxation $\beta$), xử lý Dead End / Spider Trap, tính Topic-Specific PageRank / TrustRank / Spam Mass, hoặc chạy 2 vòng lặp HITS tính vector Hub $\mathbf{h}$ và Authority $\mathbf{a}$.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{PageRank có Taxation}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{r}^{(t+1)} = \beta M \mathbf{r}^{(t)} + (1 - \beta)\frac{\mathbf{e}}{n}, \qquad \text{Topic-Specific: } \mathbf{r}^{(t+1)} = \beta M \mathbf{r}^{(t)} + (1 - \beta)\frac{\mathbf{e}_S}{|S|} $
+\end{adjustbox}\end{center}
+
+{\small Cột j của M ứng với các cạnh RA từ nút j: M\_ij = 1/d\_out(j).}
+\end{formulabox}
+\begin{formulabox}[{Spam Farm \& Spam Mass}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle y = \frac{x}{1 - \beta^2} + \frac{\beta}{1+\beta}\frac{m}{n}, \qquad \text{SpamMass}(p) = \frac{r_p - t_p}{r_p} $
+\end{adjustbox}\end{center}
+
+{\small r\_p: PageRank thường; t\_p: TrustRank.}
+\end{formulabox}
+\begin{formulabox}[{Thuật toán HITS (Hubs \& Authorities)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \mathbf{a} = L^T \mathbf{h} \;(\text{chuẩn hóa max}=1), \qquad \mathbf{h} = L \mathbf{a} \;(\text{chuẩn hóa max}=1) $
+\end{adjustbox}\end{center}
+
+{\small L\_ij = 1 nếu i $\to$ j (ngược hàng/cột với M của PageRank!).}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Lập đúng ma trận (Chú ý chiều mũi tên!):} \textbf{PageRank}: cột $j$ ghi các cạnh \textbf{đi ra từ $j$} ($M_{ij} = 1/d_{\text{out}}(j)$ nếu $j \to i$), kiểm tra tổng mỗi cột $= 1$ (trừ cột Dead End $= 0$). \textbf{HITS}: hàng $i$ ghi các cạnh \textbf{đi ra từ $i$} ($L_{ij} = 1$ nếu $i \to j$).
+\item \textbf{Bước 2: Kiểm tra Dead Ends \& Spider Traps:} Cột toàn 0 là Dead End; nhóm đỉnh không có cạnh ra ngoài nhóm là Spider Trap. Nếu đề yêu cầu loại đệ quy Dead Ends: xóa dần các nút bậc ra 0, tính PageRank phần lõi rồi khôi phục theo thứ tự ngược lại.
+\item \textbf{Bước 3: Thực hiện Power Iteration hoặc giải hệ tuyến tính:} Nếu đề hỏi 2--3 bước lặp: khởi tạo $\mathbf{r}^{(0)} = [1/n, \dots, 1/n]^T$ và nhân từng bước. Nếu đề hỏi nghiệm giới hạn (limit) cho đồ thị nhỏ ($n \le 5$): giải thẳng hệ phương trình $\mathbf{r} = \beta M \mathbf{r} + (1-\beta)\mathbf{e}/n$ (với $\beta=1$ nhớ kèm điều kiện $\sum r_i = 1$).
+\item \textbf{Bước 4: Tính HITS (nếu yêu cầu):} Khởi tạo $\mathbf{h}^{(0)} = [1, \dots, 1]^T$. Mỗi vòng: tính $\mathbf{a} = L^T \mathbf{h}$, chia toàn bộ cho $\max(a_i)$; sau đó dùng $\mathbf{a}$ mới tính $\mathbf{h} = L \mathbf{a}$, chia toàn bộ cho $\max(h_i)$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Lập ma trận $M$ (hoặc $L, L^T$)}: Ghi rõ thứ tự đỉnh hàng/cột.
+\item \textbf{Viết phương trình cập nhật}: Thay số $\beta, n, S$ tường minh.
+\item \textbf{Tính từng bước lặp hoặc giải hệ nghiệm giới hạn}: Kiểm tra tổng xác suất $= 1$ (nếu không có dead end).
+\item \textbf{Kết luận xếp hạng}: Sắp xếp các trang từ quan trọng nhất xuống thấp nhất.
+\end{enumerate}
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 4.1: PageRank với Spider Trap và Taxation $\beta = 0.8$ (MMDS Example 5.6)}]
+\textbf{Đề bài:} Cho đồ thị 4 đỉnh $A, B, C, D$ với các cạnh: $A \to \{B, C, D\}$, $B \to \{A, D\}$, $C \to \{C\}$ (spider trap 1 nút), $D \to \{B, C\}$. Tính vector PageRank giới hạn với $\beta = 0.8$.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Lập ma trận chuyển $M$ theo thứ tự $A, B, C, D$)}:
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle M = \begin{bmatrix} 0 & 1/2 & 0 & 0 \\ 1/3 & 0 & 0 & 1/2 \\ 1/3 & 0 & 1 & 1/2 \\ 1/3 & 1/2 & 0 & 0 \end{bmatrix} $
+\end{adjustbox}\end{center}
+
+
+\item \textbf{Bước 2 (Viết hệ phương trình cố định $\mathbf{r} = 0.8 M \mathbf{r} + 0.05 \mathbf{e}$)}: Vì $(1-0.8)/4 = 1/20 = 0.05$:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item $r_A = \frac{2}{5} r_B + \frac{1}{20}$
+\item $r_B = \frac{4}{15} r_A + \frac{2}{5} r_D + \frac{1}{20}$
+\item $r_C = \frac{4}{15} r_A + \frac{4}{5} r_C + \frac{2}{5} r_D + \frac{1}{20}$
+\item $r_D = \frac{4}{15} r_A + \frac{2}{5} r_B + \frac{1}{20}$.
+\end{itemize}
+
+\item \textbf{Bước 3 (Giải hệ nhanh bằng đối xứng)}: Trừ phương trình $r_B$ và $r_D$: $r_B - r_D = \frac{2}{5}(r_D - r_B) \implies r_B = r_D$. Thay vào phương trình $r_B$: $r_B = \frac{4}{15}r_A + \frac{2}{5}r_B + \frac{1}{20} \implies \frac{3}{5}r_B = \frac{4}{15}r_A + \frac{1}{20}$. \\
+Thay $r_A = \frac{2}{5}r_B + \frac{1}{20}$ vào:
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \frac{3}{5}r_B = \frac{4}{15}\left(\frac{2}{5}r_B + \frac{1}{20}\right) + \frac{1}{20} = \frac{8}{75}r_B + \frac{1}{75} + \frac{1}{20} = \frac{8}{75}r_B + \frac{19}{300} $
+\end{adjustbox}\end{center}
+
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \implies \frac{37}{75}r_B = \frac{19}{300} \implies r_B = r_D = \frac{19}{148} $
+\end{adjustbox}\end{center}
+
+Suy ra $r_A = \frac{2}{5}\cdot\frac{19}{148} + \frac{1}{20} = \frac{15}{148}$, và $r_C = 1 - r_A - r_B - r_D = 1 - \frac{15+19+19}{148} = \frac{95}{148}$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Vector PageRank hội tụ là $\mathbf{r} = \left[\frac{15}{148},\; \frac{19}{148},\; \frac{95}{148},\; \frac{19}{148}\right]^T \approx [0.101,\; 0.128,\; 0.642,\; 0.128]^T$. Dù $C$ là spider trap, Taxation giúp các trang khác không bị hút về 0.
+\end{examplebox}
+\begin{examplebox}[{Ví dụ 4.2: Tính 1 vòng lặp đầu của thuật toán HITS (MMDS Example 5.15)}]
+\textbf{Đề bài:} Cho đồ thị 5 đỉnh $A, B, C, D, E$ với cạnh $A \to \{B, C, D\}$, $B \to \{A, D\}$, $C \to \{E\}$, $D \to \{B, C\}$, $E$ là dead end. Khởi tạo $\mathbf{h}^{(0)} = [1, 1, 1, 1, 1]^T$. Tính $\mathbf{a}^{(1)}$ và $\mathbf{h}^{(1)}$ theo chuẩn hóa chia cho phần tử lớn nhất.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Lập $L$ và $L^T$)}: Hàng $A=[0,1,1,1,0]$, $B=[1,0,0,1,0]$, $C=[0,0,0,0,1]$, $D=[0,1,1,0,0]$, $E=[0,0,0,0,0]$.
+
+
+\item \textbf{Bước 2 (Tính Authority $\mathbf{a}^{(1)}$)}: $L^T \mathbf{h}^{(0)}$ chính là vector \textbf{bậc vào (in-degree)} của từng nút: $A:1 (\text{từ } B),\; B:2 (A,D),\; C:2 (A,D),\; D:2 (A,B),\; E:1 (C) \implies L^T \mathbf{h}^{(0)} = [1, 2, 2, 2, 1]^T$. \\
+Chia cho $\max = 2 \implies \mathbf{a}^{(1)} = [1/2,\; 1,\; 1,\; 1,\; 1/2]^T$.
+
+
+\item \textbf{Bước 3 (Tính Hub $\mathbf{h}^{(1)}$)}: Nhân $L \mathbf{a}^{(1)}$ (tổng authority các nút mà đỉnh đó trỏ tới):
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item $A$: $a_B + a_C + a_D = 1 + 1 + 1 = 3$
+\item $B$: $a_A + a_D = 1/2 + 1 = 3/2$
+\item $C$: $a_E = 1/2$
+\item $D$: $a_B + a_C = 1 + 1 = 2$
+\item $E$: $0$.
+\end{itemize}
+Chia cho $\max = 3 \implies \mathbf{h}^{(1)} = [1,\; 1/2,\; 1/6,\; 2/3,\; 0]^T$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Sau vòng 1: $\mathbf{a}^{(1)} = [0.5, 1, 1, 1, 0.5]^T$ và $\mathbf{h}^{(1)} = [1, 0.5, 0.167, 0.667, 0]^T$.
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhớ chiều ma trận: \textbf{PageRank $M$ = 'cột đi ra, hàng đi vào'} (column-stochastic); \textbf{HITS $L$ = 'hàng đi ra, cột đi vào'} (ma trận kề chuẩn).
+\item HITS: \textbf{'H trước L, A trước $L^T$'} ($h = La$, $a = L^T h$).
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Viết ngược ma trận chuyển $M$ (lấy hàng-ngẫu-nhiên thay vì cột-ngẫu-nhiên) khiến kết quả sai hoàn toàn!
+\item Trong Topic-Specific PageRank, chia $(1-\beta)$ cho tổng số nút $n$ thay vì chia cho $|S|$ (số nút trong tập teleport $S$).
+\item Trong HITS, dùng vector $\mathbf{h}^{(0)}$ cũ để tính $\mathbf{h}^{(1)}$ hoặc quên bước chuẩn hóa ngay sau khi tính $\mathbf{a}$.
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 5: Tập phổ biến \& Luật kết hợp: A-Priori, PCY, Multistage, SON \& Toivonen}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trọng tâm thi} · Liên quan: Chương 6 --- Frequent Itemsets}\par
+\textbf{1. Nhận diện dạng bài:} Đề bài cho danh sách giỏ hàng (baskets), ngưỡng hỗ trợ $s$, hàm băm cặp $h(i, j)$ (PCY/Multistage/Multihash), yêu cầu tìm tập phổ biến, tính Confidence/Interest/Lift, xác định các cặp ứng viên ở Pass 2 của PCY, tính bộ nhớ RAM Triangular vs Triples, hoặc tìm Negative Border cho Toivonen.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Confidence, Interest \& Lift}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{conf}(I\to j)=\frac{\text{supp}(I\cup\{j\})}{\text{supp}(I)}, \quad \text{Interest}=\text{conf}-\Pr[j], \quad \text{Lift}=\frac{\text{conf}}{\Pr[j]} $
+\end{adjustbox}\end{center}
+
+{\small Interest $\in$ [-1, 1]; Lift > 1 tương quan dương.}
+\end{formulabox}
+\begin{formulabox}[{Chỉ số Ma trận tam giác (1 $\le$ i < j $\le$ n)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle k = (i - 1)\left(n - \frac{i}{2}\right) + j - i, \qquad \text{Bytes}_{\text{Tri}} = 2n^2 $
+\end{adjustbox}\end{center}
+
+{\small 4 byte/cặp; Triples (12 byte/cặp) tốt hơn khi < 1/3 cặp xuất hiện.}
+\end{formulabox}
+\begin{formulabox}[{Điều kiện cặp ứng viên PCY ở Pass 2}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \{i, j\} \in C_2 \iff (i \in L_1) \land (j \in L_1) \land (\text{Bitmap}[h(i, j)] = 1) $
+\end{adjustbox}\end{center}
+
+{\small Multistage Pass 3 phải thỏa CẢ Bitmap 1 VÀ Bitmap 2.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Pass 1 --- Đếm đơn \& Băm cặp):} Duyệt từng giỏ hàng: cộng 1 cho mỗi item, đồng thời sinh mọi cặp $\{i, j\}$ ($i < j$) trong giỏ, tính $h(i, j)$ và cộng 1 vào bộ đếm của bucket tương ứng.
+\item \textbf{Bước 2 (Giữa Pass 1 và Pass 2):} Lọc $L_1 = \{i \mid \text{count}(i) \ge s\}$. Chuyển bảng đếm bucket thành \textbf{Bitmap} (\texttt{1} nếu $\text{bucket\_count} \ge s$, ngược lại \texttt{0}).
+\item \textbf{Bước 3 (Pass 2 --- Xác định ứng viên $C_2$ \& $L_2$):} Kiểm tra mọi cặp tạo từ $L_1$: chỉ giữ cặp nào có $\text{Bitmap}[h(i,j)] = 1$ làm ứng viên $C_2$. Đếm hỗ trợ của các cặp trong $C_2$ để thu $L_2$.
+\item \textbf{Bước 4 (Negative Border cho Toivonen nếu có):} Liệt kê tất cả tập $T$ KHÔNG phổ biến trong mẫu sao cho \textbf{mọi tập con thu được bằng cách bỏ đúng 1 phần tử khỏi $T$ đều phổ biến} trong mẫu (lưu ý: các item đơn không phổ biến luôn nằm trong $N^-$ vì tập con $\emptyset$ phổ biến!).
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Bảng đếm Pass 1}: Liệt kê support từng item ($\Rightarrow L_1$) và bảng băm từng bucket ($\Rightarrow$ Bitmap).
+\item \textbf{Danh sách ứng viên Pass 2}: Ghi rõ từng cặp từ $L_1$, bucket băm vào, trạng thái bitmap $\to$ kết luận $C_2$.
+\item \textbf{Tập phổ biến \& Luật kết hợp}: Xuất $L_2, L_3$ và tính Support/Confidence/Interest theo đúng công thức.
+\end{enumerate}
+
+\end{notebox}
+\begin{examplebox}[{Ví dụ 5.1: Chạy thuật toán PCY hoàn chỉnh (MMDS Exercise 6.3.1)}]
+\textbf{Đề bài:} Cho 12 giỏ hàng gồm 6 mặt hàng $\{1..6\}$: \texttt{\{1,2,3\}, \{2,3,4\}, \{3,4,5\}, \{4,5,6\}, \{1,3,5\}, \{2,4,6\}, \{1,3,4\}, \{2,4,5\}, \{3,5,6\}, \{1,2,4\}, \{2,3,5\}, \{3,4,6\}}. Ngưỡng hỗ trợ $s = 4$. Dùng PCY với bảng băm 11 buckets, hàm $h(i,j) = (i \times j) \bmod 11$. Xác định $L_1$, các bucket phổ biến, tập ứng viên $C_2$ của PCY và tập cặp phổ biến $L_2$.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Đếm item đơn trong Pass 1)}: \texttt{1:4, 2:6, 3:8, 4:8, 5:6, 6:4}. Vì tất cả $\ge 4$ nên cả 6 item đều phổ biến: $L_1 = \{1, 2, 3, 4, 5, 6\}$ (A-Priori sẽ phải đếm toàn bộ $\binom{6}{2} = 15$ cặp ở Pass 2).
+
+
+\item \textbf{Bước 2 (Đếm các cặp \& tổng vào 11 bucket của $h(i,j) = i\cdot j \bmod 11$)}:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Số lần xuất hiện thực các cặp: \texttt{\{1,2\}:2, \{1,3\}:3, \{1,4\}:2, \{1,5\}:1, \{1,6\}:0, \{2,3\}:3, \{2,4\}:4, \{2,5\}:2, \{2,6\}:1, \{3,4\}:4, \{3,5\}:4, \{3,6\}:2, \{4,5\}:3, \{4,6\}:3, \{5,6\}:2} (tổng 36 lần cặp từ 12 giỏ $\times 3$ cặp).
+\item Phân bổ vào bucket:
+\item Bucket \texttt{0}: 0
+\item Bucket \texttt{1}: \texttt{\{3,4\}}(4) + \texttt{\{2,6\}}(1) = \textbf{5} ($\ge 4$, bit=1)
+\item Bucket \texttt{2}: \texttt{\{1,2\}}(2) + \texttt{\{4,6\}}(3) = \textbf{5} ($\ge 4$, bit=1)
+\item Bucket \texttt{3}: \texttt{\{1,3\}}(3) = 3 (bit=0)
+\item Bucket \texttt{4}: \texttt{\{1,4\}}(2) + \texttt{\{3,5\}}(4) = \textbf{6} ($\ge 4$, bit=1)
+\item Bucket \texttt{5}: \texttt{\{1,5\}}(1) = 1 (bit=0)
+\item Bucket \texttt{6}: \texttt{\{2,3\}}(3) + \texttt{\{1,6\}}(0) = 3 (bit=0)
+\item Bucket \texttt{7}: \texttt{\{3,6\}}(2) = 2 (bit=0)
+\item Bucket \texttt{8}: \texttt{\{2,4\}}(4) + \texttt{\{5,6\}}(2) = \textbf{6} ($\ge 4$, bit=1)
+\item Bucket \texttt{9}: \texttt{\{4,5\}}(3) = 3 (bit=0)
+\item Bucket \texttt{10}: \texttt{\{2,5\}}(2) = 2 (bit=0).
+\end{itemize}
+
+\item \textbf{Bước 3 (Bitmap \& Cặp ứng viên $C_2$ của PCY)}: Các bucket phổ biến là $\{1, 2, 4, 8\}$, Bitmap $= [0,1,1,0,1,0,0,0,1,0,0]$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item Chỉ \textbf{8 cặp} băm vào $\{1,2,4,8\}$ được đếm ở Pass 2: \texttt{\{1,2\}, \{1,4\}, \{2,4\}, \{2,6\}, \{3,4\}, \{3,5\}, \{4,6\}, \{5,6\}} (PCY loại bỏ được 7/15 cặp!).
+\item Lọc các cặp có support $\ge 4$ thu được $L_2 = \{\{2,4\}, \{3,4\}, \{3,5\}\}$.
+\end{itemize}
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Buckets phổ biến: $\{1, 2, 4, 8\}$; 8 cặp ứng viên PCY ở Pass 2: \texttt{\{1,2\}, \{1,4\}, \{2,4\}, \{2,6\}, \{3,4\}, \{3,5\}, \{4,6\}, \{5,6\}}; Tập cặp phổ biến $L_2 = \{\{2,4\}, \{3,4\}, \{3,5\}\}$.
+\end{examplebox}
+\begin{examplebox}[{Ví dụ 5.2: Tìm Negative Border trong thuật toán Toivonen (MMDS Example 6.11)}]
+\textbf{Đề bài:} Với tập mặt hàng $\{A, B, C, D, E\}$, giả sử các tập phổ biến trong mẫu là $\{A\}, \{B\}, \{C\}, \{D\}, \{B, C\}, \{C, D\}$ (và $\emptyset$). Hãy xác định Negative Border $N^-$.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1 (Cỡ 1)}: Chỉ \texttt{\{E\}} không phổ biến trong mẫu; tập con trực tiếp duy nhất của nó là $\emptyset$ (phổ biến) $\implies \{E\} \in N^-$.
+
+
+\item \textbf{Bước 2 (Cỡ 2)}: Xét các cặp không phổ biến trong mẫu mà cả 2 phần tử đều phổ biến (không chứa \texttt{E}): đó là \texttt{\{A,B\}, \{A,C\}, \{A,D\}, \{B,D\}}. Cả 4 cặp đều có mọi tập con trực tiếp phổ biến $\implies \{A,B\}, \{A,C\}, \{A,D\}, \{B,D\} \in N^-$. Các cặp chứa \texttt{E} không vào $N^-$ vì \texttt{\{E\}} không phổ biến.
+
+
+\item \textbf{Bước 3 (Cỡ 3 trở lên)}: Bất kỳ bộ ba nào (như \texttt{\{B,C,D\}}) đều chứa ít nhất 1 cặp không phổ biến (\texttt{\{B,D\}}), nên không có tập cỡ $\ge 3$ nào nằm trong $N^-$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Negative Border $N^- = \{\{E\},\; \{A,B\},\; \{A,C\},\; \{A,D\},\; \{B,D\}\}$.
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item So sánh 3 thuật toán cải tiến: \textbf{PCY} = 1 bảng băm Pass 1; \textbf{Multistage} = thêm Pass giữa (3 passes); \textbf{Multihash} = nhiều bảng băm song song trong Pass 1 (2 passes).
+\item Triangular vs Triples: \textbf{'4 byte vs 12 byte $\implies$ ngưỡng $1/3$'}; PCY dùng Triples phải lọc được \textbf{$\ge 2/3$} cặp!
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Trong Multistage Pass 3, quên kiểm tra Bitmap 1 (nghĩ rằng không qua Bitmap 1 thì không băm vào bảng 2 --- SAI! Cặp không băm vào bảng 2 vẫn có thể tình cờ rơi vào 1 bucket phổ biến của bảng 2 do các cặp khác tạo nên!).
+\item Trong PCY, nhầm rằng chỉ băm các cặp gồm 2 item phổ biến ở Pass 1 (SAI! Ở Pass 1 chưa biết item nào phổ biến nên phải băm TẤT CẢ các cặp xuất hiện trong giỏ hàng!).
+\item Trong Toivonen, quên đưa các item đơn không phổ biến vào Negative Border.
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 6: Phân cụm: K-Means, BFR, phân cấp}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trung bình} · Liên quan: Chương 7}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho tập điểm và yêu cầu chia cụm, tính tâm cụm mới, hoặc phân loại điểm vào DS/CS/RS của BFR.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Khoảng cách Euclid}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle d(x,y)=\sqrt{\sum_i (x_i-y_i)^2} $
+\end{adjustbox}\end{center}
+
+{\small Dùng cho K-Means và phân cụm phân cấp.}
+\end{formulabox}
+\begin{formulabox}[{Mahalanobis chuẩn hóa (BFR)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle d(x,c)=\sqrt{\sum_i \left(\frac{x_i-c_i}{\sigma_i}\right)^2} $
+\end{adjustbox}\end{center}
+
+{\small Gán điểm vào cụm nếu khoảng cách nhỏ hơn ngưỡng (thường $2\sqrt d$).}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Chọn tâm khởi tạo:} K-Means: chọn $k$ điểm xa nhau nhất hoặc điểm đề cho.
+\item \textbf{Bước 2: Gán điểm:} Gán mỗi điểm vào tâm gần nhất, ghi rõ bảng khoảng cách.
+\item \textbf{Bước 3: Cập nhật tâm:} Tâm mới = trung bình tọa độ các điểm trong cụm. Lặp đến khi không đổi.
+\item \textbf{Bước 4: BFR:} Lưu $N$, SUM, SUMSQ cho mỗi cụm. Tâm = SUM/N, phương sai = SUMSQ/N - (SUM/N)$^2$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Lập bảng khoảng cách từng điểm tới từng tâm, ghi cụm được chọn, rồi tính tâm mới. Kết luận khi tâm hội tụ.
+
+
+\end{notebox}
+\begin{examplebox}[{K-Means 1 chiều}]
+\textbf{Đề bài:} Điểm: 1, 2, 9, 10, 20. $k=2$, tâm ban đầu $c_1=1$, $c_2=20$.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{Vòng 1}: 1, 2, 9, 10 gần $c_1=1$ hơn? $|9-1|=8<|9-20|=11$ nên 9 thuộc cụm 1; $|10-1|=9<10$ nên 10 thuộc cụm 1. Cụm 1 = \{1,2,9,10\}, cụm 2 = \{20\}.
+
+
+\item \textbf{Tâm mới}: $c_1=(1+2+9+10)/4=5.5$, $c_2=20$.
+
+
+\item \textbf{Vòng 2}: 9 $\to$ $|9-5.5|=3.5<11$ cụm 1; 10 $\to$ 4.5 < 10 cụm 1. Không đổi nên dừng.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Cụm 1 = \{1,2,9,10\} tâm 5,5; Cụm 2 = \{20\} tâm 20.
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item BFR chỉ cần 3 con số cho mỗi cụm: \textbf{N, SUM, SUMSQ}.
+\item DS = đã nén, CS = cụm nhỏ tạm, RS = điểm lẻ giữ nguyên.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Quên cập nhật tâm sau mỗi vòng.
+\item K-Means nhạy với tâm khởi tạo, kết quả có thể khác nhau.
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 7: Quảng cáo trực tuyến: Greedy và BALANCE}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Trung bình} · Liên quan: Chương 8}\par
+\textbf{1. Nhận diện dạng bài:} Đề cho người mua có ngân sách, các từ khóa họ thầu, chuỗi truy vấn đến lần lượt, yêu cầu phân bổ theo Greedy hoặc BALANCE và tính tỉ lệ cạnh tranh.
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{Tỉ lệ cạnh tranh}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{CR}=\min_{\text{input}}\frac{|M_{alg}|}{|M_{opt}|} $
+\end{adjustbox}\end{center}
+
+{\small Greedy: 1/2. BALANCE (2 người mua): 3/4. BALANCE tổng quát: $1-1/e\approx 0.63$.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Xác định ngân sách còn lại:} Lập bảng ngân sách từng người mua.
+\item \textbf{Bước 2: Xử lý từng truy vấn:} Greedy chọn tùy ý người đã thầu. BALANCE chọn người còn nhiều ngân sách nhất.
+\item \textbf{Bước 3: So sánh với tối ưu:} Tính $|M_{opt}|$ và tỉ lệ $|M_{alg}|/|M_{opt}|$.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Vẽ đồ thị hai phía người mua -- từ khóa, lập bảng theo từng truy vấn (ai thắng, ngân sách còn lại).
+
+
+\end{notebox}
+\begin{examplebox}[{BALANCE với hai người mua}]
+\textbf{Đề bài:} A thầu x, y; B thầu x. Mỗi người có ngân sách 2. Truy vấn: x, x, y, y.
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item \textbf{x}: A, B cùng 2 $\to$ chọn tùy ý, giả sử A (A còn 1).
+
+
+\item \textbf{x}: B còn 2 > A còn 1 $\to$ chọn B (B còn 1).
+
+
+\item \textbf{y}: chỉ A thầu, A còn 1 $\to$ thắng (A còn 0).
+
+
+\item \textbf{y}: A hết ngân sách, không ai thầu $\to$ mất.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} BALANCE đạt 3 truy vấn; tối ưu đạt 4 (x$\to$B, x$\to$B, y$\to$A, y$\to$A), tỉ lệ 3/4.
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item \textbf{BALANCE = ưu tiên người còn nhiều tiền nhất}.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Nhầm tỉ lệ Greedy (1/2) với BALANCE (3/4 hoặc 1-1/e).
+\end{itemize}\end{warnbox}
+\needspace{6\baselineskip}\section{Dạng 8: Giảm chiều SVD, UV-decomposition và Girvan-Newman}
+{\small\sffamily\color{ColMuted}Mức độ: \textbf{Nâng cao} · Liên quan: Chương 9, 10, 11}\par
+\textbf{1. Nhận diện dạng bài:} Đề yêu cầu tính năng lượng SVD, RMSE của phân rã UV, hoặc tính độ trung gian cạnh (betweenness).
+
+
+\textbf{2. Công thức cốt lõi:}
+\begin{formulabox}[{SVD}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle M=U\Sigma V^T $
+\end{adjustbox}\end{center}
+
+{\small Giữ $k$ giá trị suy biến lớn nhất. Năng lượng = $\sum\sigma_i^2$.}
+\end{formulabox}
+\begin{formulabox}[{RMSE}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{RMSE}=\sqrt{\frac{1}{|S|}\sum_{(i,j)\in S}(m_{ij}-(UV)_{ij})^2} $
+\end{adjustbox}\end{center}
+
+{\small Chỉ tính trên các ô đã biết.}
+\end{formulabox}
+\begin{formulabox}[{Laplacian}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle L=D-A $
+\end{adjustbox}\end{center}
+
+{\small Vector riêng thứ hai nhỏ nhất (vector Fiedler) dùng để chia đồ thị.}
+\end{formulabox}
+\textbf{3. Quy trình giải từng bước:}
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
+\item \textbf{Bước 1: Xác định bài toán:} SVD: tính tổng $\sigma_i^2$. UV: tính $UV$ rồi sai số từng ô.
+\item \textbf{Bước 2: Thay số:} Giữ năng lượng $\ge$ 90\% khi chọn $k$.
+\item \textbf{Bước 3: Girvan-Newman:} BFS từ mỗi nút, chia lượng đường đi ngắn nhất, cộng dồn lên cạnh, chia đôi kết quả cuối.
+\end{enumerate}
+\begin{notebox}[{4. Mẫu trình bày chuẩn ăn điểm tối đa}]
+Viết công thức, thay số từng ô, kết luận bằng số liệu.
+
+
+\end{notebox}
+\begin{examplebox}[{Năng lượng SVD}]
+\textbf{Đề bài:} Giá trị suy biến: 12, 9, 1. Giữ $k=2$ thì giữ bao nhiêu năng lượng?
+
+
+\textbf{Lời giải chi tiết:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+\item Tổng năng lượng: $144+81+1=226$.
+
+
+\item Năng lượng giữ lại: $144+81=225$.
+
+
+\item Tỉ lệ: $225/226\approx 99.6\%$.
+
+
+\end{itemize}
+\par\vspace{2pt}\textbf{\color{CurrentAccent}Kết luận:} Giữ khoảng 99,6\% năng lượng.
+\end{examplebox}
+\begin{tipbox}[{Mẹo nhớ nhanh}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Năng lượng = \textbf{bình phương} giá trị suy biến.
+\end{itemize}\end{tipbox}
+\begin{warnbox}[{Bẫy hay mất điểm}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+\item Quên bình phương $\sigma_i$.
+\item Tính RMSE cả ô trống.
+\end{itemize}\end{warnbox}
+\chapter{Cheat Sheet Công thức \& Sơ đồ quyết định}
+\section{Tìm tương tự và luồng dữ liệu}
+\begin{formulabox}[{Xác suất LSH}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle p=1-(1-s^r)^b $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Tính xác suất một cặp thành ứng viên. · \textbf{Mẹo:} Ngưỡng $t\approx(1/b)^{1/r}$.}
+\end{formulabox}
+\begin{formulabox}[{Bloom filter}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle P_{FP}\approx(1-e^{-km/n})^k $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Ước lượng dương tính giả. · \textbf{Mẹo:} $k^*=\frac nm\ln2$.}
+\end{formulabox}
+\begin{formulabox}[{Flajolet-Martin}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat D=2^R $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Ước lượng số phần tử khác nhau. · \textbf{Mẹo:} $R$ là số đuôi 0 dài nhất.}
+\end{formulabox}
+\begin{formulabox}[{AMS bậc hai}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \hat F_2=n(2c-1) $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Ước lượng moment bậc hai. · \textbf{Mẹo:} $c$ là số lần xuất hiện từ vị trí chọn.}
+\end{formulabox}
+\section{Liên kết, luật kết hợp, khuyến nghị}
+\begin{formulabox}[{PageRank có taxation}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle r=\beta Mr+\frac{1-\beta}{n}\mathbf 1 $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Xử lý dead end và spider trap. · \textbf{Mẹo:} Thường $\beta=0.85$.}
+\end{formulabox}
+\begin{formulabox}[{Confidence \& Lift}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{conf}(A\to B)=\frac{\text{supp}(A\cup B)}{\text{supp}(A)}, \quad \text{Lift}=\frac{\text{conf}(A\to B)}{P(B)} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Đánh giá luật kết hợp. · \textbf{Mẹo:} Lift > 1: tương quan dương.}
+\end{formulabox}
+\begin{formulabox}[{SVD}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle M=U\Sigma V^T $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Giảm chiều. · \textbf{Mẹo:} Năng lượng là tổng $\sigma^2$.}
+\end{formulabox}
+\begin{formulabox}[{UV-Decomposition RMSE}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{RMSE}=\sqrt{\frac{1}{|S|}\sum_{(i,j)\in S}(m_{ij}-(UV)_{ij})^2} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Đánh giá hệ khuyến nghị ma trận. · \textbf{Mẹo:} Chỉ tính trên các ô đã biết $S$.}
+\end{formulabox}
+\section{MapReduce, Phân cụm, Quảng cáo \& Đồ thị}
+\begin{formulabox}[{Chi phí truyền thông MapReduce}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{Comm Cost} = \sum_{\text{mapper}} |\text{output}| $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Đánh giá hiệu năng Join / Matrix Multiply. · \textbf{Mẹo:} Combiner giảm dữ liệu qua mạng.}
+\end{formulabox}
+\begin{formulabox}[{BFR Mahalanobis chuẩn hóa}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle d(x,c)=\sqrt{\sum_{i=1}^d \left(\frac{x_i-c_i}{\sigma_i}\right)^2} $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Phân cụm streaming không gian lớn. · \textbf{Mẹo:} Lưu $(N,\text{SUM},\text{SUMSQ})$: $2d+1$ số.}
+\end{formulabox}
+\begin{formulabox}[{Tỉ lệ cạnh tranh (Online Ads)}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle \text{CR}_{\text{Greedy}}=\frac{1}{2}, \quad \text{CR}_{\text{BALANCE}}=1-\frac{1}{e}\approx 0.632 $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Phân tích khớp hai phía trực tuyến. · \textbf{Mẹo:} 2 người mua BALANCE đạt $3/4$.}
+\end{formulabox}
+\begin{formulabox}[{Laplacian đồ thị \& Girvan-Newman}]
+\begin{center}\begin{adjustbox}{max width=\linewidth}
+$\displaystyle L = D - A, \qquad \text{Modularity } Q=\frac{1}{2m}\sum_{ij}\left(A_{ij}-\frac{k_ik_j}{2m}\right)\delta(c_i,c_j) $
+\end{adjustbox}\end{center}
+
+{\small \textbf{Khi nào dùng:} Phát hiện cộng đồng mạng xã hội. · \textbf{Mẹo:} Vector riêng nhỏ thứ 2 (Fiedler).}
+\end{formulabox}
+\section{Bài toán Big Data nào dùng thuật toán nào}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.3505\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2212\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.3883\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Bài toán} & {\sffamily\bfseries Thuật toán} & {\sffamily\bfseries Lý do} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Tìm văn bản gần trùng lặp & Shingling + MinHash + LSH & Tránh so sánh mọi cặp \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Kiểm tra phần tử thuộc tập & Bloom filter & Tiết kiệm bộ nhớ, không âm tính giả \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Đếm phần tử khác nhau trong luồng & Flajolet-Martin & Bộ nhớ $O(\log n)$ \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Đếm bit 1 trong cửa sổ & DGIM & Sai số tối đa 50\% \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Xếp hạng trang web & PageRank & Phân bố dừng của bước ngẫu nhiên \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Tìm tập phổ biến & A-Priori, PCY, SON & Giảm số ứng viên và số lượt đọc \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Phân cụm dữ liệu lớn & BFR, CURE & Không cần nạp toàn bộ vào RAM \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\section{Tổng hợp mẹo nhớ nhanh}
+\begin{tipbox}[{LSH}]
+Nhiều band, ít hàng $\to$ bắt được nhiều cặp (tăng recall). Ít band, nhiều hàng $\to$ chặt hơn.
+
+
+\end{tipbox}
+\begin{tipbox}[{MapReduce}]
+Map: sinh cặp khóa-giá trị. Shuffle: nhóm theo khóa. Reduce: gộp giá trị cùng khóa.
+
+
+\end{tipbox}
+\chapter{Ngân hàng luyện thi \& Flashcards}
+\section{Câu hỏi Tự luận \& Đề cương (15 câu)}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 1} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Trình bày quy trình tìm văn bản tương tự bằng Shingling, MinHash và LSH.\par\vspace{2pt}
+{\small\textit{Ý chính:} k-shingle · Ma trận chữ ký MinHash · Banding · Xác suất $1-(1-s^r)^b$}\par\vspace{2pt}
+{\small \textbf{1. Shingling}: biến mỗi văn bản thành tập $k$-shingle.
+
+\textbf{2. MinHash}: dùng nhiều hàm băm hoán vị để tạo chữ ký; xác suất hai chữ ký trùng bằng độ tương đồng Jaccard.
+
+\textbf{3. LSH banding}: chia chữ ký thành $b$ band, mỗi band $r$ hàng; hai văn bản là ứng viên nếu trùng ít nhất một band.
+
+\textbf{4.} Xác suất thành ứng viên: $1-(1-s^r)^b$.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 2} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Giải thích PageRank, dead end, spider trap và cách khắc phục.\par\vspace{2pt}
+{\small\textit{Ý chính:} Công thức $r=Mr$ · Dead end · Spider trap · Taxation}\par\vspace{2pt}
+{\small PageRank là vector riêng chính của ma trận chuyển $M$: $r=Mr$. \textbf{Dead end} làm rò rỉ xác suất; \textbf{spider trap} hút hết xác suất. Khắc phục bằng taxation: $r=\beta Mr+\frac{1-\beta}{n}\mathbf 1$, tức là với xác suất $1-\beta$ nhảy ngẫu nhiên đến trang bất kỳ.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 3} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Tính xác suất thành ứng viên của LSH với $s=0.6$, $b=20$, $r=5$.\par\vspace{2pt}
+{\small\textit{Ý chính:} $s^r$ · $(1-s^r)^b$}\par\vspace{2pt}
+{\small $s^r=0.6^5=0.07776$. $1-s^r=0.92224$. $(0.92224)^{20}\approx0.1995$. Vậy $p\approx1-0.1995=0.80$.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 4} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Trình bày mô hình MapReduce và thiết kế Map/Reduce cho nhân ma trận-vector.\par\vspace{2pt}
+{\small\textit{Ý chính:} 3 pha · Map $(i,a_{ij}v_j)$ · Reduce cộng}\par\vspace{2pt}
+{\small \textbf{Mô hình}: Map biến đầu vào thành cặp (khóa, giá trị); hệ thống nhóm theo khóa (shuffle); Reduce gộp các giá trị cùng khóa.
+
+\textbf{Nhân ma trận--vector} $x=Av$: với mỗi phần tử $a_{ij}$ (giả sử $v$ nằm gọn trong bộ nhớ mỗi mapper), Map phát ra $(i,\,a_{ij}v_j)$. Reduce nhận $(i,[\dots])$ và cộng lại thành $x_i$.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 5} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Thiết kế MapReduce cho phép kết nối tự nhiên $R(A,B)\bowtie S(B,C)$ và tính chi phí truyền thông.\par\vspace{2pt}
+{\small\textit{Ý chính:} Khóa là $B$ · Gắn nhãn nguồn · Chi phí}\par\vspace{2pt}
+{\small Map: với $(a,b)\in R$ phát $(b,(R,a))$; với $(b,c)\in S$ phát $(b,(S,c))$. Reduce: với mỗi $b$, ghép mọi $a$ từ R với mọi $c$ từ S thành $(a,b,c)$.
+
+Chi phí truyền thông (số cặp qua mạng) $=|R|+|S|$ cho đầu vào của Map; đầu ra Reduce phụ thuộc kích thước kết quả.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 6} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Khó]}: Giải thích thuật toán DGIM và chứng minh sai số tối đa 50\%.\par\vspace{2pt}
+{\small\textit{Ý chính:} Bucket 2\textasciicircum{}k · $\le$2 mỗi cỡ · Nửa bucket cũ nhất}\par\vspace{2pt}
+{\small Chia cửa sổ thành các bucket có số bit 1 là lũy thừa của 2, mỗi bucket lưu thời điểm kết thúc. Quy tắc: bucket không chồng lấp, mỗi cỡ tối đa 2 bucket; khi bit 1 mới đến tạo bucket cỡ 1, nếu có 3 bucket cùng cỡ thì gộp hai cái cũ nhất thành bucket cỡ gấp đôi.
+
+Truy vấn: tổng cỡ các bucket trừ bucket cũ nhất, cộng thêm \textbf{một nửa} cỡ bucket cũ nhất. Vì bucket cũ nhất cỡ $2^k$ có thể chỉ chứa 1 đến $2^k$ bit 1 trong cửa sổ, còn tổng các bucket mới hơn $\ge 2^k-1$ nên sai số $\le 2^{k-1}$ chiếm tối đa \textasciitilde{}50\%. Bộ nhớ $O(\log^2N)$.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 7} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: Dẫn công thức tỉ lệ dương tính giả của Bloom filter.\par\vspace{2pt}
+{\small\textit{Ý chính:} Xác suất một bit bằng 0 · Xác suất bit =1 · Mũ $k$}\par\vspace{2pt}
+{\small Một hàm băm không đặt bit cụ thể: $1-1/n$. Sau $km$ lần băm: $(1-1/n)^{km}\approx e^{-km/n}$ là xác suất bit vẫn bằng 0. Một phần tử không có trong tập bị báo nhầm khi cả $k$ bit đều bằng 1: $P_{FP}\approx(1-e^{-km/n})^k$. Tối ưu $k=\frac nm\ln2$.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 8} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Cho đồ thị $y\to\{y,a\}$, $a\to\{y,m\}$, $m\to\{a\}$. Chạy 2 vòng PageRank từ $r^{(0)}=(1/3,1/3,1/3)$ với $\beta=1$.\par\vspace{2pt}
+{\small\textit{Ý chính:} Ma trận $M$ · $r^{(1)}$ · $r^{(2)}$}\par\vspace{2pt}
+{\small $M=\begin{bmatrix}1/2&1/2&0\\1/2&0&1\\0&1/2&0\end{bmatrix}$ (hàng/cột theo y,a,m).
+
+\textbf{Vòng 1}: $y=\frac12\cdot\frac13+\frac12\cdot\frac13=\frac13$; $a=\frac12\cdot\frac13+1\cdot\frac13=\frac12$; $m=\frac12\cdot\frac13=\frac16$. $r^{(1)}=(1/3,1/2,1/6)$.
+
+\textbf{Vòng 2}: $y=\frac16+\frac14=\frac5{12}$; $a=\frac16+\frac16=\frac13$; $m=\frac14$. $r^{(2)}=(5/12,1/3,1/4)$. Hội tụ về $(2/5,2/5,1/5)$.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 9} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Giỏ hàng: \{1,2,3\},\{1,2\},\{1,3\},\{2,3\},\{1,2,3\},\{1\}. Ngưỡng support 3. Tìm các tập phổ biến bằng A-Priori.\par\vspace{2pt}
+{\small\textit{Ý chính:} L1 · C2 · L2 · C3}\par\vspace{2pt}
+{\small \textbf{Đếm item}: 1:5, 2:4, 3:4 $\to$ $L_1=\{1,2,3\}$.
+
+\textbf{$C_2$}: \{1,2\},\{1,3\},\{2,3\}. Đếm: \{1,2\}: giỏ 1,2,5 = 3; \{1,3\}: giỏ 1,3,5 = 3; \{2,3\}: giỏ 1,4,5 = 3 $\to$ $L_2$ gồm cả ba.
+
+\textbf{$C_3=\{\{1,2,3\}\}$}: xuất hiện 2 lần (giỏ 1 và 5) < 3 $\to$ không phổ biến.
+
+Kết quả: \{1\},\{2\},\{3\},\{1,2\},\{1,3\},\{2,3\}.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 10} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: Với 6 giỏ trên, tính support, confidence và lift của luật \{1\}$\to$\{2\}.\par\vspace{2pt}
+{\small\textit{Ý chính:} Support · Confidence · Lift}\par\vspace{2pt}
+{\small supp(\{1,2\})=3/6=0.5; supp(\{1\})=5/6; supp(\{2\})=4/6. \\
+conf $=3/5=0.6$. lift $=0.6/(4/6)=0.9$ < 1 $\to$ tương quan hơi âm.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 11} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Khó]}: Mô tả thuật toán Girvan-Newman và tính độ trung gian cạnh trên đồ thị 4 nút A,B,C,D với các cạnh A-B, B-C, C-D, B-D.\par\vspace{2pt}
+{\small\textit{Ý chính:} BFS · Đường đi ngắn nhất · Cộng dồn theo cặp}\par\vspace{2pt}
+{\small \textbf{Thuật toán}: với mỗi nút gốc chạy BFS, đếm số đường đi ngắn nhất, chia 'lượng' từ lá về gốc theo tỉ lệ số đường, cộng betweenness từng cạnh; chia đôi tổng cuối vì mỗi cặp được tính hai lần; loại cạnh có betweenness lớn nhất rồi lặp để tách cộng đồng.
+
+\textbf{Ví dụ} (đếm theo cặp nút, mỗi cặp có đường đi ngắn nhất duy nhất): A-B mang các cặp (A,B),(A,C),(A,D) nên \textbf{3}; B-C mang (B,C),(A,C) nên \textbf{2}; B-D mang (B,D),(A,D) nên \textbf{2}; C-D mang (C,D) nên \textbf{1}. Cạnh A-B có betweenness lớn nhất nên bị loại đầu tiên.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 12} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Trung bình]}: K-Means: điểm 1, 2, 3, 10, 11, 12; $k=2$; tâm khởi tạo 1 và 12. Chạy đến hội tụ.\par\vspace{2pt}
+{\small\textit{Ý chính:} Gán điểm · Tâm mới · Hội tụ}\par\vspace{2pt}
+{\small \textbf{Vòng 1}: 1, 2, 3 gần tâm 1 hơn (ví dụ $|3-1|=2<|3-12|=9$); 10, 11, 12 gần tâm 12 (ví dụ $|10-12|=2<|10-1|=9$). Cụm 1 = \{1,2,3\}, cụm 2 = \{10,11,12\}.
+
+\textbf{Tâm mới}: $c_1=(1+2+3)/3=2$, $c_2=(10+11+12)/3=11$.
+
+\textbf{Vòng 2}: 3 cách tâm 2 là 1, cách tâm 11 là 8; 10 cách tâm 11 là 1, cách tâm 2 là 8. Phân cụm không đổi nên \textbf{hội tụ}: tâm 2 và 11.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 13} {\scriptsize\sffamily\color{ColMuted}[Bài tập tự luận · Dễ]}: So sánh PCY, Multistage và Multihash.\par\vspace{2pt}
+{\small\textit{Ý chính:} Số lượt đọc · Số bảng băm}\par\vspace{2pt}
+{\small \textbf{PCY}: 2 lượt, 1 bảng băm ở lượt 1, bitmap lọc cặp ở lượt 2. \textbf{Multistage}: thêm lượt giữa dùng bảng băm thứ hai (3 lượt) chỉ băm cặp đã qua bitmap 1. \textbf{Multihash}: nhiều bảng băm song song trong lượt 1 (2 lượt), cặp phải phổ biến ở mọi bảng.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 14} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Trung bình]}: So sánh BFR và CURE trong phân cụm dữ liệu lớn. Nêu rõ 3 tập DS, CS, RS và bộ 3 thống kê của BFR.\par\vspace{2pt}
+{\small\textit{Ý chính:} Giả thiết hình cầu/elip trục song song · DS/CS/RS · N, SUM, SUMSQ · CURE nhiều điểm đại diện}\par\vspace{2pt}
+{\small \textbf{BFR}: giả định các cụm tuân theo phân phối chuẩn độc lập theo từng trục (hình elip song song trục tọa độ). Duy trì 3 tập: \textbf{DS} (Discard Set --- đã tóm tắt vào cụm), \textbf{CS} (Compressed Set --- cụm nhỏ tạm), \textbf{RS} (Retained Set --- điểm ngoại lai). Mỗi cụm chỉ lưu \textbf{$2d+1$ số}: $N$, vector \texttt{SUM} và vector \texttt{SUMSQ} để tính tâm $\mu_i = \text{SUM}_i/N$ và phương sai $\sigma_i^2 = \text{SUMSQ}_i/N - \mu_i^2$. Gán điểm vào cụm nếu khoảng cách Mahalanobis chuẩn hóa $< 2\sqrt{d}$.
+
+\textbf{CURE}: không giả định cụm tròn/elip; đại diện mỗi cụm bằng nhiều điểm phân tán rồi co về tâm một tỷ lệ (thường 20\%), nên bắt được cụm hình dạng bất kỳ và bền hơn với nhiễu.
+
+}
+\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}Câu TL 15} {\scriptsize\sffamily\color{ColMuted}[Lý thuyết trọng tâm · Khó]}: Phân tích bài toán khớp đồ thị hai phía trực tuyến (Online AdWords). So sánh thuật toán Greedy và BALANCE (cả trường hợp 2 người mua và tổng quát).\par\vspace{2pt}
+{\small\textit{Ý chính:} Online vs Offline · CR Greedy = 1/2 · BALANCE = 3/4 và 1-1/e}\par\vspace{2pt}
+{\small Trong Online Bipartite Matching / AdWords, truy vấn đến lần lượt và quyết định gán ngay không thể hoàn tác. \textbf{Tỉ lệ cạnh tranh (Competitive Ratio)} đo $\min |M_{\text{alg}}|/|M_{\text{opt}}|$.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,parsep=0pt,topsep=3pt]
+\item \textbf{Greedy}: gán cho bất kỳ nhà quảng cáo nào còn ngân sách đã thầu từ khóa $\Rightarrow \text{CR} = 1/2$.
+\item \textbf{BALANCE}: luôn ưu tiên nhà quảng cáo còn \textbf{ngân sách lớn nhất} (trường hợp tổng quát xét tỷ lệ chưa dùng $1-e^{-f}$ theo $\Psi(f)$). Với 2 nhà quảng cáo cùng ngân sách đạt \textbf{$\text{CR} = 3/4$}; tổng quát với $n$ nhà quảng cáo đạt \textbf{$1 - 1/e \approx 0.632$} --- là cận tối ưu cho thuật toán tất định.
+\end{itemize}
+}
+\end{qacard}
+\section{Câu hỏi Vấn đáp \& Bảo vệ BTL (13 câu)}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 1} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: Shingle là gì?\par\vspace{2pt}
+{\small Chuỗi con liên tiếp độ dài $k$ của tài liệu; tài liệu được biểu diễn bằng tập shingle.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: chọn $k$ thế nào?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 2} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: Bloom filter có ưu và nhược gì?\par\vspace{2pt}
+{\small Rất tiết kiệm bộ nhớ, tra cứu $O(k)$; có thể báo nhầm có mặt (dương tính giả), không xóa được.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: counting Bloom filter?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 3} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: Dead end là gì?\par\vspace{2pt}
+{\small Trang không có liên kết ra, làm rò rỉ PageRank.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: cách xử lý?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 4} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: Dữ liệu lớn khác dữ liệu thường ở điểm nào?\par\vspace{2pt}
+{\small Không vừa bộ nhớ một máy, cần thuật toán gần đúng, một lượt và phân tán.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: 3V gồm những gì?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 5} {\scriptsize\sffamily\color{ColMuted}[Dễ]}: MapReduce gồm những bước nào?\par\vspace{2pt}
+{\small Map, shuffle and sort, Reduce.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi thêm: combiner là gì?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 6} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: A-Priori giảm công việc nhờ đâu?\par\vspace{2pt}
+{\small Tính đơn điệu cho phép cắt tỉa ứng viên: chỉ đếm tập có mọi tập con phổ biến.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: bước tắc nghẽn bộ nhớ nằm ở đâu?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 7} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Vì sao taxation giải quyết spider trap?\par\vspace{2pt}
+{\small Với xác suất $1-\beta$ người lướt nhảy ngẫu nhiên nên không bị kẹt trong nhóm.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: giá trị $\beta$ lớn có hệ quả gì?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 8} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Vì sao MinHash dùng nhiều hàm băm?\par\vspace{2pt}
+{\small Một hàm cho một mẫu ước lượng Jaccard; trung bình trên nhiều hàm làm giảm phương sai.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: cần bao nhiêu hàm cho sai số 5\%?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 9} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Tại sao cần chọn $b$ và $r$ cẩn thận trong LSH?\par\vspace{2pt}
+{\small $b,r$ quyết định đường cong chữ S: ngưỡng $(1/b)^{1/r}$, cân bằng dương tính giả và âm tính giả.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: $br=100$ chọn gì cho ngưỡng 0.5?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 10} {\scriptsize\sffamily\color{ColMuted}[Trung bình]}: Vì sao dùng MinHash thay vì so sánh trực tiếp Jaccard?\par\vspace{2pt}
+{\small Chữ ký MinHash ngắn, cố định, ước lượng Jaccard bằng tỉ lệ vị trí trùng, tiết kiệm bộ nhớ và thời gian.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: cần bao nhiêu hàm băm để sai số nhỏ?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 11} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Vì sao Greedy chỉ đạt 1/2 còn BALANCE đạt $1-1/e$?\par\vspace{2pt}
+{\small Greedy có thể phân bổ sai làm lãng phí ngân sách; BALANCE cân bằng ngân sách còn lại nên tránh được trường hợp xấu.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: ví dụ xấu cho Greedy?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 12} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Thuật toán SON chia sẻ ý tưởng gì?\par\vspace{2pt}
+{\small Chia dữ liệu thành các phần, tìm tập phổ biến cục bộ với ngưỡng thấp, rồi lượt 2 đếm lại; đảm bảo không bỏ sót.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: chuyển sang MapReduce thế nào?}
+}\end{qacard}
+\begin{qacard}
+\textbf{\color{CurrentAccent}VĐ 13} {\scriptsize\sffamily\color{ColMuted}[Khó]}: Tại sao PCY giảm được số ứng viên cặp?\par\vspace{2pt}
+{\small Ở lượt 1, băm các cặp vào bucket và đếm. Bucket dưới ngưỡng loại bỏ mọi cặp trong nó; chỉ cặp có hai item phổ biến và bucket phổ biến mới thành ứng viên.
+
+
+\par\textit{\color{ColMuted}Gợi ý câu hỏi vặn thêm: Hỏi: multistage và multihash khác gì?}
+}\end{qacard}
+\section{Bài tập Lập trình Python (5 bài)}
+\needspace{6\baselineskip}\subsection{Bài Code 1: MapReduce WordCount mô phỏng [Dễ]}
+Mô phỏng Map, Shuffle, Reduce để đếm từ.
+
+
+{\small\textbf{Input mẫu:} \texttt{a b a} · \textbf{Output mẫu:} \texttt{a 2
+b 1}}\par
+\textbf{Ý tưởng:} Map sinh (từ, 1), nhóm theo khóa, Reduce cộng.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+from collections import defaultdict
+
+def mapper(line):
+    return [(w, 1) for w in line.split()]
+
+def reducer(k, vs):
+    return k, sum(vs)
+
+groups = defaultdict(list)
+for k, v in mapper('a b a'):
+    groups[k].append(v)
+for k in sorted(groups):
+    print(*reducer(k, groups[k]))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Dòng rỗng.; Phân biệt hoa/thường.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 2: PageRank power iteration [Trung bình]}
+Cài đặt PageRank với taxation $\beta$.
+
+
+{\small\textbf{Input mẫu:} \texttt{edges: y->y, y->a, a->y, a->m, m->a} · \textbf{Output mẫu:} \texttt{Các giá trị PageRank của y, a, m.}}\par
+\textbf{Ý tưởng:} Lặp $r\leftarrow\beta Mr+(1-\beta)/n$ đến khi hội tụ. Mỗi vòng $O(E)$.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+def pagerank(edges, beta=0.85, it=50):
+    nodes = sorted({u for e in edges for u in e})
+    out = {u: [] for u in nodes}
+    for u, v in edges:
+        out[u].append(v)
+    n = len(nodes)
+    r = {u: 1 / n for u in nodes}
+    for _ in range(it):
+        nr = {u: (1 - beta) / n for u in nodes}
+        for u in nodes:
+            if out[u]:
+                for v in out[u]:
+                    nr[v] += beta * r[u] / len(out[u])
+            else:
+                for v in nodes:
+                    nr[v] += beta * r[u] / n
+        r = nr
+    return r
+
+print(pagerank([('y','y'),('y','a'),('a','y'),('a','m'),('m','a')]))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Dead end: chia đều xác suất.; Tổng PageRank phải bằng 1.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 3: MinHash và Jaccard ước lượng [Trung bình]}
+Cho hai tập số nguyên, tạo chữ ký MinHash với $h$ hàm băm dạng $(ax+b)\bmod p$ và ước lượng Jaccard.
+
+
+{\small\textbf{Input mẫu:} \texttt{A=\{1,2,3\}  B=\{2,3,4\}} · \textbf{Output mẫu:} \texttt{Ước lượng gần 0.5.}}\par
+\textbf{Ý tưởng:} Chữ ký là min giá trị băm. Ước lượng = tỉ lệ vị trí chữ ký trùng. Độ phức tạp $O(h(|A|+|B|))$.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import random
+
+def signature(s, hs, p=10007):
+    return [min((a * x + b) % p for x in s) for a, b in hs]
+
+random.seed(1)
+hs = [(random.randint(1, 10006), random.randint(0, 10006)) for _ in range(200)]
+A, B = {1, 2, 3}, {2, 3, 4}
+sa, sb = signature(A, hs), signature(B, hs)
+print(sum(x == y for x, y in zip(sa, sb)) / len(hs))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Dùng seed cố định để tái lập.; Tập rỗng cần xử lý riêng.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 4: Bloom Filter kèm k tối ưu \& đo tỉ lệ False Positive thực nghiệm [Trung bình]}
+Cài đặt Bloom Filter kích thước $n$ bit, chèn $m$ khóa, tính $k_{\text{opt}} = \text{round}((n/m)\ln 2)$ và đo xác suất dương tính giả lý thuyết vs thực nghiệm.
+
+
+{\small\textbf{Input mẫu:} \texttt{n = 10000, m = 1000} · \textbf{Output mẫu:} \texttt{k\_opt = 7, lý thuyết FP \textasciitilde{}= 0.0082.}}\par
+\textbf{Ý tưởng:} Dùng double hashing $(h_1(x) + i\cdot h_2(x)) \bmod n$ để sinh $k$ vị trí bit độc lập.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+import math, hashlib
+
+class BloomFilter:
+    def __init__(self, n, k):
+        self.n, self.k = n, k
+        self.bits = bytearray(n)
+    def _hashes(self, x):
+        b = str(x).encode()
+        h1 = int(hashlib.md5(b).hexdigest(), 16)
+        h2 = int(hashlib.sha1(b).hexdigest(), 16) | 1
+        return [(h1 + i * h2) % self.n for i in range(self.k)]
+    def add(self, x):
+        for pos in self._hashes(x): self.bits[pos] = 1
+    def __contains__(self, x):
+        return all(self.bits[pos] for pos in self._hashes(x))
+
+n, m = 10000, 1000
+k = max(1, round((n / m) * math.log(2)))
+bf = BloomFilter(n, k)
+for i in range(m): bf.add(f'in-{i}')
+fp = sum(f'out-{i}' in bf for i in range(5000)) / 5000
+theo = (1 - math.exp(-k * m / n)) ** k
+print(f'k={k}, theory={theo:.4f}, empirical={fp:.4f}')
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Không có False Negative: mọi phần tử đã thêm đều phải trả True.; Không hỗ trợ thao tác xóa trực tiếp.}\par
+\needspace{6\baselineskip}\subsection{Bài Code 5: Mô phỏng cửa sổ trượt DGIM đếm bit 1 [Khó]}
+Cài đặt cấu trúc DGIM trên cửa sổ $N$ bit hỗ trợ \texttt{update(bit, t)} (chỉ giữ tối đa 2 bucket mỗi kích thước lũy thừa của 2) và \texttt{query(k, t\_now)}.
+
+
+{\small\textbf{Input mẫu:} \texttt{Luồng bit nhị phân dài 50, N = 24, k = 10} · \textbf{Output mẫu:} \texttt{Ước lượng nằm trong sai số <= 50\% so với số bit 1 thật.}}\par
+\textbf{Ý tưởng:} Lưu danh sách bucket \texttt{(size, timestamp)} từ cũ sang mới; mỗi khi xuất hiện 3 bucket cùng kích thước thì gộp 2 bucket cũ nhất giữ timestamp của cái mới hơn.\par
+\begin{codebox}[{python3}]
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true,breakanywhere=true]
+class DGIM:
+    def __init__(self, N):
+        self.N = N
+        self.buckets = []  # [(size, ts)] cũ -> mới
+    def update(self, bit, t):
+        self.buckets = [b for b in self.buckets if t - b[1] < self.N]
+        if bit == 1:
+            self.buckets.append((1, t))
+            i = len(self.buckets) - 1
+            while i >= 2 and self.buckets[i][0] == self.buckets[i-1][0] == self.buckets[i-2][0]:
+                merged = (self.buckets[i-2][0] * 2, self.buckets[i-1][1])
+                self.buckets[i-2:i] = [merged]
+                i -= 1
+    def query(self, k, t_now):
+        hit = [b for b in self.buckets if b[1] >= t_now - k + 1]
+        if not hit: return 0
+        return sum(b[0] for b in hit[1:]) + hit[0][0] / 2
+
+stream = [1,0,1,1,0,1,1,1,0,1,1,0,0,1,1,1,1,0,1,0]
+d = DGIM(N=16)
+for t, b in enumerate(stream): d.update(b, t)
+print('DGIM est last 10:', d.query(10, len(stream)-1), 'exact:', sum(stream[-10:]))
+\end{Verbatim}
+\end{codebox}
+{\small\textbf{Edge cases:} Truy vấn khi không có bucket nào trong cửa sổ trả 0.; Luôn xóa bucket hết hạn trước khi thêm bucket mới.}\par
+\section{Câu hỏi Trắc nghiệm (38 câu)}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 1.} {\scriptsize\sffamily\color{ColMuted}[MapReduce · Dễ]} Bước nào nhóm các cặp khóa-giá trị theo khóa?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Map
+\item Shuffle and sort
+\item Reduce
+\item Combine
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 2.} {\scriptsize\sffamily\color{ColMuted}[LSH · Trung bình]} Với $b=20$ band, $r=5$ hàng, ngưỡng xấp xỉ là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $(1/20)^{1/5}\approx0.55$
+\item $(1/5)^{1/20}\approx0.92$
+\item 0.5
+\item 0.95
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 3.} {\scriptsize\sffamily\color{ColMuted}[Luồng dữ liệu · Trung bình]} Bloom filter có thể xảy ra lỗi nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Âm tính giả
+\item Dương tính giả
+\item Cả hai
+\item Không lỗi
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 4.} {\scriptsize\sffamily\color{ColMuted}[PageRank · Dễ]} Spider trap là gì?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Trang không có liên kết ra
+\item Nhóm trang chỉ liên kết trong nhóm, hút hết PageRank
+\item Trang có nhiều liên kết vào
+\item Trang bị xóa
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 5.} {\scriptsize\sffamily\color{ColMuted}[Luật kết hợp · Dễ]} Lift > 1 nghĩa là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item A và B độc lập
+\item A và B tương quan dương
+\item A và B tương quan âm
+\item Luật sai
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 6.} {\scriptsize\sffamily\color{ColMuted}[Quảng cáo · Trung bình]} Tỉ lệ cạnh tranh của thuật toán BALANCE tổng quát?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 1/2
+\item 3/4
+\item $1-1/e$
+\item 1
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 7.} {\scriptsize\sffamily\color{ColMuted}[SVD · Trung bình]} Năng lượng của SVD được tính bằng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $\sum\sigma_i$
+\item $\sum\sigma_i^2$
+\item $\max\sigma_i$
+\item $\prod\sigma_i$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 8.} {\scriptsize\sffamily\color{ColMuted}[DGIM · Khó]} DGIM dùng bao nhiêu bộ nhớ cho cửa sổ $N$ bit?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $O(N)$
+\item $O(\log^2 N)$
+\item $O(1)$
+\item $O(N\log N)$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 9.} {\scriptsize\sffamily\color{ColMuted}[Tìm tương tự · Dễ]} Độ tương đồng Jaccard của $\{a,b,c\}$ và $\{b,c,d\}$ là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.25
+\item 0.5
+\item 0.75
+\item 0.667
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 10.} {\scriptsize\sffamily\color{ColMuted}[Tìm tương tự · Dễ]} Xác suất hai tập có cùng giá trị MinHash (với một hoán vị ngẫu nhiên) bằng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Độ tương đồng cosine
+\item Độ tương đồng Jaccard
+\item Khoảng cách Hamming
+\item Khoảng cách Euclid
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 11.} {\scriptsize\sffamily\color{ColMuted}[Tìm tương tự · Dễ]} Chuỗi "abcdef" có bao nhiêu 3-shingle khác nhau?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 3
+\item 4
+\item 5
+\item 6
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 12.} {\scriptsize\sffamily\color{ColMuted}[LSH · Trung bình]} LSH với $b=10$, $r=10$. Xác suất cặp có $s=0.5$ trở thành ứng viên xấp xỉ?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.01
+\item 0.5
+\item 0.9
+\item 0.0001
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 13.} {\scriptsize\sffamily\color{ColMuted}[LSH · Trung bình]} Tăng số hàng $r$ trong mỗi band (giữ nguyên $b$) thì?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Ngưỡng dịch sang phải, ít dương tính giả hơn
+\item Ngưỡng dịch sang trái
+\item Không đổi
+\item Chữ ký dài ra
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 14.} {\scriptsize\sffamily\color{ColMuted}[Luồng dữ liệu · Trung bình]} Bloom filter $n=1000$ bit, $m=100$ phần tử, $k=1$. Tỉ lệ dương tính giả xấp xỉ?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.0952
+\item 0.1
+\item 0.01
+\item 0.5
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 15.} {\scriptsize\sffamily\color{ColMuted}[Luồng dữ liệu · Trung bình]} Flajolet-Martin: đuôi 0 dài nhất là $R=3$. Ước lượng số phần tử khác nhau?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 3
+\item 6
+\item 8
+\item 16
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 16.} {\scriptsize\sffamily\color{ColMuted}[Luồng dữ liệu · Trung bình]} Luồng có a xuất hiện 3 lần, b 2 lần, c 1 lần. Moment bậc hai $F_2$?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 6
+\item 14
+\item 9
+\item 36
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 17.} {\scriptsize\sffamily\color{ColMuted}[Luồng dữ liệu · Trung bình]} Trong DGIM, quy tắc về số lượng bucket mỗi kích thước là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Đúng 1
+\item Tối đa 2
+\item Tối thiểu 2
+\item Tùy ý
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 18.} {\scriptsize\sffamily\color{ColMuted}[Luồng dữ liệu · Khó]} Sai số tương đối tối đa của DGIM?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 10\%
+\item 25\%
+\item 50\%
+\item 100\%
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 19.} {\scriptsize\sffamily\color{ColMuted}[PageRank · Dễ]} Ma trận chuyển $M$ của PageRank có tính chất?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Hàng có tổng bằng 1
+\item Cột có tổng bằng 1 (nếu không có dead end)
+\item Đối xứng
+\item Đường chéo bằng 1
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 20.} {\scriptsize\sffamily\color{ColMuted}[PageRank · Trung bình]} Với $\beta=0.8$, xác suất nhảy ngẫu nhiên (teleport) là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.8
+\item 0.2
+\item 0.5
+\item 1
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 21.} {\scriptsize\sffamily\color{ColMuted}[PageRank · Khó]} Đồ thị $y\to\{y,a\}$, $a\to\{y,m\}$, $m\to\{a\}$, $\beta=1$. Phân bố dừng $(y,a,m)$ là?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item (1/3,1/3,1/3)
+\item (2/5,2/5,1/5)
+\item (1/2,1/4,1/4)
+\item (2/5,1/5,2/5)
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 22.} {\scriptsize\sffamily\color{ColMuted}[HITS · Trung bình]} Trong HITS, trang hub là trang?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Được nhiều trang trỏ tới
+\item Trỏ tới nhiều trang authority tốt
+\item Không có liên kết
+\item Có PageRank cao nhất
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 23.} {\scriptsize\sffamily\color{ColMuted}[Luật kết hợp · Dễ]} Có 100 giỏ hàng, ngưỡng support $s=10\%$. Một tập phổ biến phải xuất hiện ít nhất?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 5 giỏ
+\item 10 giỏ
+\item 20 giỏ
+\item 100 giỏ
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 24.} {\scriptsize\sffamily\color{ColMuted}[Luật kết hợp · Dễ]} supp(A$\cup$B)=30, supp(A)=40. Confidence của $A\to B$?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.3
+\item 0.75
+\item 0.4
+\item 1.33
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 25.} {\scriptsize\sffamily\color{ColMuted}[Luật kết hợp · Trung bình]} conf(A$\to$B)=0.75 và $P(B)=0.5$. Lift?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 0.375
+\item 1.5
+\item 0.25
+\item 1.25
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 26.} {\scriptsize\sffamily\color{ColMuted}[Luật kết hợp · Trung bình]} Tính chất đơn điệu (A-Priori) phát biểu rằng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Tập con của tập phổ biến cũng phổ biến
+\item Tập cha của tập phổ biến cũng phổ biến
+\item Chỉ item đơn phổ biến
+\item Support giảm theo confidence
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 27.} {\scriptsize\sffamily\color{ColMuted}[Phân cụm · Trung bình]} BFR lưu bao nhiêu số cho mỗi cụm trong không gian $d$ chiều?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $d$
+\item $2d$
+\item $2d+1$
+\item $d^2$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 28.} {\scriptsize\sffamily\color{ColMuted}[Phân cụm · Trung bình]} CURE khác K-Means ở điểm nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Dùng nhiều điểm đại diện cho mỗi cụm
+\item Chỉ dùng 1 tâm
+\item Cần biết trước tâm
+\item Chỉ cho cụm cầu
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 29.} {\scriptsize\sffamily\color{ColMuted}[Phân cụm · Khó]} Trong không gian nhiều chiều ('lời nguyền chiều'), khoảng cách giữa các cặp điểm ngẫu nhiên có xu hướng?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Rất khác nhau
+\item Gần như bằng nhau
+\item Bằng 0
+\item Tăng tuyến tính
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 30.} {\scriptsize\sffamily\color{ColMuted}[Quảng cáo · Dễ]} Tỉ lệ cạnh tranh của thuật toán Greedy cho khớp hai phía trực tuyến?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 1/2
+\item 3/4
+\item $1-1/e$
+\item 1
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 31.} {\scriptsize\sffamily\color{ColMuted}[Khuyến nghị · Trung bình]} Phân rã UV của ma trận $5\times5$ với $k=2$ có bao nhiêu tham số?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 10
+\item 20
+\item 25
+\item 50
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 32.} {\scriptsize\sffamily\color{ColMuted}[SVD · Trung bình]} Giá trị suy biến 5, 3, 1. Giữ 2 giá trị lớn nhất, năng lượng giữ lại?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 97.1\%
+\item 88.9\%
+\item 80\%
+\item 60\%
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 33.} {\scriptsize\sffamily\color{ColMuted}[Đồ thị · Trung bình]} Đồ thị đường đi A--B--C. Độ trung gian (betweenness) của cạnh A--B?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item 1
+\item 2
+\item 3
+\item 0
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 34.} {\scriptsize\sffamily\color{ColMuted}[Đồ thị · Trung bình]} Phân cụm phổ (spectral) dùng vector riêng nào của Laplacian $L=D-A$?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Lớn nhất
+\item Nhỏ nhất thứ hai (Fiedler)
+\item Nhỏ nhất
+\item Trung bình
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 35.} {\scriptsize\sffamily\color{ColMuted}[MapReduce · Dễ]} Combiner dùng được khi hàm reduce có tính chất?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Kết hợp và giao hoán
+\item Đơn điệu
+\item Khả nghịch
+\item Bất kỳ
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 36.} {\scriptsize\sffamily\color{ColMuted}[MapReduce · Trung bình]} Nhân ma trận $A$ với vector $v$ bằng MapReduce: hàm Map phát ra?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item $(i, a_{ij}v_j)$
+\item $(j, a_{ij})$
+\item $(i,j)$
+\item $(v_j, a_{ij})$
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 37.} {\scriptsize\sffamily\color{ColMuted}[Khuyến nghị · Trung bình]} Vấn đề khởi đầu lạnh (cold start) là gì?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Thiếu dữ liệu cho người dùng/mục mới
+\item Hệ thống chạy chậm
+\item Thiếu RAM
+\item Quá nhiều dữ liệu
+\end{enumerate}\vspace{2pt}
+\needspace{3\baselineskip}\textbf{\color{CurrentAccent}Câu 38.} {\scriptsize\sffamily\color{ColMuted}[Học máy · Trung bình]} Perceptron cập nhật trọng số khi nào?
+\begin{enumerate}[label=\Alph*.,leftmargin=1.8em,itemsep=0.5pt,topsep=1.5pt,parsep=0pt]\small
+\item Luôn luôn
+\item Khi phân loại sai mẫu
+\item Khi phân loại đúng
+\item Mỗi epoch một lần
+\end{enumerate}\vspace{2pt}
+\subsection{Đáp án \& Giải thích trắc nghiệm}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.1129\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.1129\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.7341\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Câu} & {\sffamily\bfseries Đáp án} & {\sffamily\bfseries Giải thích ngắn gọn} \\
+\midrule\endhead
+\midrule\multicolumn{3}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+Câu 1 & \textbf{B} & Hệ thống tự nhóm theo khóa giữa Map và Reduce (Shuffle and sort). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 2 & \textbf{A} & $t\approx(1/b)^{1/r}=(1/20)^{1/5}\approx0.55$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 3 & \textbf{B} & Bloom filter không có âm tính giả, nhưng có dương tính giả. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 4 & \textbf{B} & Spider trap giữ toàn bộ PageRank trong nhóm; xử lý bằng taxation. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 5 & \textbf{B} & Lift = conf / P(B). Lớn hơn 1 là tương quan dương. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 6 & \textbf{C} & BALANCE đạt $1-1/e\approx0.63$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 7 & \textbf{B} & Năng lượng là tổng bình phương các giá trị suy biến. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 8 & \textbf{B} & DGIM dùng $O(\log^2 N)$ bit. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 9 & \textbf{B} & Giao có 2 phần tử, hợp có 4: $2/4=0.5$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 10 & \textbf{B} & Tính chất cốt lõi của MinHash: $P[h(A)=h(B)]=J(A,B)$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 11 & \textbf{B} & Độ dài 6, $k=3$ cho $6-3+1=4$ shingle. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 12 & \textbf{A} & $s^r=0.5^{10}\approx0.000977$; $p=1-(1-0.000977)^{10}\approx0.0097\approx 1\%$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 13 & \textbf{A} & Ngưỡng $\approx(1/b)^{1/r}$ tăng khi $r$ tăng, nên bắt chặt hơn. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 14 & \textbf{A} & $1-e^{-km/n}=1-e^{-0.1}\approx0.0952$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 15 & \textbf{C} & $2^R=2^3=8$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 16 & \textbf{B} & $F_2=\sum m_i^2=9+4+1=14$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 17 & \textbf{B} & Kích thước bucket là lũy thừa của 2, mỗi kích thước có tối đa 2 bucket; nếu có 3 thì gộp hai bucket cũ nhất. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 18 & \textbf{C} & Bucket cũ nhất chỉ được tính một nửa nên sai số tối đa 50\%. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 19 & \textbf{B} & $M_{ij}=1/\deg(j)$ nếu $j\to i$ nên mỗi cột có tổng bằng 1. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 20 & \textbf{B} & Xác suất teleport là $1-\beta=0.2$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 21 & \textbf{B} & Kiểm tra: $y=\frac12y+\frac12a$ $\to$ $y=a$; $m=\frac12a$. Tổng bằng 1 cho $(2/5,2/5,1/5)$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 22 & \textbf{B} & Hub trỏ tới nhiều authority; authority được nhiều hub tốt trỏ tới. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 23 & \textbf{B} & $0.1\times100=10$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 24 & \textbf{B} & $30/40=0.75$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 25 & \textbf{B} & Lift $=0.75/0.5=1.5>1$: tương quan dương. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 26 & \textbf{A} & Nếu $I$ phổ biến thì mọi tập con của nó phổ biến; ngược lại tập cha của tập không phổ biến cũng không phổ biến. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 27 & \textbf{C} & $N$ (1 số), SUM ($d$ số), SUMSQ ($d$ số). \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 28 & \textbf{A} & CURE dùng tập điểm đại diện co về tâm nên bắt được cụm hình dạng bất kỳ. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 29 & \textbf{B} & Khoảng cách tập trung quanh một giá trị nên khó phân biệt gần/xa. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 30 & \textbf{A} & Greedy đảm bảo ít nhất 1/2 so với tối ưu. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 31 & \textbf{B} & $U$: $5\times2=10$, $V$: $2\times5=10$, tổng 20. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 32 & \textbf{A} & Tổng $25+9+1=35$; giữ $34/35\approx97.1\%$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 33 & \textbf{B} & Các cặp có đường đi ngắn nhất qua AB: (A,B) và (A,C), tổng 2. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 34 & \textbf{B} & Vector Fiedler: dấu các thành phần cho cách chia hai cụm. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 35 & \textbf{A} & Combiner chạy cục bộ nên cần hàm kết hợp, giao hoán (cộng, max...) và giảm lưu lượng mạng. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 36 & \textbf{A} & Reduce cộng các giá trị cùng khóa $i$ để ra $x_i=\sum_ja_{ij}v_j$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 37 & \textbf{A} & Người dùng hoặc item mới chưa có đánh giá nên khó khuyến nghị. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+Câu 38 & \textbf{B} & Khi sai: $w\leftarrow w+\eta\,y\,x$. \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\section{Bảng Flashcards ôn nước rút (30 thẻ)}
+{\small\setlength{\tabcolsep}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{6pt}\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.6739\linewidth - 2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr 0.2861\linewidth - 2\tabcolsep\relax}}
+\toprule
+{\sffamily\bfseries Mặt trước (Câu hỏi / Khái niệm)} & {\sffamily\bfseries Mặt sau (Đáp án cô đọng)} \\
+\midrule\endhead
+\midrule\multicolumn{2}{r}{\scriptsize\textit{(còn tiếp trang sau)}}\\ \endfoot
+\bottomrule\endlastfoot
+\textbf{[Công thức]} Xác suất LSH banding? $p=1-(1-s^r)^b$; ngưỡng $t\approx(1/b)^{1/r}$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Bloom filter có lỗi nào? Chỉ có dương tính giả, không có âm tính giả. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Tỉ lệ dương tính giả Bloom filter? $(1-e^{-km/n})^k$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Thuật toán]} Flajolet-Martin ước lượng gì? Số phần tử khác nhau: $2^R$, $R$ là số đuôi 0 dài nhất. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Thuật toán]} DGIM dùng cho việc gì? Đếm số bit 1 trong $N$ bit gần nhất với sai số $\le$ 50\%, bộ nhớ $O(\log^2N)$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} PageRank có taxation? $r=\beta Mr+\frac{1-\beta}{n}\mathbf1$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Spider trap vs dead end? Dead end: không liên kết ra, làm rò rỉ xác suất. Spider trap: nhóm liên kết kín, hút hết xác suất. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Thuật toán]} A-Priori dựa trên tính chất nào? Tính đơn điệu: tập con của tập phổ biến cũng phổ biến. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} PCY khác A-Priori ở đâu? Lượt 1 băm các cặp vào bucket và đếm, tạo bitmap để lọc ứng viên ở lượt 2. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Lift và Interest? Lift = conf/P(B). Interest = conf - P(B). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} BFR lưu gì cho mỗi cụm? $N$, SUM và SUMSQ của các điểm. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Tỉ lệ cạnh tranh của Greedy trong khớp hai phía trực tuyến? 1/2 (BALANCE 2 người mua: 3/4; tổng quát $1-1/e$). &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Năng lượng SVD? $\sum\sigma_i^2$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Thuật toán]} Girvan-Newman làm gì? Tính độ trung gian cạnh bằng BFS và loại dần cạnh có độ trung gian cao nhất để tách cộng đồng. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Laplacian đồ thị? $L=D-A$; vector riêng thứ hai nhỏ nhất (Fiedler) dùng để chia đồ thị. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Jaccard? $J(A,B)=|A\cap B|/|A\cup B|$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Tính chất cốt lõi của MinHash? $P[h(A)=h(B)]=J(A,B)$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Ý tưởng của LSH banding? Chia chữ ký thành $b$ band $r$ hàng; hai tài liệu là ứng viên nếu trùng ít nhất một band. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Ngưỡng xấp xỉ của LSH? $t\approx(1/b)^{1/r}$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Combiner dùng khi nào? Hàm reduce kết hợp và giao hoán; giảm dữ liệu qua mạng. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Dead end vs spider trap? Dead end làm rò rỉ xác suất; spider trap hút hết xác suất; cả hai xử lý bằng taxation/teleport. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Thuật toán]} HITS gồm gì? Hub và authority, $h=\lambda La$, $a=\mu L^\top h$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Thuật toán]} Quy tắc DGIM? Bucket cỡ $2^k$, tối đa 2 mỗi cỡ; ước lượng = tổng trừ nửa bucket cũ nhất. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Lift? $\text{conf}(A\to B)/P(B)$; >1 tương quan dương. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[So sánh]} SON vs Toivonen? SON: chia khối, 2 lượt, chắc chắn đủ. Toivonen: lấy mẫu + negative border, có thể phải làm lại. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} BFR giả định gì? Cụm có dạng chuẩn, các chiều độc lập, trục song song trục tọa độ. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Khái niệm]} Cold start? Người dùng/item mới chưa có đánh giá. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} Laplacian đồ thị? $L=D-A$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Thuật toán]} SimRank là gì? Hai nút tương tự nếu được trỏ tới bởi các nút tương tự. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\textbf{[Công thức]} RMSE của UV-decomposition? $\sqrt{\text{trung bình bình phương sai số trên các ô đã biết}}$. &  \\
+\arrayrulecolor{black!10}\hline\arrayrulecolor{black}
+\end{longtable}}
+
+\end{document}

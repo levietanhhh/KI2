@@ -4,6 +4,19 @@
    ========================================================================== */
 (function () {
   const SUBJECT_ORDER = ["recsys", "bigdata", "nlp", "timeseries", "ir", "dl"];
+  const SUBJECT_PDF_FILES = {
+    recsys: "CamNang_HeKhuyenNghi.pdf",
+    bigdata: "CamNang_KhaiPhaDuLieuLon.pdf",
+    nlp: "CamNang_NLP.pdf",
+    timeseries: "CamNang_ChuoiThoiGian.pdf",
+    ir: "CamNang_TruyXuatThongTin.pdf",
+    dl: "CamNang_HocSau.pdf"
+  };
+
+  function getSubjectPdf(subjectId) {
+    const file = SUBJECT_PDF_FILES[subjectId];
+    return file ? { file, href: `assets/${file}` } : null;
+  }
 
   const ICONS = {
     sparkles: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
@@ -342,7 +355,6 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary" id="heroOpenLabBtn">Mở Phòng Lab Tính toán</button>
             <button class="btn" id="heroOpenSearchBtn">Tìm kiếm (Ctrl+K)</button>
-            <a class="btn" href="assets/CamNang_HocKy2_PTIT.pdf" target="_blank" rel="noopener">Tải Sách PDF LaTeX (6 môn)</a>
           </div>
         </div>
 
@@ -400,7 +412,15 @@
                 </div>
                 <div class="subject-card-foot">
                   <span>Hoàn thành: <strong>${p.done}/${p.total}</strong> (${p.pct}%)</span>
-                  <span style="color:${s.accent};font-weight:600;">Vào học →</span>
+                  <div style="display:flex;gap:10px;align-items:center;">
+                    ${(() => {
+                      const pdf = getSubjectPdf(s.id);
+                      return pdf
+                        ? `<a class="btn btn-sm" href="${pdf.href}" download="${pdf.file}" target="_blank" rel="noopener" data-stop-card="1" title="Tải sách PDF LaTeX môn ${window.StudyMD.escapeHtml(s.shortName)}">Tải PDF</a>`
+                        : "";
+                    })()}
+                    <span style="color:${s.accent};font-weight:600;">Vào học →</span>
+                  </div>
                 </div>
               </article>
             `;
@@ -409,6 +429,9 @@
       </div>
     `;
 
+    mainEl.querySelectorAll("[data-stop-card]").forEach((a) => {
+      a.addEventListener("click", (e) => e.stopPropagation());
+    });
     mainEl.querySelectorAll("[data-open-subject]").forEach((card) => {
       card.addEventListener("click", () => {
         navigate({ page: "subject", subjectId: card.getAttribute("data-open-subject"), tab: "theory" });
@@ -448,7 +471,15 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
               Tài liệu gốc (${(subject.sourceFiles || []).length})
             </button>
-            <button class="btn btn-sm" id="quickPrintBtn">In / Xuất PDF</button>
+            ${(() => {
+              const pdf = getSubjectPdf(subject.id);
+              return pdf
+                ? `<a class="btn btn-primary btn-sm" href="${pdf.href}" download="${pdf.file}" target="_blank" rel="noopener">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Tải PDF LaTeX
+                  </a>`
+                : "";
+            })()}
           </div>
         </div>
       </header>
@@ -479,7 +510,6 @@
       navigate({ page: "home" });
     });
     mainEl.querySelector("#openFilesDrawerBtn")?.addEventListener("click", () => openFilesDrawer(subject));
-    mainEl.querySelector("#quickPrintBtn")?.addEventListener("click", () => window.print());
     mainEl.querySelectorAll("[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
         navigate({ page: "subject", subjectId: subject.id, tab: btn.getAttribute("data-tab") });
@@ -697,8 +727,13 @@
 
       panel.innerHTML = `
         <div class="block-callout callout-note no-print" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div><strong>Cheat Sheet 1 trang:</strong> Tổng hợp toàn bộ công thức & sơ đồ quyết định của môn <strong>${MD.escapeHtml(subject.shortName)}</strong> — tối ưu sẵn để in hoặc xuất PDF ôn trước phòng thi.</div>
-          <button class="btn btn-primary btn-sm" id="printCheatBtn">In / Xuất PDF ngay</button>
+          <div><strong>Cheat Sheet 1 trang:</strong> Tổng hợp toàn bộ công thức & sơ đồ quyết định của môn <strong>${MD.escapeHtml(subject.shortName)}</strong> — tra cứu nhanh trước phòng thi hoặc tải bản sách PDF LaTeX đầy đủ của môn này.</div>
+          ${(() => {
+            const pdf = getSubjectPdf(subject.id);
+            return pdf
+              ? `<a class="btn btn-primary btn-sm" href="${pdf.href}" download="${pdf.file}" target="_blank" rel="noopener">Tải PDF môn ${MD.escapeHtml(subject.shortName)}</a>`
+              : "";
+          })()}
         </div>
 
         ${groups
@@ -767,7 +802,6 @@
         }
       `;
 
-      panel.querySelector("#printCheatBtn")?.addEventListener("click", () => window.print());
       MD.renderMath(panel);
       MD.wireCopyButtons(panel);
     } else if (tab === "exam") {
@@ -903,13 +937,16 @@
       ? "Bản web trực tuyến — slide PDF gốc (~225 MB) lưu ở máy cục bộ"
       : `Thư mục: ${subject.folderPath}`;
     const body = document.getElementById("filesDrawerBody");
-    const bookCard = `
-      <a class="file-row" href="assets/CamNang_HocKy2_PTIT.pdf" target="_blank" rel="noopener" style="border-color:var(--accent);background:var(--accent-soft);margin-bottom:10px;">
+    const pdf = getSubjectPdf(subject.id);
+    const bookCard = pdf
+      ? `
+      <a class="file-row" href="${pdf.href}" download="${pdf.file}" target="_blank" rel="noopener" style="border-color:var(--accent);background:var(--accent-soft);margin-bottom:10px;">
         <span class="file-ext" style="background:var(--accent);color:#fff;">PDF</span>
-        <span style="flex:1;"><strong>Cẩm nang Toàn tập Kì 2 (Sách LaTeX — cả 6 môn)</strong><br/><span style="font-size:0.78rem;color:var(--text-muted);">Tải / đọc trực tiếp trên web hoặc in đóng cuốn</span></span>
-        <span style="color:var(--accent);">↗</span>
+        <span style="flex:1;"><strong>Sách PDF LaTeX · ${window.StudyMD.escapeHtml(subject.name)}</strong><br/><span style="font-size:0.78rem;color:var(--text-muted);">Tải trọn bộ lý thuyết, bài tập, cheat sheet & đề thi riêng môn này</span></span>
+        <span style="color:var(--accent);">↓</span>
       </a>
-    `;
+    `
+      : "";
     const notice = remote
       ? `<div class="block-callout callout-note" style="margin:0 0 10px;">Slide bài giảng gốc (~225 MB) không đẩy lên GitHub/Vercel để giữ web tải nhanh. Mở <code>study-web/index.html</code> offline trên máy để nhấn mở trực tiếp từng tệp PDF bên dưới.</div>`
       : "";
@@ -1003,7 +1040,6 @@
     document.getElementById("mobileThemeBtn")?.addEventListener("click", () => {
       applyTheme(window.StudyStorage.getTheme() === "dark" ? "light" : "dark");
     });
-    document.getElementById("printPageBtn")?.addEventListener("click", () => window.print());
 
     document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
       document.getElementById("sidebar")?.classList.add("open");
