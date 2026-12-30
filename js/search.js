@@ -151,13 +151,15 @@
     const filtersEl = document.getElementById("searchSubjectFilters");
 
     function renderFilters() {
-      const subjects = Object.values(window.STUDY_SUBJECTS || {});
+      const ORDER = ["recsys", "bigdata", "nlp", "timeseries", "ir", "dl"];
+      const map = window.STUDY_SUBJECTS || {};
+      const subjects = ORDER.map((id) => map[id]).filter(Boolean);
       filtersEl.innerHTML =
-        `<button class="pill-btn ${selectedSubject === "ALL" ? "active" : ""}" data-sf="ALL" style="padding:4px 10px;font-size:0.75rem;">Cả 6 môn</button>` +
+        `<button class="search-filter-chip ${selectedSubject === "ALL" ? "active" : ""}" data-sf="ALL" style="--chip-accent:#2563eb;">Tất cả (6 môn)</button>` +
         subjects
           .map(
             (s) =>
-              `<button class="pill-btn ${selectedSubject === s.id ? "active" : ""}" data-sf="${s.id}" style="padding:4px 10px;font-size:0.75rem;">${window.StudyMD.escapeHtml(s.shortName)}</button>`
+              `<button class="search-filter-chip ${selectedSubject === s.id ? "active" : ""}" data-sf="${s.id}" style="--chip-accent:${s.accent};"><span class="subject-dot" style="background:${s.accent};width:7px;height:7px;"></span>${window.StudyMD.escapeHtml(s.shortName)}</button>`
           )
           .join("");
       filtersEl.querySelectorAll("[data-sf]").forEach((btn) => {

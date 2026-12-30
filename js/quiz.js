@@ -329,8 +329,6 @@
 
         ${list
           .map((q, idx) => {
-            const storeKey = `${subject.id}:eq:${q.id}`;
-            const isBm = window.StudyStorage.isBookmarked(storeKey);
             return `
               <div class="qa-card ${expandAll ? "open" : ""}" id="item-${q.id}">
                 <div class="qa-head">
@@ -343,7 +341,6 @@
                     <div class="qa-q-text">${window.StudyMD.renderMarkdown(q.question)}</div>
                   </div>
                   <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-                    <button class="ctrl-chip ${isBm ? "is-bookmarked" : ""}" data-eq-bm="${q.id}" title="Lưu câu hỏi khó">★</button>
                     <span class="btn btn-sm btn-ghost">Đáp án ▾</span>
                   </div>
                 </div>
@@ -382,26 +379,8 @@
         draw();
       });
       panelEl.querySelectorAll(".qa-head").forEach((head) => {
-        head.addEventListener("click", (e) => {
-          if (e.target.closest("[data-eq-bm]")) return;
+        head.addEventListener("click", () => {
           head.closest(".qa-card").classList.toggle("open");
-        });
-      });
-      panelEl.querySelectorAll("[data-eq-bm]").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const qid = btn.getAttribute("data-eq-bm");
-          const item = items.find((x) => x.id === qid);
-          const key = `${subject.id}:eq:${qid}`;
-          const saved = window.StudyStorage.toggleBookmark(key, {
-            subjectId: subject.id,
-            tab: "exam",
-            anchorId: `item-${qid}`,
-            title: (item ? item.question : qid).slice(0, 90),
-            type: "Câu hỏi ôn thi"
-          });
-          btn.classList.toggle("is-bookmarked", saved);
-          window.StudyRefreshBadges && window.StudyRefreshBadges();
         });
       });
     }

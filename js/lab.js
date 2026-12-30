@@ -4,16 +4,67 @@
    and KaTeX-rendered formulas so students can verify hand calculations!
    ========================================================================== */
 (function () {
-  const TOOLS = [
-    { id: "cf", subject: "Hệ Khuyến Nghị", title: "1. Pearson / Cosine & Dự đoán User-CF" },
-    { id: "metrics", subject: "RecSys & IR", title: "2. Precision@K, Recall@K, AP, DCG & nDCG" },
-    { id: "tfidf", subject: "IR & NLP", title: "3. TF-IDF & Xếp hạng Cosine" },
-    { id: "ngram", subject: "NLP", title: "4. Bigram Language Model (Laplace) & Perplexity" },
-    { id: "nb", subject: "NLP", title: "5. Naive Bayes Sentiment (Laplace)" },
-    { id: "ts", subject: "Chuỗi thời gian", title: "6. Nội suy, SMA, EMA, Sai phân & Sai số" },
-    { id: "mmds", subject: "Big Data (MMDS)", title: "7. LSH S-Curve, Bloom Filter & Luật kết hợp" },
-    { id: "pagerank", subject: "Big Data & IR", title: "8. PageRank Power Iteration (Taxation β)" },
-    { id: "dl", subject: "Học sâu", title: "9. CNN Output/Tham số & Softmax Temperature / CE" }
+  const LAB_SUBJECTS = [
+    {
+      id: "recsys",
+      name: "Hệ Khuyến Nghị",
+      accent: "#2563eb",
+      accentSoft: "rgba(37, 99, 235, 0.10)",
+      tools: [
+        { id: "cf", title: "Pearson / Cosine & Dự đoán User-CF" },
+        { id: "metrics", title: "Precision@K, Recall@K, AP, DCG & nDCG" }
+      ]
+    },
+    {
+      id: "bigdata",
+      name: "Dữ liệu lớn (MMDS)",
+      accent: "#d97706",
+      accentSoft: "rgba(217, 119, 6, 0.10)",
+      tools: [
+        { id: "mmds", title: "LSH S-Curve, Bloom Filter & Luật kết hợp" },
+        { id: "pagerank", title: "PageRank Power Iteration (Taxation β)" }
+      ]
+    },
+    {
+      id: "nlp",
+      name: "NLP",
+      accent: "#059669",
+      accentSoft: "rgba(5, 150, 105, 0.10)",
+      tools: [
+        { id: "ngram", title: "Bigram Language Model (Laplace) & Perplexity" },
+        { id: "nb", title: "Naive Bayes Sentiment (Laplace)" },
+        { id: "tfidf", title: "TF-IDF & Xếp hạng Cosine" }
+      ]
+    },
+    {
+      id: "timeseries",
+      name: "Chuỗi thời gian",
+      accent: "#7c3aed",
+      accentSoft: "rgba(124, 58, 237, 0.10)",
+      tools: [
+        { id: "ts", title: "Nội suy, SMA, EMA, Sai phân & Sai số" }
+      ]
+    },
+    {
+      id: "ir",
+      name: "Truy xuất thông tin",
+      accent: "#e11d48",
+      accentSoft: "rgba(225, 29, 72, 0.10)",
+      tools: [
+        { id: "tfidf", title: "TF-IDF & Xếp hạng Cosine" },
+        { id: "metrics", title: "Precision@K, Recall@K, AP, DCG & nDCG" },
+        { id: "pagerank", title: "PageRank Power Iteration (Taxation β)" }
+      ]
+    },
+    {
+      id: "dl",
+      name: "Học sâu",
+      accent: "#0891b2",
+      accentSoft: "rgba(8, 145, 178, 0.10)",
+      tools: [
+        { id: "dl", title: "CNN Output/Tham số (1×1) & Softmax Temperature / CE" }
+      ]
+    }
   ];
 
   const fmt = (n, d = 4) => (Number.isFinite(n) ? Number(n.toFixed(d)).toString() : "N/A");
@@ -873,30 +924,40 @@ very poor quality</textarea>
   }
 
   function renderLabPage(container) {
-    let activeTool = TOOLS[0].id;
+    let activeSubjectId = LAB_SUBJECTS[0].id;
+    let activeTool = LAB_SUBJECTS[0].tools[0].id;
 
     container.innerHTML = `
       <div class="subject-header">
         <div class="subject-breadcrumb">KÌ 2 · Study Hub / Phòng Lab Tính toán</div>
-        <h1 class="subject-title">Phòng Lab Tính toán Từng Bước</h1>
+        <h1 class="subject-title">Phòng Lab Tính toán Theo Môn</h1>
         <p class="subject-subtitle">
-          9 công cụ tính toán trực tiếp ngay trên trình duyệt (chạy 100% offline) giúp bạn kiểm chứng bài tính tay và hiểu sâu mọi công thức thi cử của cả 6 môn.
+          Chọn môn học bên dưới để mở đúng bộ công cụ tính toán từng bước (chạy 100% offline với công thức KaTeX).
         </p>
       </div>
 
-      <div class="lab-tabs" id="labTabs">
-        ${TOOLS.map(
-          (t) =>
-            `<button class="pill-btn ${t.id === activeTool ? "active" : ""}" data-lab-tool="${t.id}">${window.StudyMD.escapeHtml(t.title)}</button>`
+      <div class="lab-subject-grid" id="labSubjectGrid">
+        ${LAB_SUBJECTS.map(
+          (s) =>
+            `<button class="lab-subject-btn" data-lab-subject="${s.id}" style="--lab-accent:${s.accent};--lab-accent-soft:${s.accentSoft};">
+              <span class="subject-dot" style="background:${s.accent};width:10px;height:10px;flex-shrink:0;"></span>
+              <span class="lab-subject-info">
+                <span class="lab-subject-name">${window.StudyMD.escapeHtml(s.name)}</span>
+                <span class="lab-subject-count">${s.tools.length} công cụ</span>
+              </span>
+            </button>`
         ).join("")}
       </div>
 
+      <div class="lab-tabs" id="labTabs"></div>
       <div id="labStage"></div>
     `;
 
+    const tabsEl = container.querySelector("#labTabs");
     const stage = container.querySelector("#labStage");
-    function mount() {
-      container.querySelectorAll("[data-lab-tool]").forEach((b) => {
+
+    function renderTool() {
+      tabsEl.querySelectorAll("[data-lab-tool]").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-lab-tool") === activeTool);
       });
       if (activeTool === "cf") renderCF(stage);
@@ -910,14 +971,44 @@ very poor quality</textarea>
       else if (activeTool === "dl") renderDL(stage);
     }
 
-    container.querySelectorAll("[data-lab-tool]").forEach((btn) => {
+    function mountSubject() {
+      const subj = LAB_SUBJECTS.find((s) => s.id === activeSubjectId) || LAB_SUBJECTS[0];
+      document.documentElement.style.setProperty("--accent", subj.accent);
+      document.documentElement.style.setProperty("--accent-soft", subj.accentSoft);
+      container.querySelectorAll("[data-lab-subject]").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-lab-subject") === subj.id);
+      });
+      if (subj.tools.length > 1) {
+        tabsEl.style.display = "flex";
+        tabsEl.innerHTML = subj.tools
+          .map(
+            (t) =>
+              `<button class="pill-btn ${t.id === activeTool ? "active" : ""}" data-lab-tool="${t.id}">${window.StudyMD.escapeHtml(t.title)}</button>`
+          )
+          .join("");
+        tabsEl.querySelectorAll("[data-lab-tool]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeTool = btn.getAttribute("data-lab-tool");
+            renderTool();
+          });
+        });
+      } else {
+        tabsEl.style.display = "none";
+        tabsEl.innerHTML = "";
+      }
+      renderTool();
+    }
+
+    container.querySelectorAll("[data-lab-subject]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeTool = btn.getAttribute("data-lab-tool");
-        mount();
+        activeSubjectId = btn.getAttribute("data-lab-subject");
+        const subj = LAB_SUBJECTS.find((s) => s.id === activeSubjectId) || LAB_SUBJECTS[0];
+        activeTool = subj.tools[0].id;
+        mountSubject();
       });
     });
 
-    mount();
+    mountSubject();
   }
 
   window.StudyLab = { renderLabPage };

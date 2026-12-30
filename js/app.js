@@ -104,9 +104,6 @@
     document.querySelectorAll(".sidebar-nav [data-route]").forEach((btn) => {
       btn.classList.toggle("active", btn.getAttribute("data-route") === currentRoute.page);
     });
-
-    const bmBadge = document.getElementById("bookmarkCountBadge");
-    if (bmBadge) bmBadge.textContent = String(window.StudyStorage.getBookmarkCount());
   }
   window.StudyRefreshBadges = renderSidebarSubjects;
 
@@ -246,32 +243,14 @@
     }
   }
 
-  /* ---------- Interactive Item Controls (Done / Bookmark / Note) ---------- */
-  function renderItemControls(storeKey, meta) {
+  /* ---------- Interactive Item Controls (Done) ---------- */
+  function renderItemControls(storeKey) {
     const done = window.StudyStorage.isDone(storeKey);
-    const bm = window.StudyStorage.isBookmarked(storeKey);
-    const note = window.StudyStorage.getNote(storeKey);
     return `
       <div class="item-controls">
         <button class="ctrl-chip ${done ? "is-done" : ""}" data-act-done="${storeKey}" title="Đánh dấu đã học xong">
           ${done ? "✓ Đã học" : "○ Đánh dấu xong"}
         </button>
-        <button class="ctrl-chip ${bm ? "is-bookmarked" : ""}" data-act-bm="${storeKey}" data-bm-meta="${window.StudyMD.escapeHtml(JSON.stringify(meta))}" title="Đánh dấu cần ôn kỹ">
-          ${bm ? "★ Đã lưu" : "☆ Lưu"}
-        </button>
-        <button class="ctrl-chip ${note ? "has-note" : ""}" data-act-note="${storeKey}" title="Ghi chú cá nhân">
-          ✎ ${note ? "Có ghi chú" : "Ghi chú"}
-        </button>
-      </div>
-    `;
-  }
-
-  function renderNoteBox(storeKey) {
-    const note = window.StudyStorage.getNote(storeKey);
-    return `
-      <div class="note-box" id="notebox-${storeKey.replace(/[^a-zA-Z0-9_-]/g, "_")}">
-        <textarea data-note-input="${storeKey}" placeholder="Viết ghi chú cá nhân, mẹo riêng hoặc phần thầy/cô nhấn mạnh trên lớp (tự động lưu)...">${window.StudyMD.escapeHtml(note)}</textarea>
-        <div class="note-box-hint">Tự động lưu trên trình duyệt của bạn · Xem lại tại mục "Đã lưu & Ghi chú".</div>
       </div>
     `;
   }
@@ -284,42 +263,6 @@
         btn.classList.toggle("is-done", nowDone);
         btn.textContent = nowDone ? "✓ Đã học" : "○ Đánh dấu xong";
         renderSidebarSubjects();
-      });
-    });
-
-    root.querySelectorAll("[data-act-bm]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-act-bm");
-        const meta = JSON.parse(btn.getAttribute("data-bm-meta") || "{}");
-        const saved = window.StudyStorage.toggleBookmark(key, meta);
-        btn.classList.toggle("is-bookmarked", saved);
-        btn.textContent = saved ? "★ Đã lưu" : "☆ Lưu";
-        renderSidebarSubjects();
-        showToast(saved ? "Đã thêm vào mục Đã lưu" : "Đã bỏ khỏi mục Đã lưu");
-      });
-    });
-
-    root.querySelectorAll("[data-act-note]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-act-note");
-        const box = document.getElementById(`notebox-${key.replace(/[^a-zA-Z0-9_-]/g, "_")}`);
-        if (box) {
-          box.classList.toggle("open");
-          if (box.classList.contains("open")) box.querySelector("textarea")?.focus();
-        }
-      });
-    });
-
-    root.querySelectorAll("[data-note-input]").forEach((ta) => {
-      ta.addEventListener("input", () => {
-        const key = ta.getAttribute("data-note-input");
-        window.StudyStorage.setNote(key, ta.value);
-        const btn = root.querySelector(`[data-act-note="${key}"]`);
-        if (btn) {
-          const has = !!ta.value.trim();
-          btn.classList.toggle("has-note", has);
-          btn.textContent = has ? "✎ Có ghi chú" : "✎ Ghi chú";
-        }
       });
     });
   }
@@ -534,15 +477,8 @@
                       : ""
                   }
                 </div>
-                ${renderItemControls(storeKey, {
-                  subjectId: subject.id,
-                  tab: "theory",
-                  anchorId: `ch-${ch.id}`,
-                  title: `${ch.number}: ${ch.title}`,
-                  type: "Lý thuyết"
-                })}
+                ${renderItemControls(storeKey)}
               </div>
-              ${renderNoteBox(storeKey)}
               <div class="chapter-body">
                 ${(ch.keyPoints || [])
                   .map(
@@ -585,15 +521,8 @@
                   </div>
                   <h2 class="chapter-title">${MD.escapeHtml(ex.title)}</h2>
                 </div>
-                ${renderItemControls(storeKey, {
-                  subjectId: subject.id,
-                  tab: "exercises",
-                  anchorId: `ex-${ex.id}`,
-                  title: `${ex.tag}: ${ex.title}`,
-                  type: "Cách làm bài tập"
-                })}
+                ${renderItemControls(storeKey)}
               </div>
-              ${renderNoteBox(storeKey)}
 
               <div class="exercise-section">
                 <div class="ex-label">1. Nhận diện dạng bài</div>
@@ -808,120 +737,6 @@
     }
   }
 
-  function renderBookmarksPage(mainEl) {
-    setAccent("#2563eb", "rgba(37, 99, 235, 0.10)");
-    setTOC([]);
-    const bms = window.StudyStorage.getBookmarks();
-    const notes = window.StudyStorage.getAllNotes();
-    const subjectsMap = window.STUDY_SUBJECTS || {};
-
-    mainEl.innerHTML = `
-      <div class="subject-header">
-        <div class="subject-header-top">
-          <div>
-            <div class="subject-breadcrumb">KÌ 2 · Study Hub / Cá nhân hóa</div>
-            <h1 class="subject-title">Mục đã lưu & Ghi chú cá nhân</h1>
-            <p class="subject-subtitle">Toàn bộ tiến độ, mục đánh dấu "Cần ôn kỹ" và ghi chú của bạn được lưu cục bộ trên trình duyệt.</p>
-          </div>
-          <div class="subject-actions">
-            <button class="btn btn-sm" id="exportDataBtn">Xuất sao lưu (.json)</button>
-            <label class="btn btn-sm" style="cursor:pointer;">
-              Nhập sao lưu
-              <input type="file" id="importDataInput" accept=".json" style="display:none;" />
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-heading"><h2>Mục đánh dấu cần ôn kỹ (${bms.length})</h2></div>
-      ${
-        !bms.length
-          ? `<div class="exam-profile-card"><p style="margin:0;color:var(--text-muted);">Bạn chưa đánh dấu mục nào. Hãy nhấn nút <strong>☆ Lưu</strong> ở bất kỳ chương lý thuyết, dạng bài tập hay câu hỏi thi nào để gom vào đây ôn tập nước rút.</p></div>`
-          : bms
-              .map((b) => {
-                const subj = subjectsMap[b.subjectId];
-                return `
-                  <div class="mcq-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-                    <div>
-                      <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
-                        ${subj ? `<span class="badge" style="background:${subj.accentSoft};color:${subj.accent};">${window.StudyMD.escapeHtml(subj.shortName)}</span>` : ""}
-                        <span class="badge badge-neutral">${window.StudyMD.escapeHtml(b.type || "Mục đã lưu")}</span>
-                      </div>
-                      <strong>${window.StudyMD.escapeHtml(b.title)}</strong>
-                    </div>
-                    <div style="display:flex;gap:6px;">
-                      <button class="btn btn-sm btn-primary" data-jump-bm="${window.StudyMD.escapeHtml(JSON.stringify(b))}">Mở ngay →</button>
-                      <button class="btn btn-sm" data-del-bm="${window.StudyMD.escapeHtml(b.key)}">Xóa</button>
-                    </div>
-                  </div>
-                `;
-              })
-              .join("")
-      }
-
-      <div class="section-heading"><h2>Ghi chú cá nhân (${notes.length})</h2></div>
-      ${
-        !notes.length
-          ? `<div class="exam-profile-card"><p style="margin:0;color:var(--text-muted);">Chưa có ghi chú nào. Nhấn <strong>✎ Ghi chú</strong> trong từng chương hoặc dạng bài tập để lưu lại điểm thầy cô nhấn mạnh.</p></div>`
-          : notes
-              .map((n) => {
-                const parts = n.key.split(":");
-                const subj = subjectsMap[parts[0]];
-                return `
-                  <div class="mcq-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                      <span class="badge badge-accent">${subj ? window.StudyMD.escapeHtml(subj.shortName) : parts[0]} · ${window.StudyMD.escapeHtml(parts.slice(1).join(" / "))}</span>
-                    </div>
-                    <div style="white-space:pre-wrap;font-size:0.9rem;">${window.StudyMD.escapeHtml(n.text)}</div>
-                  </div>
-                `;
-              })
-              .join("")
-      }
-    `;
-
-    mainEl.querySelectorAll("[data-jump-bm]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const b = JSON.parse(btn.getAttribute("data-jump-bm"));
-        navigate({ page: "subject", subjectId: b.subjectId, tab: b.tab || "theory" }, b.anchorId);
-      });
-    });
-    mainEl.querySelectorAll("[data-del-bm]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        window.StudyStorage.toggleBookmark(btn.getAttribute("data-del-bm"), {});
-        renderSidebarSubjects();
-        renderBookmarksPage(mainEl);
-      });
-    });
-    mainEl.querySelector("#exportDataBtn")?.addEventListener("click", () => {
-      const blob = new Blob([window.StudyStorage.exportJSON()], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "ptit-ki2-study-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Đã xuất tệp sao lưu JSON");
-    });
-    mainEl.querySelector("#importDataInput")?.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          window.StudyStorage.importJSON(String(reader.result));
-          applyTheme(window.StudyStorage.getTheme());
-          renderSidebarSubjects();
-          renderBookmarksPage(mainEl);
-          showToast("Đã khôi phục dữ liệu thành công!");
-        } catch (err) {
-          showToast("Tệp JSON không hợp lệ!");
-        }
-      };
-      reader.readAsText(file);
-    });
-  }
-
   function closeMobilePanels() {
     document.getElementById("sidebar")?.classList.remove("open");
     document.getElementById("backdrop")?.classList.remove("show");
@@ -941,9 +756,6 @@
       setTOC([]);
       window.StudyLab.renderLabPage(mainEl);
       history.replaceState(null, "", "#lab");
-    } else if (currentRoute.page === "bookmarks") {
-      renderBookmarksPage(mainEl);
-      history.replaceState(null, "", "#bookmarks");
     } else if (currentRoute.page === "subject") {
       const subj = (window.STUDY_SUBJECTS || {})[currentRoute.subjectId];
       if (!subj) {
@@ -972,7 +784,6 @@
   function parseInitialHash() {
     const h = (location.hash || "#home").replace(/^#/, "");
     if (h === "lab") return { page: "lab" };
-    if (h === "bookmarks") return { page: "bookmarks" };
     const m = h.match(/^subject\/([^/]+)(?:\/([^/]+))?$/);
     if (m && window.STUDY_SUBJECTS && window.STUDY_SUBJECTS[m[1]]) {
       return { page: "subject", subjectId: m[1], tab: m[2] || "theory" };
