@@ -1,6 +1,6 @@
 /* ==========================================================================
    Phòng Lab Tính toán (Interactive Step-by-Step Exam Calculators)
-   8 live calculators spanning all 5 subjects with full worked intermediate steps
+   9 live calculators spanning all 6 subjects with full worked intermediate steps
    and KaTeX-rendered formulas so students can verify hand calculations!
    ========================================================================== */
 (function () {
@@ -923,6 +923,291 @@ very poor quality</textarea>
     runSm();
   }
 
+  const TOOL_FORMULAS = {
+    cf: {
+      title: "Công thức Pearson, Cosine & Dự đoán User-based CF",
+      items: [
+        {
+          name: "Độ tương đồng Pearson",
+          latex: "\\text{sim}_P(u,v) = \\frac{\\sum_{i \\in I_{uv}} (r_{ui} - \\bar{r}_{u,co})(r_{vi} - \\bar{r}_{v,co})}{\\sqrt{\\sum_{i \\in I_{uv}} (r_{ui} - \\bar{r}_{u,co})^2}\\sqrt{\\sum_{i \\in I_{uv}} (r_{vi} - \\bar{r}_{v,co})^2}}",
+          note: "Khử thiên lệch thang chấm khắt khe/dễ dãi của từng người dùng."
+        },
+        {
+          name: "Độ tương đồng Cosine (trên tập đồng đánh giá)",
+          latex: "\\text{sim}_C(u,v) = \\frac{\\sum_{i \\in I_{uv}} r_{ui}\\, r_{vi}}{\\sqrt{\\sum_{i \\in I_{uv}} r_{ui}^2}\\sqrt{\\sum_{i \\in I_{uv}} r_{vi}^2}}",
+          note: "Đo góc giữa hai vector rating trên các item cả hai cùng đánh giá."
+        },
+        {
+          name: "Dự đoán Rating (Mean-centered User-CF)",
+          latex: "\\hat{r}_{ui} = \\bar{r}_u + \\frac{\\sum_{v \\in N(u)} \\text{sim}(u,v)(r_{vi} - \\bar{r}_v)}{\\sum_{v \\in N(u)} |\\text{sim}(u,v)|}",
+          note: "Phòng lab minh họa với 1 neighbor $v$ nên $N(u) = \\{v\\}$.",
+          span: true
+        }
+      ],
+      legend: [
+        "$I_{uv}$: tập các item cả user $u$ và $v$ đều đã đánh giá",
+        "$\\bar{r}_{u,co},\\,\\bar{r}_{v,co}$: trung bình rating trên tập đồng đánh giá $I_{uv}$",
+        "$\\bar{r}_u,\\,\\bar{r}_v$: trung bình trên toàn bộ item đã đánh giá của mỗi user",
+        "$r_{vi}$: điểm thực tế neighbor $v$ chấm cho item $i$"
+      ]
+    },
+    metrics: {
+      title: "Công thức Đánh giá Xếp hạng Top-K (Precision, Recall, F1, AP, nDCG)",
+      items: [
+        {
+          name: "Precision@K, Recall@K & F1-score",
+          latex: "P@K = \\frac{|\\text{Rel} \\cap \\text{Top}_K|}{K}, \\quad R@K = \\frac{|\\text{Rel} \\cap \\text{Top}_K|}{|\\text{Rel}|}, \\quad F_1 = \\frac{2\\,P\\,R}{P + R}",
+          note: "Đếm mọi vị trí có mức liên quan $rel_i > 0$ là 1 hit."
+        },
+        {
+          name: "Average Precision (AP)",
+          latex: "\\text{AP} = \\frac{1}{|\\text{Rel}|} \\sum_{k=1}^{K} P@k \\cdot \\mathbb{1}[rel_k > 0]",
+          note: "Chỉ cộng $P@k$ tại các hạng liên quan, rồi chia tổng số item đúng thực tế."
+        },
+        {
+          name: "DCG@K (dạng tuyến tính & dạng mũ)",
+          latex: "\\text{DCG}@K = \\sum_{i=1}^{K} \\frac{rel_i}{\\log_2(i+1)}, \\qquad \\text{DCG}_{\\text{exp}}@K = \\sum_{i=1}^{K} \\frac{2^{rel_i}-1}{\\log_2(i+1)}",
+          note: "Dạng mũ nhấn mạnh sự khác biệt giữa item rất liên quan và ít liên quan."
+        },
+        {
+          name: "nDCG@K (chuẩn hóa theo xếp hạng lý tưởng)",
+          latex: "\\text{nDCG}@K = \\frac{\\text{DCG}@K}{\\text{IDCG}@K}",
+          note: "$\\text{IDCG}@K$ là DCG tính sau khi sắp xếp lại vector $rel$ giảm dần."
+        }
+      ],
+      legend: [
+        "$K$: số lượng kết quả đầu danh sách Top-K",
+        "$|\\text{Rel}|$: tổng số item đúng thực tế (Total Relevant)",
+        "$rel_i$: điểm liên quan tại vị trí thứ $i$ ($i$ bắt đầu từ 1)",
+        "$\\log_2(i+1)$: hệ số chiết khấu vị trí (hạng càng thấp chiết khấu càng lớn)"
+      ]
+    },
+    tfidf: {
+      title: "Công thức Trọng số TF-IDF & Xếp hạng Cosine",
+      items: [
+        {
+          name: "Term Frequency (TF) theo 3 quy ước",
+          latex: "\\text{tf}_{t,d} = \\begin{cases} c_{t,d} & (\\text{TF thô}) \\\\ c_{t,d} / |d| & (\\text{TF chuẩn hóa}) \\\\ 1 + \\log_{10}(c_{t,d}) & (\\text{Log-TF, } c_{t,d}>0) \\end{cases}",
+          note: "Với $c_{t,d} = 0$ thì luôn gán $\\text{tf}_{t,d} = 0$."
+        },
+        {
+          name: "Inverse Document Frequency (IDF) & Trọng số",
+          latex: "\\text{idf}_t = \\log_b\\!\\left(\\frac{N}{\\text{df}_t}\\right), \\qquad w_{t,d} = \\text{tf}_{t,d} \\cdot \\text{idf}_t",
+          note: "Dùng cơ số $b=10$ (hoặc $b=2$ ở chế độ TF chuẩn hóa)."
+        },
+        {
+          name: "Cosine Similarity giữa Query $Q$ và Document $D$",
+          latex: "\\cos(Q, D) = \\frac{Q \\cdot D}{\\|Q\\|\\,\\|D\\|} = \\frac{\\sum_{t \\in V} w_{t,Q}\\,w_{t,D}}{\\sqrt{\\sum_{t \\in V} w_{t,Q}^2}\\sqrt{\\sum_{t \\in V} w_{t,D}^2}}",
+          note: "Xếp hạng tài liệu theo giá trị $\\cos(Q, D)$ từ cao xuống thấp.",
+          span: true
+        }
+      ],
+      legend: [
+        "$N$: tổng số tài liệu trong tập dữ liệu",
+        "$\\text{df}_t$: số tài liệu có chứa từ $t$",
+        "$c_{t,d}$: số lần từ $t$ xuất hiện trong tài liệu $d$",
+        "$|d|$: tổng số từ (token) của tài liệu $d$"
+      ]
+    },
+    ngram: {
+      title: "Công thức Mô hình Ngôn ngữ Bigram, Laplace & Perplexity",
+      items: [
+        {
+          name: "Bigram thô (MLE)",
+          latex: "P_{\\text{thô}}(w_i \\mid w_{i-1}) = \\frac{C(w_{i-1}, w_i)}{C(w_{i-1})}",
+          note: "Bị bằng $0$ ngay khi gặp cặp từ chưa từng xuất hiện trong corpus."
+        },
+        {
+          name: "Làm trơn Laplace (Add-1 Smoothing)",
+          latex: "P_{\\text{Laplace}}(w_i \\mid w_{i-1}) = \\frac{C(w_{i-1}, w_i) + 1}{C(w_{i-1}) + |V|}",
+          note: "Cộng $1$ vào tử và $|V|$ vào mẫu để loại bỏ xác suất $0$."
+        },
+        {
+          name: "Xác suất câu & Perplexity",
+          latex: "P(W) = \\prod_{i=1}^{N} P(w_i \\mid w_{i-1}), \\qquad \\text{PP}(W) = P(W)^{-1/N}",
+          note: "Perplexity càng nhỏ thì mô hình ngôn ngữ dự đoán câu càng tốt.",
+          span: true
+        }
+      ],
+      legend: [
+        "$C(w_{i-1}, w_i)$: số lần cặp từ liên tiếp xuất hiện trong corpus",
+        "$C(w_{i-1})$: số lần từ đứng trước $w_{i-1}$ xuất hiện",
+        "$|V|$: kích thước từ vựng (chuẩn đề cương gồm `</s>`, bỏ `<s>`)",
+        "$N$: số bước chuyển bigram của câu kiểm tra (tính cả token kết thúc `</s>`)"
+      ]
+    },
+    nb: {
+      title: "Công thức Phân loại Văn bản Multinomial Naive Bayes (Laplace)",
+      items: [
+        {
+          name: "Xác suất tiền nghiệm (Prior)",
+          latex: "P(c) = \\frac{N_c}{N}",
+          note: "Tỉ lệ số tài liệu thuộc lớp $c$ trên tổng số tài liệu huấn luyện."
+        },
+        {
+          name: "Xác suất có điều kiện (Likelihood + Laplace)",
+          latex: "P(w \\mid c) = \\frac{C(w, c) + 1}{L_c + |V|}",
+          note: "Trong đó $L_c = \\sum_{w' \\in V} C(w', c)$ là tổng số từ trong lớp $c$."
+        },
+        {
+          name: "Quy tắc quyết định MAP",
+          latex: "\\hat{c} = \\arg\\max_{c \\in \\{\\text{Pos},\\text{Neg}\\}} \\left[ P(c) \\prod_{w \\in d} P(w \\mid c) \\right]",
+          note: "Có thể lấy $\\log$ để biến tích thành tổng, tránh tràn số dưới (underflow).",
+          span: true
+        }
+      ],
+      legend: [
+        "$N_c, N$: số tài liệu lớp $c$ và tổng số tài liệu huấn luyện",
+        "$C(w, c)$: số lần từ $w$ xuất hiện trong toàn bộ tài liệu lớp $c$",
+        "$L_c$: tổng số lượt từ (tokens) của lớp $c$",
+        "$|V|$: số từ phân biệt trong từ vựng hợp của cả hai lớp"
+      ]
+    },
+    ts: {
+      title: "Công thức Nội suy, Làm mịn SMA / EMA, Sai phân & Sai số dự báo",
+      items: [
+        {
+          name: "Nội suy tuyến tính (Linear Interpolation)",
+          latex: "Y_t = Y_a + \\frac{t - a}{b - a}(Y_b - Y_a)",
+          note: "Điền giá trị thiếu tại $t$ giữa hai điểm quan sát gần nhất $a < t < b$."
+        },
+        {
+          name: "Trung bình trượt đơn giản (SMA) & Sai phân bậc 1",
+          latex: "\\text{SMA}_t(k) = \\frac{1}{k}\\sum_{j=t-k+1}^{t} Y_j, \\qquad \\Delta Y_t = Y_t - Y_{t-1}",
+          note: "Sai phân giúp khử xu thế tuyến tính để chuỗi tiến gần tính dừng."
+        },
+        {
+          name: "Làm mịn mũ (EMA)",
+          latex: "\\text{EMA}_1 = Y_1, \\qquad \\text{EMA}_t = \\alpha Y_t + (1 - \\alpha)\\text{EMA}_{t-1}",
+          note: "Mẹo quy đổi từ cửa sổ $k$: $\\alpha = \\frac{2}{k+1}$. $\\alpha$ càng lớn càng bám sát $Y_t$."
+        },
+        {
+          name: "Đánh giá dự báo 1 bước ($\\hat{Y}_t = \\text{EMA}_{t-1}$)",
+          latex: "\\text{MAE} = \\frac{1}{n}\\sum |e_t|, \\; \\text{MSE} = \\frac{1}{n}\\sum e_t^2, \\; \\text{RMSE} = \\sqrt{\\text{MSE}}, \\; \\text{MAPE} = \\frac{100\\%}{n}\\sum \\left|\\frac{e_t}{Y_t}\\right|",
+          note: "Với $e_t = Y_t - \\hat{Y}_t$, tính trên $n = T - 1$ điểm từ $t=2$ đến $T$."
+        }
+      ],
+      legend: [
+        "$k$: độ rộng cửa sổ trượt của SMA",
+        "$\\alpha \\in (0, 1)$: hệ số làm mịn mũ EMA",
+        "$Y_t,\\,\\hat{Y}_t$: giá trị thực tế và giá trị dự báo tại thời điểm $t$",
+        "$e_t$: sai số dự báo $Y_t - \\hat{Y}_t$"
+      ]
+    },
+    mmds: {
+      title: "Công thức LSH S-Curve, Bloom Filter & Luật kết hợp",
+      items: [
+        {
+          name: "A. LSH Banding & Ngưỡng S-Curve",
+          latex: "p(s) = 1 - (1 - s^r)^b, \\qquad t \\approx \\left(\\frac{1}{b}\\right)^{1/r}",
+          note: "Số hàng chữ ký MinHash tổng cộng là $n_{\\text{sig}} = b \\cdot r$."
+        },
+        {
+          name: "B. Bloom Filter (False Positive & $k$ tối ưu)",
+          latex: "P_{\\text{FP}} \\approx \\left(1 - e^{-km/n}\\right)^k, \\qquad k^* = \\frac{n}{m}\\ln 2",
+          note: "Không bao giờ có âm tính giả (False Negative = 0)."
+        },
+        {
+          name: "C. Luật kết hợp $A \\to B$",
+          latex: "\\text{Sup} = \\frac{|A \\cup B|}{N}, \\quad \\text{Conf} = \\frac{|A \\cup B|}{|A|}, \\quad \\text{Lift} = \\frac{\\text{Conf}}{P(B)}, \\quad \\text{Int} = \\text{Conf} - P(B)",
+          note: "$\\text{Lift} > 1$: tương quan dương · $\\text{Lift} = 1$: độc lập · $\\text{Lift} < 1$: tương quan âm.",
+          span: true
+        }
+      ],
+      legend: [
+        "$b, r, s$: số band, số dòng/band và độ tương đồng Jaccard",
+        "$n, m, k$: số bit mảng Bloom, số phần tử chèn và số hàm băm",
+        "$N$: tổng số giao dịch (giỏ hàng)",
+        "$P(B) = |B| / N$: xác suất (support) xuất hiện của vế phải $B$"
+      ]
+    },
+    pagerank: {
+      title: "Công thức PageRank Power Iteration (Taxation & Dead End)",
+      items: [
+        {
+          name: "Vector khởi tạo đều & Ma trận chuyển xác suất $M$",
+          latex: "r^{(0)} = \\begin{bmatrix} 1/n & \\cdots & 1/n \\end{bmatrix}^\\top, \\qquad M_{vu} = \\begin{cases} 1/\\deg^+(u) & (u \\to v) \\\\ 0 & (\\text{ngược lại}) \\end{cases}",
+          note: "Mỗi đỉnh $u$ chia đều điểm của mình cho $\\deg^+(u)$ cạnh đi ra."
+        },
+        {
+          name: "Cập nhật Power Iteration có Taxation $\\beta$ và Dead End",
+          latex: "r^{(t)} = \\beta M r^{(t-1)} + \\frac{\\beta\\,d^{(t-1)}}{n}\\mathbf{1} + \\frac{1 - \\beta}{n}\\mathbf{1}",
+          note: "Với $d^{(t-1)} = \\sum_{u \\in \\text{DeadEnd}} r_u^{(t-1)}$ tự động phân bổ đều điểm rò rỉ tại các đỉnh cụt."
+        }
+      ],
+      legend: [
+        "$n$: tổng số đỉnh trong đồ thị có hướng",
+        "$\\beta \\in (0, 1]$: hệ số bám liên kết (thường $0.85$; nhập $1$ để tắt Taxation)",
+        "$\\deg^+(u)$: bậc ra (số cạnh đi ra) của đỉnh $u$",
+        "$\\mathbf{1}$: vector cột gồm toàn số $1$ kích thước $n$"
+      ]
+    },
+    dl: {
+      title: "Công thức Conv2D, Bottleneck 1×1 & Softmax Temperature / Cross-Entropy",
+      items: [
+        {
+          name: "Kích thước đầu ra Conv2D",
+          latex: "H_{\\text{out}} = \\left\\lfloor \\frac{H + 2p - k}{s} \\right\\rfloor + 1, \\qquad W_{\\text{out}} = \\left\\lfloor \\frac{W + 2p - k}{s} \\right\\rfloor + 1",
+          note: "Tensor đầu ra có kích thước $(C_{\\text{out}},\\, H_{\\text{out}},\\, W_{\\text{out}})$."
+        },
+        {
+          name: "Số tham số: Trực tiếp vs Bottleneck 1×1",
+          latex: "P_{\\text{direct}} = C_{\\text{out}}(C_{\\text{in}}k^2 + 1), \\qquad P_{1\\times 1} = C_{\\text{mid}}(C_{\\text{in}} + 1) + C_{\\text{out}}(C_{\\text{mid}}k^2 + 1)",
+          note: "Không tính bias thì bỏ các số $+1$ (chỉ còn $C_{\\text{in}} C_{\\text{out}} k^2$)."
+        },
+        {
+          name: "Stable Softmax (có Temperature $\\tau$)",
+          latex: "\\hat{y}_i = \\frac{e^{(o_i - m)/\\tau}}{\\sum_j e^{(o_j - m)/\\tau}}, \\qquad m = \\max_j o_j",
+          note: "Trừ $m = \\max o_j$ trước khi lấy mũ giúp tránh tràn số (overflow)."
+        },
+        {
+          name: "Cross-Entropy Loss & Gradient theo Logit",
+          latex: "L = -\\ln(\\hat{y}_y), \\qquad \\frac{\\partial L}{\\partial o_i} = \\frac{\\hat{y}_i - \\mathbb{1}[i = y]}{\\tau}",
+          note: "Tổng mọi gradient $\\sum_i \\frac{\\partial L}{\\partial o_i}$ luôn bằng $0$."
+        }
+      ],
+      legend: [
+        "$H, W, C_{\\text{in}}, C_{\\text{out}}$: chiều cao, chiều rộng, số kênh vào và số filter ra",
+        "$k, p, s$: kích thước kernel $k\\times k$, padding mỗi bên và stride",
+        "$C_{\\text{mid}}$: số kênh trung gian sau lớp nén $1\\times 1$",
+        "$o_i, \\tau, y$: logit lớp $i$, nhiệt độ $\\tau > 0$ và chỉ số lớp đúng"
+      ]
+    }
+  };
+
+  function renderFormulaCard(toolId) {
+    const spec = TOOL_FORMULAS[toolId];
+    if (!spec) return "";
+    const itemsHtml = spec.items
+      .map(
+        (it) => `
+        <div class="lab-formula-item${it.span ? " span-all" : ""}">
+          <div class="lab-formula-name">${window.StudyMD.renderInline(it.name)}</div>
+          <div class="lab-formula-math">${window.StudyMD.renderLatexDisplay(it.latex)}</div>
+          ${it.note ? `<div class="lab-formula-note">${window.StudyMD.renderInline(it.note)}</div>` : ""}
+        </div>`
+      )
+      .join("");
+    const legendHtml = spec.legend && spec.legend.length
+      ? `<ul class="lab-formula-legend">${spec.legend.map((l) => `<li>${window.StudyMD.renderInline(l)}</li>`).join("")}</ul>`
+      : "";
+    return `
+      <div class="lab-formula-card" id="labFormulaCard">
+        <div class="lab-formula-head" data-formula-toggle="1" role="button" tabindex="0" aria-expanded="true">
+          <div class="lab-formula-title-wrap">
+            <span class="lab-formula-eyebrow">Công thức tổng quát &amp; Ký hiệu</span>
+            <span class="lab-formula-title">${window.StudyMD.renderInline(spec.title)}</span>
+          </div>
+          <button type="button" class="lab-formula-toggle" id="labFormulaToggleBtn">Ẩn công thức</button>
+        </div>
+        <div class="lab-formula-body">
+          <div class="lab-formula-grid">${itemsHtml}</div>
+          ${legendHtml}
+        </div>
+      </div>
+    `;
+  }
+
   function renderLabPage(container) {
     let activeSubjectId = LAB_SUBJECTS[0].id;
     let activeTool = LAB_SUBJECTS[0].tools[0].id;
@@ -950,16 +1235,44 @@ very poor quality</textarea>
       </div>
 
       <div class="lab-tabs" id="labTabs"></div>
+      <div id="labFormulaWrap"></div>
       <div id="labStage"></div>
     `;
 
     const tabsEl = container.querySelector("#labTabs");
+    const formulaWrap = container.querySelector("#labFormulaWrap");
     const stage = container.querySelector("#labStage");
 
     function renderTool() {
       tabsEl.querySelectorAll("[data-lab-tool]").forEach((b) => {
         b.classList.toggle("active", b.getAttribute("data-lab-tool") === activeTool);
       });
+
+      formulaWrap.innerHTML = renderFormulaCard(activeTool);
+      const card = formulaWrap.querySelector("#labFormulaCard");
+      const head = formulaWrap.querySelector("[data-formula-toggle]");
+      const btn = formulaWrap.querySelector("#labFormulaToggleBtn");
+      if (card && head && btn) {
+        const toggle = () => {
+          const collapsed = card.classList.toggle("collapsed");
+          head.setAttribute("aria-expanded", String(!collapsed));
+          btn.textContent = collapsed ? "Hiện công thức" : "Ẩn công thức";
+        };
+        head.addEventListener("click", (e) => {
+          if (e.target.closest(".lab-formula-toggle")) {
+            e.preventDefault();
+          }
+          toggle();
+        });
+        head.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      }
+      window.StudyMD.renderMath(formulaWrap);
+
       if (activeTool === "cf") renderCF(stage);
       else if (activeTool === "metrics") renderMetrics(stage);
       else if (activeTool === "tfidf") renderTfIdf(stage);
@@ -969,6 +1282,8 @@ very poor quality</textarea>
       else if (activeTool === "mmds") renderMMDS(stage);
       else if (activeTool === "pagerank") renderPageRank(stage);
       else if (activeTool === "dl") renderDL(stage);
+
+      window.StudyMD.renderMath(stage);
     }
 
     function mountSubject() {
