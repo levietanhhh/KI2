@@ -245,11 +245,17 @@
     }
   }
 
-  /* ---------- Interactive Item Controls (Done) ---------- */
-  function renderItemControls(storeKey) {
+  /* ---------- Interactive Item Controls (TTS + Done) ---------- */
+  function renderItemControls(storeKey, ttsChapterId) {
     const done = window.StudyStorage.isDone(storeKey);
+    const ttsBtn = ttsChapterId
+      ? `<button class="ctrl-chip tts-play-chip no-print" data-tts-play-ch="${window.StudyMD.escapeHtml(ttsChapterId)}" title="Nghe đọc bài giảng chương này (bấm vào bất kỳ từ nào để đọc từ đó)">
+          <span class="tts-chip-icon">▶</span> <span class="tts-chip-label">Nghe chương</span>
+        </button>`
+      : "";
     return `
       <div class="item-controls">
+        ${ttsBtn}
         <button class="ctrl-chip ${done ? "is-done" : ""}" data-act-done="${storeKey}" title="Đánh dấu đã học xong">
           ${done ? "✓ Đã học" : "○ Đánh dấu xong"}
         </button>
@@ -479,7 +485,7 @@
                       : ""
                   }
                 </div>
-                ${renderItemControls(storeKey)}
+                ${renderItemControls(storeKey, `ch-${ch.id}`)}
               </div>
               <div class="chapter-body">
                 ${(ch.keyPoints || [])
@@ -501,6 +507,7 @@
       MD.renderMath(panel);
       MD.wireCopyButtons(panel);
       wireItemControls(panel);
+      if (window.StudyTTS) window.StudyTTS.prepareChapters(panel);
     } else if (tab === "exercises") {
       const guides = subject.exerciseGuides || [];
       setTOC(guides.map((g) => ({ id: `ex-${g.id}`, label: `${g.tag}: ${g.title}` })));
@@ -746,6 +753,7 @@
 
   /* ---------- Navigation ---------- */
   function navigate(route, anchorId) {
+    if (window.StudyTTS) window.StudyTTS.stop();
     currentRoute = Object.assign({ page: "home", subjectId: null, tab: "theory" }, route);
     const mainEl = document.getElementById("mainContent");
     if (!mainEl) return;
